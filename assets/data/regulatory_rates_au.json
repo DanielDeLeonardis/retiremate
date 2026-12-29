@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "jurisdiction": "AU",
+  "tables": [
+    {
+      "code": "rba_inflation_target",
+      "name": "RBA Inflation Target",
+      "authority": "Reserve Bank of Australia",
+      "sourceUrl": "https://www.rba.gov.au/inflation/inflation-target.html",
+      "effectiveFrom": "2024-01-01",
+      "effectiveTo": null,
+      "values": {
+        "target_low_pct": 2.0,
+        "target_midpoint_pct": 2.5,
+        "target_high_pct": 3.0
+      }
+    },
+    {
+      "code": "ato_super_caps",
+      "name": "ATO Superannuation Contribution Caps & TBC",
+      "authority": "Australian Taxation Office",
+      "sourceUrl": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2025-06-30",
+      "values": {
+        "concessional_cap_aud": 30000.0,
+        "non_concessional_cap_aud": 120000.0,
+        "downsizer_cap_per_person_aud": 300000.0,
+        "downsizer_min_age": 55.0,
+        "transfer_balance_cap_aud": 1900000.0,
+        "carry_forward_tsb_limit_aud": 500000.0,
+        "sg_rate_pct": 11.5
+      }
+    },
+    {
+      "code": "ato_super_caps",
+      "name": "ATO Superannuation Contribution Caps & TBC",
+      "authority": "Australian Taxation Office",
+      "sourceUrl": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/caps-limits-and-tax-on-super-contributions",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": null,
+      "values": {
+        "concessional_cap_aud": 30000.0,
+        "non_concessional_cap_aud": 120000.0,
+        "downsizer_cap_per_person_aud": 300000.0,
+        "downsizer_min_age": 55.0,
+        "transfer_balance_cap_aud": 2000000.0,
+        "carry_forward_tsb_limit_aud": 500000.0,
+        "sg_rate_pct": 12.0
+      }
+    },
+    {
+      "code": "ato_super_min_drawdown",
+      "name": "ATO Minimum Superannuation Pension Drawdown Rates",
+      "authority": "Australian Taxation Office",
+      "sourceUrl": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": null,
+      "values": {
+        "under_65_pct": 4.0,
+        "age_65_to_74_pct": 5.0,
+        "age_75_to_79_pct": 6.0,
+        "age_80_to_84_pct": 7.0,
+        "age_85_to_89_pct": 9.0,
+        "age_90_to_94_pct": 11.0,
+        "age_95_plus_pct": 14.0
+      }
+    },
+    {
+      "code": "ato_genuine_redundancy",
+      "name": "ATO Genuine Redundancy Tax-Free Limits",
+      "authority": "Australian Taxation Office",
+      "sourceUrl": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/employment-termination-payments",
+      "effectiveFrom": "2024-07-01",
+      "effectiveTo": "2025-06-30",
+      "values": {
+        "base_limit_aud": 12524.0,
+        "per_completed_year_aud": 6264.0,
+        "etp_cap_aud": 245000.0
+      }
+    },
+    {
+      "code": "ato_genuine_redundancy",
+      "name": "ATO Genuine Redundancy Tax-Free Limits",
+      "authority": "Australian Taxation Office",
+      "sourceUrl": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/employment-termination-payments",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": null,
+      "values": {
+        "base_limit_aud": 13100.0,
+        "per_completed_year_aud": 6552.0,
+        "etp_cap_aud": 260000.0
+      }
+    },
+    {
+      "code": "services_australia_age_pension",
+      "name": "Services Australia Age Pension & CSHC Rates",
+      "authority": "Services Australia",
+      "sourceUrl": "https://www.servicesaustralia.gov.au/age-pension",
+      "effectiveFrom": "2025-09-20",
+      "effectiveTo": null,
+      "values": {
+        "qualifying_age_years": 67.0,
+        "single_max_fortnightly_base_aud": 1051.30,
+        "single_pension_supplement_fn_aud": 83.20,
+        "single_energy_supplement_fn_aud": 14.10,
+        "couple_each_max_fortnightly_base_aud": 792.50,
+        "couple_each_pension_supplement_fn_aud": 62.70,
+        "couple_each_energy_supplement_fn_aud": 10.60,
+        "asset_full_single_homeowner_aud": 321500.0,
+        "asset_full_single_non_homeowner_aud": 579500.0,
+        "asset_full_couple_homeowner_aud": 481500.0,
+        "asset_full_couple_non_homeowner_aud": 739500.0,
+        "asset_taper_per_1000_fn_aud": 3.0,
+        "income_free_single_fn_aud": 218.0,
+        "income_free_couple_combined_fn_aud": 380.0,
+        "income_taper_per_dollar": 0.50,
+        "work_bonus_fn_aud": 300.0,
+        "work_bonus_bank_max_aud": 11800.0,
+        "deeming_lower_rate_pct": 0.25,
+        "deeming_upper_rate_pct": 2.25,
+        "deeming_threshold_single_aud": 64200.0,
+        "deeming_threshold_couple_aud": 106200.0,
+        "lifetime_income_asset_pct_initial": 60.0,
+        "lifetime_income_asset_pct_later": 30.0,
+        "lifetime_income_income_pct": 60.0,
+        "cshc_income_single_aud": 99025.0,
+        "cshc_income_couple_combined_aud": 158440.0
+      }
+    },
+    {
+      "code": "asfa_retirement_standard",
+      "name": "ASFA Retirement Standard (Homeowner Benchmarks)",
+      "authority": "Association of Superannuation Funds of Australia (ASFA)",
+      "sourceUrl": "https://www.superannuation.asn.au/resources/retirement-standard/",
+      "effectiveFrom": "2025-07-01",
+      "effectiveTo": null,
+      "values": {
+        "comfortable_single_65_annual_aud": 52338.0,
+        "comfortable_couple_65_annual_aud": 73875.0,
+        "modest_single_65_annual_aud": 33386.0,
+        "modest_couple_65_annual_aud": 48184.0
+      }
+    },
+    {
+      "code": "abs_life_expectancy_summary",
+      "name": "ABS Australian Life Tables Summary",
+      "authority": "Australian Bureau of Statistics",
+      "sourceUrl": "https://www.abs.gov.au/statistics/people/population/life-expectancy",
+      "effectiveFrom": "2024-01-01",
+      "effectiveTo": null,
+      "values": {
+        "birth_expectancy_male_years": 81.1,
+        "birth_expectancy_female_years": 85.1,
+        "age_65_remaining_male_years": 20.2,
+        "age_65_remaining_female_years": 22.8
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "dart-flutter",
+  "displayName": "Dart and Flutter",
+  "version": "1.0.7",
+  "description": "Official plugin for Dart and Flutter bundling 25 Flutter and Dart skills, proactive hot-reload rules, and the Dart MCP server.",
+  "logo": "assets/flutter-icon.svg",
+  "author": {
+    "name": "Dart and Flutter Team",
+    "url": "https://flutter.dev"
+  },
+  "homepage": "https://github.com/flutter/agent-plugins",
+  "repository": "https://github.com/flutter/agent-plugins",
+  "suggestedPrompts": [
+    "Audit our Flutter screens for responsive layout issues across phone, tablet, and desktop",
+    "Add comprehensive unit and widget tests to maintain >= 90% line coverage",
+    "Run static analysis and resolve any Dart or Flutter diagnostics"
+  ]
+}

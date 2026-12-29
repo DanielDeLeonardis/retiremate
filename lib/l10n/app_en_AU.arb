@@ -1,0 +1,170 @@
+{
+  "@@locale": "en_AU",
+  "appTitle": "RetireMate",
+  "appSubtitle": "Australian Retirement Planning & Management",
+  "disclaimerBanner": "Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.",
+  "navDashboard": "Dashboard",
+  "navTime": "Time",
+  "navMoney": "Money",
+  "navGlossary": "Glossary",
+  "navSettings": "Settings",
+  "dashboardTitle": "Retirement Overview",
+  "dashboardWelcome": "Plan your time, money, and wellbeing for an Australian retirement.",
+  "dashboardProfileCardTitle": "Household Profile",
+  "dashboardNoProfile": "Set up your household profile in Settings to personalise calculations.",
+  "dashboardConfigureProfile": "Configure Profile",
+  "dashboardHouseholdTypeSingle": "Single",
+  "dashboardHouseholdTypeCouple": "Couple",
+  "dashboardMembersCount": "{count, plural, =0{No members added} =1{1 member} other{{count} members}}",
+  "@dashboardMembersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardPhase1Title": "Phase 1 Modules (Core)",
+  "dashboardPhase2Title": "Phase 2 Modules (Holistic — Upcoming)",
+  "dashboardRegulatoryCardTitle": "Active Australian Statutory Schedules",
+  "dashboardRegulatorySchedulesCount": "{count} bundled tables ready",
+  "@dashboardRegulatorySchedulesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dashboardOpenModule": "Open",
+  "dashboardComingSoon": "Scheduled in roadmap",
+  "moduleTimeTitle": "Time Module",
+  "moduleTimeDescription": "ABS life expectancy percentile tables and personalised longevity calculator (Sub-Phase 1.2).",
+  "moduleMoneyTitle": "Money Module",
+  "moduleMoneyDescription": "Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.",
+  "moduleHealthTitle": "Health",
+  "moduleHealthDescription": "Healthspan, risk factors, Australian screening reminders, and private health insurance.",
+  "moduleHappinessTitle": "Happiness & Fulfilment",
+  "moduleHappinessDescription": "Purpose canvas (Gifts + Passions + Values), pursuits, and social connections.",
+  "moduleTravelTitle": "Travel",
+  "moduleTravelDescription": "Bucket list and local holidays, value for money, and solo travel planning.",
+  "moduleHomeTitle": "Home",
+  "moduleHomeDescription": "Planning across lifestyle home, downsizing, retirement communities, and aged care.",
+  "moduleOtherTitle": "Tough Decisions",
+  "moduleOtherDescription": "Checklists and preferences for 10 major retirement and late-life decisions.",
+  "moneySubSuper": "Superannuation Tracker",
+  "moneySubShares": "Share Tracker",
+  "moneySubRevExp": "Revenue & Expense Tracker",
+  "moneySubBudget": "Budget Tracker",
+  "moneySubAssets": "Assets & Liability Tracker",
+  "moneySubRetrenchment": "Retrenchment Calculator",
+  "moneySubPension": "Pension Eligibility Calculator",
+  "moneySubCashFlow": "Cash Flow Simulator (FIRE)",
+  "moneySubElectricity": "Electricity Usage & Expense Tracker",
+  "moneySignConventionNote": "Canonical sign convention: Income is positive (+), Expenses are negative (-).",
+  "subPhaseScheduled": "Scheduled for Sub-Phase {subPhase}",
+  "@subPhaseScheduled": {
+    "placeholders": {
+      "subPhase": {
+        "type": "String"
+      }
+    }
+  },
+  "glossaryTitle": "Australian Retirement Glossary & Help",
+  "glossarySearchHint": "Search terms, acronyms, or topics (e.g. TBC, Franking, Deeming)...",
+  "glossaryAllCategories": "All Categories",
+  "glossaryNoResults": "No glossary entries match your search.",
+  "glossaryAuthoritativeLinks": "Authoritative Australian Sources",
+  "glossaryOpenExternalLink": "Open on {source}",
+  "@glossaryOpenExternalLink": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "glossaryLinkLaunchFailed": "Could not open external link: {url}",
+  "@glossaryLinkLaunchFailed": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTooltip": "Explain {term}",
+  "@helpTooltip": {
+    "placeholders": {
+      "term": {
+        "type": "String"
+      }
+    }
+  },
+  "helpDialogClose": "Close",
+  "helpTermNotFound": "No help article is registered for this topic yet.",
+  "settingsTitle": "Settings & Data Management",
+  "settingsProfileSection": "Household Profile",
+  "settingsProfileNameLabel": "Household Name",
+  "settingsHouseholdTypeLabel": "Household Type",
+  "settingsStateLabel": "State / Territory",
+  "settingsSaveProfile": "Save Profile",
+  "settingsProfileSaved": "Household profile saved.",
+  "settingsMembersSection": "Household Members",
+  "settingsAddMember": "Add Member",
+  "settingsMemberNameLabel": "Member Name",
+  "settingsMemberDobLabel": "Date of Birth (dd/MM/yyyy)",
+  "settingsMemberSexLabel": "Biological Sex (for ABS Life Tables)",
+  "settingsSexFemale": "Female",
+  "settingsSexMale": "Male",
+  "settingsMemberAdded": "Member added.",
+  "settingsDeleteMember": "Remove member",
+  "settingsNoMembers": "No household members added yet.",
+  "settingsBackupSection": "Backup, Restore & Export",
+  "settingsBackupDescription": "All RetireMate data is stored locally in a 3NF SQLite database. Export a JSON snapshot anytime for safekeeping.",
+  "settingsExportJson": "Export JSON Snapshot",
+  "settingsRestoreJson": "Validate & Restore JSON",
+  "settingsExportSuccess": "Exported backup snapshot ({bytes} bytes).",
+  "@settingsExportSuccess": {
+    "placeholders": {
+      "bytes": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsRestoreSuccess": "Backup snapshot restored cleanly.",
+  "settingsRestoreFailed": "Backup restore failed: {error}",
+  "@settingsRestoreFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRegulatorySection": "Australian Regulatory Rate Schedules",
+  "settingsRegulatoryEffectiveDate": "Effective: {date}",
+  "@settingsRegulatoryEffectiveDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsRegulatorySource": "Source: {source}",
+  "@settingsRegulatorySource": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsValidationRequired": "This field is required.",
+  "settingsValidationInvalidDate": "Enter a valid date in dd/MM/yyyy format.",
+  "commonCancel": "Cancel",
+  "commonSave": "Save",
+  "commonError": "Something went wrong: {message}",
+  "@commonError": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "commonRetry": "Retry"
+}
