@@ -1,5 +1,11 @@
 import 'package:drift/drift.dart';
 
+import 'tables/core_tables.dart';
+import 'tables/time_tables.dart';
+
+export 'tables/core_tables.dart';
+export 'tables/time_tables.dart';
+
 part 'app_database.g.dart';
 
 /// Supported household planning structures in Australia.
@@ -20,68 +26,6 @@ const List<String> kAustralianStates = [
   'WA',
 ];
 
-@DataClassName('HouseholdProfileRow')
-class HouseholdProfiles extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text().withLength(min: 1, max: 120)();
-  TextColumn get householdType => text().withLength(min: 1, max: 20)();
-  TextColumn get stateTerritory => text().withLength(min: 2, max: 5)();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
-}
-
-@DataClassName('MemberRow')
-class Members extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  IntColumn get householdId => integer().customConstraint(
-        'NOT NULL REFERENCES household_profiles(id) ON DELETE CASCADE',
-      )();
-  TextColumn get name => text().withLength(min: 1, max: 120)();
-  DateTimeColumn get dateOfBirth => dateTime()();
-  TextColumn get biologicalSex => text().withLength(min: 1, max: 16)();
-  DateTimeColumn get createdAt => dateTime().withDefault(currentDateAndTime)();
-  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
-}
-
-@DataClassName('RegulatoryRateTableRow')
-class RegulatoryRateTables extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  TextColumn get code => text().withLength(min: 1, max: 80)();
-  TextColumn get name => text().withLength(min: 1, max: 180)();
-  TextColumn get authority => text().withLength(min: 1, max: 120)();
-  TextColumn get sourceUrl => text().withLength(min: 1, max: 500)();
-  DateTimeColumn get effectiveFrom => dateTime()();
-  DateTimeColumn get effectiveTo => dateTime().nullable()();
-
-  @override
-  List<Set<Column<Object>>> get uniqueKeys => [
-        {code, effectiveFrom},
-      ];
-}
-
-@DataClassName('RegulatoryRateValueRow')
-class RegulatoryRateValues extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  IntColumn get rateTableId => integer().customConstraint(
-        'NOT NULL REFERENCES regulatory_rate_tables(id) ON DELETE CASCADE',
-      )();
-  TextColumn get metricKey => text().withLength(min: 1, max: 120)();
-  RealColumn get metricValue => real()();
-
-  @override
-  List<Set<Column<Object>>> get uniqueKeys => [
-        {rateTableId, metricKey},
-      ];
-}
-
-@DataClassName('AppSettingRow')
-class AppSettings extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  TextColumn get settingKey => text().withLength(min: 1, max: 120).unique()();
-  TextColumn get settingValue => text()();
-  DateTimeColumn get updatedAt => dateTime().withDefault(currentDateAndTime)();
-}
-
 /// Core 3NF SQLite database for RetireMate, backed by Drift (native SQLite on
 /// desktop/mobile and SQLite WASM on Web).
 @DriftDatabase(
@@ -91,18 +35,33 @@ class AppSettings extends Table {
     RegulatoryRateTables,
     RegulatoryRateValues,
     AppSettings,
+    AbsLifeTables,
+    LongevityAssessments,
+    LongevityFactorInputs,
   ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
         onCreate: (m) async {
           await m.createAll();
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) {
+            await m.createTable(absLifeTables);
+            await m.createTable(longevityAssessments);
+            await m.createTable(longevityFactorInputs);
+          } else if (from < 3) {
+            await m.addColumn(
+              longevityAssessments,
+              longevityAssessments.customHorizonAge,
+            );
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -195,6 +154,25 @@ class AppDatabase extends _$AppDatabase {
         dateOfBirth: dateOfBirth,
         biologicalSex: biologicalSex.name,
         createdAt: Value(timestamp),
+        updatedAt: Value(timestamp),
+      ),
+    );
+  }
+
+  /// Updates an existing household member in place.
+  Future<int> updateMember({
+    required int memberId,
+    required String name,
+    required DateTime dateOfBirth,
+    required BiologicalSex biologicalSex,
+    DateTime? now,
+  }) {
+    final timestamp = now ?? DateTime.now();
+    return (update(members)..where((t) => t.id.equals(memberId))).write(
+      MembersCompanion(
+        name: Value(name.trim()),
+        dateOfBirth: Value(dateOfBirth),
+        biologicalSex: Value(biologicalSex.name),
         updatedAt: Value(timestamp),
       ),
     );
@@ -309,5 +287,109 @@ class AppDatabase extends _$AppDatabase {
           ..where((t) => t.rateTableId.equals(rateTableId)))
         .get();
     return {for (final row in rows) row.metricKey: row.metricValue};
+  }
+
+  /// Idempotently seeds or refreshes an ABS life table version.
+  Future<void> upsertAbsLifeTableRows(
+    List<AbsLifeTablesCompanion> rows,
+  ) async {
+    if (rows.isEmpty) {
+      return;
+    }
+    await batch((b) {
+      b.insertAllOnConflictUpdate(absLifeTables, rows);
+    });
+  }
+
+  /// Returns all ABS life table rows for [tableVersion] and [biologicalSex].
+  Future<List<AbsLifeTableRow>> getAbsLifeTableRows({
+    required String tableVersion,
+    required BiologicalSex biologicalSex,
+  }) {
+    return (select(absLifeTables)
+          ..where(
+            (t) =>
+                t.tableVersion.equals(tableVersion) &
+                t.biologicalSex.equals(biologicalSex.name),
+          )
+          ..orderBy([(t) => OrderingTerm.asc(t.age)]))
+        .get();
+  }
+
+  /// Saves a personalised longevity assessment snapshot and its child factor
+  /// inputs atomically.
+  Future<int> saveLongevityAssessment({
+    required String label,
+    required int currentAge,
+    required BiologicalSex biologicalSex,
+    required String tableVersion,
+    required double baselineExpectancyYears,
+    required double totalAdjustmentYears,
+    required double adjustedExpectancyYears,
+    required int selectedPercentile,
+    required double planningHorizonAge,
+    required List<({String factorKey, String optionKey, double yearDelta})>
+        factors,
+    double? customHorizonAge,
+    int? memberId,
+    DateTime? assessedAt,
+  }) {
+    final timestamp = assessedAt ?? DateTime.now();
+    return transaction(() async {
+      final assessmentId = await into(longevityAssessments).insert(
+        LongevityAssessmentsCompanion.insert(
+          memberId: Value(memberId),
+          label: label.trim(),
+          currentAge: currentAge,
+          biologicalSex: biologicalSex.name,
+          tableVersion: tableVersion,
+          baselineExpectancyYears: baselineExpectancyYears,
+          totalAdjustmentYears: totalAdjustmentYears,
+          adjustedExpectancyYears: adjustedExpectancyYears,
+          selectedPercentile: selectedPercentile,
+          planningHorizonAge: planningHorizonAge,
+          customHorizonAge: Value(customHorizonAge),
+          assessedAt: Value(timestamp),
+        ),
+      );
+      for (final f in factors) {
+        await into(longevityFactorInputs).insert(
+          LongevityFactorInputsCompanion.insert(
+            assessmentId: assessmentId,
+            factorKey: f.factorKey,
+            selectedOptionKey: f.optionKey,
+            yearDelta: f.yearDelta,
+          ),
+        );
+      }
+      return assessmentId;
+    });
+  }
+
+  /// Watches saved longevity assessments ordered newest first.
+  Stream<List<LongevityAssessmentRow>> watchLongevityAssessments() {
+    return (select(longevityAssessments)
+          ..orderBy([
+            (t) => OrderingTerm.desc(t.assessedAt),
+            (t) => OrderingTerm.desc(t.id),
+          ]))
+        .watch();
+  }
+
+  /// Fetches saved factor inputs for a specific [assessmentId].
+  Future<List<LongevityFactorInputRow>> getLongevityFactorInputs(
+    int assessmentId,
+  ) {
+    return (select(longevityFactorInputs)
+          ..where((t) => t.assessmentId.equals(assessmentId))
+          ..orderBy([(t) => OrderingTerm.asc(t.factorKey)]))
+        .get();
+  }
+
+  /// Deletes a saved longevity assessment (cascading to its factor inputs).
+  Future<int> deleteLongevityAssessment(int assessmentId) {
+    return (delete(longevityAssessments)
+          ..where((t) => t.id.equals(assessmentId)))
+        .go();
   }
 }

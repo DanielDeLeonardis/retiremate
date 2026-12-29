@@ -25,12 +25,235 @@
       "term": "Life Expectancy Percentiles & Longevity Risk",
       "category": "Time",
       "shortSummary": "Probability-based projections of how long you may live, used to avoid outliving your retirement savings.",
-      "detailedExplanation": "Average (50th percentile) life expectancy means half of people live longer than that age. Planning retirement cash flows to a higher survival percentile (such as the 90th percentile, or joint-survivor probability for couples) helps protect against longevity risk while balancing purposeful spending during active early retirement years.",
+      "detailedExplanation": "Average (50th percentile) life expectancy means half of people live longer than that age. Planning retirement cash flows to a higher survival percentile (such as the 90th percentile, where only a 10% chance remains of living past that age) helps protect against longevity risk while balancing purposeful spending during active early retirement years.",
       "links": [
         {
-          "label": "Australian Life Tables & Life Expectancy",
+          "label": "Australian Life Tables 2020-22",
+          "source": "Australian Government Actuary (AGA)",
+          "url": "https://aga.gov.au/publications/life-tables/australian-life-tables-2020-22"
+        },
+        {
+          "label": "Australian Life Expectancy Statistics",
           "source": "Australian Bureau of Statistics (ABS)",
           "url": "https://www.abs.gov.au/statistics/people/population/life-expectancy"
+        }
+      ]
+    },
+    {
+      "id": "joint_survivor_probability",
+      "term": "Joint-Survivor Probability (Couples)",
+      "category": "Time",
+      "shortSummary": "The probability that at least one partner in a couple is still alive at a given future year.",
+      "detailedExplanation": "For couples, retirement funds generally need to last until the second partner passes away. Joint-survivor probability is calculated as 1 - (1 - S1) × (1 - S2), which is always at least as high as either partner's individual survival chance—meaning couples usually need a longer planning horizon than either individual alone.",
+      "links": [
+        {
+          "label": "Australian Life Tables 2020-22",
+          "source": "Australian Government Actuary (AGA)",
+          "url": "https://aga.gov.au/publications/life-tables/australian-life-tables-2020-22"
+        },
+        {
+          "label": "Retirement Planner Guide",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/retirement-income"
+        }
+      ]
+    },
+    {
+      "id": "personalised_longevity_factors",
+      "term": "Personalised Longevity Factors",
+      "category": "Time",
+      "shortSummary": "Lifestyle and health adjustments shifting baseline Australian life tables to reflect your personal outlook.",
+      "detailedExplanation": "Population life tables average across smokers and non-smokers, active and sedentary adults, and varying health profiles. Adjusting for regular exercise, strong social companionship, diet, smoking history, alcohol intake, healthy weight, blood pressure, sleep/stress, and family longevity gives a more realistic personalised planning horizon. This estimate is for financial planning only and is not medical advice.",
+      "links": [
+        {
+          "label": "Healthy Ageing & Preventive Health",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/healthy-ageing"
+        },
+        {
+          "label": "Australian Alcohol Guidelines",
+          "source": "National Health and Medical Research Council (NHMRC)",
+          "url": "https://www.nhmrc.gov.au/health-advice/alcohol"
+        }
+      ]
+    },
+    {
+      "id": "planning_horizon",
+      "term": "Retirement Planning Horizon",
+      "category": "Time",
+      "shortSummary": "Your chosen target age (e.g. 90th percentile or custom age) shared automatically with the Cash Flow Simulator.",
+      "detailedExplanation": "Selecting a planning horizon connects Time to Money: instead of guessing how many years your superannuation and investments must last, RetireMate publishes your chosen target age across modules so budgets, safe-spending simulations, and lifestyle plans stay aligned.",
+      "links": [
+        {
+          "label": "How Long Will Your Super Last?",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/retirement-income/plan-for-your-retirement"
+        }
+      ]
+    },
+    {
+      "id": "factor_exercise",
+      "term": "Exercise & Physical Activity",
+      "category": "Time",
+      "shortSummary": "Regular aerobic and strength exercise is one of the strongest predictors of both longer life and reduced frailty.",
+      "detailedExplanation": "Australian Physical Activity Guidelines recommend at least 150 to 300 minutes of moderate aerobic activity (or 75 to 150 minutes of vigorous activity) each week plus muscle-strengthening activities on at least 2 days per week. For adults aged 65+, staying active across aerobic, strength, balance, and flexibility activities preserves independence and compresses late-life frailty.",
+      "links": [
+        {
+          "label": "Physical Activity & Exercise Guidelines for Older Australians",
+          "source": "Department of Health and Aged Care",
+          "url": "https://www.health.gov.au/topics/physical-activity-and-exercise/physical-activity-and-exercise-guidelines-for-all-australians"
+        },
+        {
+          "label": "Exercise and Staying Active",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/exercise-and-mental-health"
+        }
+      ]
+    },
+    {
+      "id": "factor_companionship",
+      "term": "Companionship & Social Connections",
+      "category": "Time",
+      "shortSummary": "Meaningful social ties and regular community contact are strongly linked to lower mortality and better cognitive health.",
+      "detailedExplanation": "Long-term population studies consistently find that chronic social isolation carries a mortality risk comparable to major physical risk factors, while strong partner, family, friendship, and community ties support resilience, mental wellbeing, and longevity in retirement.",
+      "links": [
+        {
+          "label": "Loneliness, Isolation & Mental Wellbeing",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/loneliness-isolation-mental-health"
+        },
+        {
+          "label": "Ending Loneliness Together in Australia",
+          "source": "Ending Loneliness Together",
+          "url": "https://endingloneliness.com.au"
+        }
+      ]
+    },
+    {
+      "id": "factor_diet",
+      "term": "Diet & Eating Habits",
+      "category": "Time",
+      "shortSummary": "Wholefood, plant-rich dietary patterns (such as Mediterranean-style diets) reduce cardiovascular and metabolic risk.",
+      "detailedExplanation": "The Australian Dietary Guidelines emphasise plenty of vegetables, legumes, fruit, wholegrains, lean proteins (including fish and nuts), and minimal ultra-processed foods, added sugars, and excess sodium. Adequate protein intake is especially important as you age to maintain muscle mass and prevent frailty.",
+      "links": [
+        {
+          "label": "Australian Dietary Guidelines",
+          "source": "Eat For Health (NHMRC)",
+          "url": "https://www.eatforhealth.gov.au/guidelines"
+        },
+        {
+          "label": "Healthy Eating for Older Adults",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/healthy-eating-over-60"
+        }
+      ]
+    },
+    {
+      "id": "factor_smoking",
+      "term": "Smoking Status",
+      "category": "Time",
+      "shortSummary": "Smoking is the single largest modifiable negative driver of life expectancy; quitting reduces risk at any age.",
+      "detailedExplanation": "Current smoking substantially increases risks of cardiovascular disease, respiratory illness, and cancer. Quitting smoking delivers measurable health gains within weeks and continues narrowing excess mortality risk over the years following cessation, even when quitting in your 50s or 60s.",
+      "links": [
+        {
+          "label": "Quit Smoking Support & Resources",
+          "source": "Department of Health and Aged Care",
+          "url": "https://www.health.gov.au/topics/smoking-vaping-and-tobacco/how-to-quit"
+        },
+        {
+          "label": "Quitline Australia",
+          "source": "Quit",
+          "url": "https://www.quit.org.au"
+        }
+      ]
+    },
+    {
+      "id": "factor_alcohol",
+      "term": "Alcohol Consumption",
+      "category": "Time",
+      "shortSummary": "Staying within NHMRC Australian Alcohol Guidelines lowers long-term cancer, liver, cardiovascular, and fall risks.",
+      "detailedExplanation": "To reduce the risk of harm from alcohol-related disease or injury, the National Health and Medical Research Council (NHMRC) recommends healthy adults drink no more than 10 standard drinks a week and no more than 4 standard drinks on any one day. The less you drink, the lower your risk of harm.",
+      "links": [
+        {
+          "label": "Australian Guidelines to Reduce Health Risks from Drinking Alcohol",
+          "source": "NHMRC",
+          "url": "https://www.nhmrc.gov.au/health-advice/alcohol"
+        },
+        {
+          "label": "Standard Drinks Guide",
+          "source": "Department of Health and Aged Care",
+          "url": "https://www.health.gov.au/topics/alcohol/about-alcohol/standard-drinks-guide"
+        }
+      ]
+    },
+    {
+      "id": "factor_bmi",
+      "term": "Body Weight & BMI",
+      "category": "Time",
+      "shortSummary": "Body Mass Index (kg / m²) estimates weight relative to height; maintaining a healthy range supports metabolic and joint health.",
+      "detailedExplanation": "Standard WHO/Australian BMI categories are Underweight (< 18.5), Healthy range (18.5–24.9), Overweight (25.0–29.9), and Obese (>= 30.0). Note that BMI does not distinguish muscle from body fat, and for adults over 65 a slightly higher healthy weight (and preserving lean muscle mass) can sometimes be protective—always discuss personal targets with your GP.",
+      "links": [
+        {
+          "label": "Body Mass Index (BMI) & Waist Measurement",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/body-mass-index-bmi-and-waist-circumference"
+        },
+        {
+          "label": "Healthy Weight Guide",
+          "source": "Heart Foundation Australia",
+          "url": "https://www.heartfoundation.org.au/healthy-living/healthy-eating/healthy-weight"
+        }
+      ]
+    },
+    {
+      "id": "factor_blood_pressure",
+      "term": "Blood Pressure & Chronic Conditions",
+      "category": "Time",
+      "shortSummary": "Well-controlled blood pressure and proactive management of chronic conditions markedly reduce stroke and heart disease risk.",
+      "detailedExplanation": "High blood pressure (hypertension) often has no symptoms yet is a leading preventable cause of heart attack, stroke, kidney disease, and vascular cognitive decline. Regular GP Heart Health Checks (Medicare-subsidised in Australia for eligible adults aged 45+) and adherence to lifestyle or medical management greatly improve long-term outcomes.",
+      "links": [
+        {
+          "label": "Blood Pressure and Your Heart",
+          "source": "Heart Foundation Australia",
+          "url": "https://www.heartfoundation.org.au/your-heart/blood-pressure-and-your-heart"
+        },
+        {
+          "label": "High Blood Pressure (Hypertension)",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/high-blood-pressure-hypertension"
+        }
+      ]
+    },
+    {
+      "id": "factor_sleep_stress",
+      "term": "Sleep Quality & Stress Management",
+      "category": "Time",
+      "shortSummary": "Consistent restorative sleep (7–8 hours) and low chronic stress protect cardiovascular, immune, and brain health.",
+      "detailedExplanation": "Chronic short sleep, untreated sleep apnoea, and persistent high stress elevate cortisol, blood pressure, and systemic inflammation. Establishing regular sleep routines, investigating snoring or daytime fatigue with a GP, and managing stress are vital for healthy ageing.",
+      "links": [
+        {
+          "label": "Healthy Sleep Facts & Ageing",
+          "source": "Sleep Health Foundation Australia",
+          "url": "https://www.sleephealthfoundation.org.au"
+        },
+        {
+          "label": "Sleep & Stress Management",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/sleep"
+        }
+      ]
+    },
+    {
+      "id": "factor_family_longevity",
+      "term": "Family Longevity History",
+      "category": "Time",
+      "shortSummary": "Parental longevity reflects shared genetics and early environment, though modifiable lifestyle habits remain the larger driver.",
+      "detailedExplanation": "Having parents who lived into their late 80s or 90s is associated with modestly higher survival odds, whereas early parental cardiovascular or hereditary conditions may indicate a need for earlier screening. Research suggests genetics accounts for roughly 20–30% of lifespan variation, leaving lifestyle and preventive care as the primary levers.",
+      "links": [
+        {
+          "label": "Family Health History & Preventive Screening",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/health-screening"
         }
       ]
     },

@@ -2,15 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/database/backup_file_gateway.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/formatting/au_formatters.dart';
 import '../../../core/help/help_providers.dart';
 import '../../../core/rates/regulatory_rates_providers.dart';
+import '../../../core/theme/theme_providers.dart';
+import '../../../core/time/clock_provider.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
-/// Settings screen managing Household Profile, Members, Local Backup/Restore,
-/// and bundled Australian Statutory Rate Schedules.
+/// Settings screen managing Household Profile, Members, Appearance, Local File
+/// Backup/Restore, and bundled Australian Statutory Rate Schedules.
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
 
@@ -24,7 +27,16 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   HouseholdType _householdType = HouseholdType.single;
   String _stateTerritory = 'VIC';
   bool _hydratedFromDb = false;
-  String? _lastExportedJson;
+  int _profileSyncVersion = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    final current = ref.read(primaryHouseholdProvider).valueOrNull;
+    if (current != null) {
+      _applyProfileRow(current, notify: false);
+    }
+  }
 
   @override
   void dispose() {
@@ -32,18 +44,27 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     super.dispose();
   }
 
-  void _syncProfileFields(HouseholdProfileRow? profile) {
-    if (profile == null || _hydratedFromDb) {
-      return;
-    }
-    _hydratedFromDb = true;
-    _nameController.text = profile.name;
-    _householdType = profile.householdType == HouseholdType.couple.name
+  void _applyProfileRow(HouseholdProfileRow profile, {bool notify = true}) {
+    final nextType = profile.householdType == HouseholdType.couple.name
         ? HouseholdType.couple
         : HouseholdType.single;
-    _stateTerritory = kAustralianStates.contains(profile.stateTerritory)
+    final nextState = kAustralianStates.contains(profile.stateTerritory)
         ? profile.stateTerritory
         : 'VIC';
+
+    void assign() {
+      _hydratedFromDb = true;
+      _profileSyncVersion++;
+      _nameController.text = profile.name;
+      _householdType = nextType;
+      _stateTerritory = nextState;
+    }
+
+    if (notify && mounted) {
+      setState(assign);
+    } else {
+      assign();
+    }
   }
 
   Future<void> _saveProfile() async {
@@ -51,10 +72,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       return;
     }
     final db = ref.read(appDatabaseProvider);
+    final now = ref.read(clockProvider)();
     await db.upsertPrimaryHousehold(
       name: _nameController.text,
       householdType: _householdType,
       stateTerritory: _stateTerritory,
+      now: now,
     );
     if (!mounted) {
       return;
@@ -65,43 +88,85 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       ..showSnackBar(SnackBar(content: Text(l10n.settingsProfileSaved)));
   }
 
-  Future<void> _showAddMemberDialog(int householdId) async {
+  Future<void> _showMemberDialog({
+    required int householdId,
+    MemberRow? existing,
+  }) async {
     final l10n = AppLocalizations.of(context);
     final saved = await showDialog<bool>(
       context: context,
-      builder: (_) => _AddMemberDialog(householdId: householdId),
+      builder: (_) => _MemberDialog(
+        householdId: householdId,
+        existing: existing,
+      ),
     );
 
     if (saved == true && mounted) {
       ScaffoldMessenger.of(context)
         ..clearSnackBars()
-        ..showSnackBar(SnackBar(content: Text(l10n.settingsMemberAdded)));
+        ..showSnackBar(
+          SnackBar(
+            content: Text(
+              existing == null
+                  ? l10n.settingsMemberAdded
+                  : l10n.settingsMemberUpdated,
+            ),
+          ),
+        );
     }
   }
 
   Future<void> _exportBackup() async {
     final l10n = AppLocalizations.of(context);
+    final now = ref.read(clockProvider)();
     final backupService = ref.read(databaseBackupServiceProvider);
-    final jsonText = await backupService.exportToJson();
-    setState(() => _lastExportedJson = jsonText);
+    final gateway = ref.read(backupFileGatewayProvider);
+    final jsonText = await backupService.exportToJson(exportedAt: now);
+
+    final stamp =
+        '${now.year.toString().padLeft(4, '0')}'
+        '${now.month.toString().padLeft(2, '0')}'
+        '${now.day.toString().padLeft(2, '0')}';
+    final saved = await gateway.saveJsonBackup(
+      suggestedFileName: 'retiremate_backup_$stamp.json',
+      jsonContent: jsonText,
+    );
     if (!mounted) {
       return;
     }
     ScaffoldMessenger.of(context)
       ..clearSnackBars()
       ..showSnackBar(
-        SnackBar(content: Text(l10n.settingsExportSuccess(jsonText.length))),
+        SnackBar(
+          content: Text(
+            saved
+                ? l10n.settingsExportSuccess(jsonText.length)
+                : l10n.settingsBackupCancelled,
+          ),
+        ),
       );
   }
 
-  Future<void> _restoreLastExport() async {
+  Future<void> _restoreBackup() async {
     final l10n = AppLocalizations.of(context);
-    final payload = _lastExportedJson;
+    final gateway = ref.read(backupFileGatewayProvider);
+    final payload = await gateway.pickJsonBackup();
     if (payload == null) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(SnackBar(content: Text(l10n.settingsRestoreCancelled)));
+      }
       return;
     }
     try {
       await ref.read(databaseBackupServiceProvider).restoreFromJson(payload);
+      // Force profile fields to re-sync from the newly restored database row.
+      _hydratedFromDb = false;
+      final restored = await ref.read(appDatabaseProvider).getPrimaryHousehold();
+      if (restored != null) {
+        _applyProfileRow(restored);
+      }
       if (mounted) {
         ScaffoldMessenger.of(context)
           ..clearSnackBars()
@@ -118,15 +183,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
   }
 
+  Future<void> _openRateSource(String url) async {
+    final l10n = AppLocalizations.of(context);
+    final launched =
+        await ref.read(externalLinkLauncherProvider).openHttpsUrl(url);
+    if (!launched && mounted) {
+      ScaffoldMessenger.of(context)
+        ..clearSnackBars()
+        ..showSnackBar(
+          SnackBar(content: Text(l10n.glossaryLinkLaunchFailed(url))),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+
+    ref.listen<AsyncValue<HouseholdProfileRow?>>(
+      primaryHouseholdProvider,
+      (_, next) {
+        final profile = next.valueOrNull;
+        if (profile != null && !_hydratedFromDb) {
+          _applyProfileRow(profile);
+        }
+      },
+    );
+
     final householdAsync = ref.watch(primaryHouseholdProvider);
     final membersAsync = ref.watch(householdMembersProvider);
     final ratesAsync = ref.watch(syncedRegulatorySchedulesProvider);
-
+    final themeMode = ref.watch(themeModeProvider);
     final household = householdAsync.valueOrNull;
-    _syncProfileFields(household);
 
     return Scaffold(
       appBar: AppBar(
@@ -144,7 +232,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 960),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Card(
                   child: Padding(
@@ -160,6 +248,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ),
                           const SizedBox(height: 14),
                           TextFormField(
+                            key: const Key('settings_profile_name_field'),
                             controller: _nameController,
                             decoration: InputDecoration(
                               labelText: l10n.settingsProfileNameLabel,
@@ -176,6 +265,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               SizedBox(
                                 width: 220,
                                 child: DropdownButtonFormField<HouseholdType>(
+                                  key: ValueKey(
+                                    'household_type_$_profileSyncVersion',
+                                  ),
                                   initialValue: _householdType,
                                   decoration: InputDecoration(
                                     labelText: l10n.settingsHouseholdTypeLabel,
@@ -204,6 +296,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               SizedBox(
                                 width: 180,
                                 child: DropdownButtonFormField<String>(
+                                  key: ValueKey(
+                                    'state_territory_$_profileSyncVersion',
+                                  ),
                                   initialValue: _stateTerritory,
                                   decoration: InputDecoration(
                                     labelText: l10n.settingsStateLabel,
@@ -253,7 +348,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             FilledButton.tonalIcon(
                               onPressed: household == null
                                   ? null
-                                  : () => _showAddMemberDialog(household.id),
+                                  : () => _showMemberDialog(
+                                        householdId: household.id,
+                                      ),
                               icon: const Icon(Icons.person_add_outlined),
                               label: Text(l10n.settingsAddMember),
                             ),
@@ -278,17 +375,73 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                       '${AuFormatters.formatDate(member.dateOfBirth)} • '
                                       '${member.biologicalSex == BiologicalSex.female.name ? l10n.settingsSexFemale : l10n.settingsSexMale}',
                                     ),
-                                    trailing: IconButton(
-                                      icon: const Icon(Icons.delete_outline),
-                                      tooltip: l10n.settingsDeleteMember,
-                                      onPressed: () => ref
-                                          .read(appDatabaseProvider)
-                                          .deleteMember(member.id),
+                                    trailing: Row(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        IconButton(
+                                          icon: const Icon(Icons.edit_outlined),
+                                          tooltip: l10n.settingsEditMember,
+                                          onPressed: household == null
+                                              ? null
+                                              : () => _showMemberDialog(
+                                                    householdId: household.id,
+                                                    existing: member,
+                                                  ),
+                                        ),
+                                        IconButton(
+                                          icon:
+                                              const Icon(Icons.delete_outline),
+                                          tooltip: l10n.settingsDeleteMember,
+                                          onPressed: () => ref
+                                              .read(appDatabaseProvider)
+                                              .deleteMember(member.id),
+                                        ),
+                                      ],
                                     ),
                                   ),
                               ],
                             );
                           },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(18),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l10n.settingsThemeSection,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 12),
+                        SegmentedButton<ThemeMode>(
+                          key: const Key('settings_theme_selector'),
+                          segments: [
+                            ButtonSegment<ThemeMode>(
+                              value: ThemeMode.system,
+                              label: Text(l10n.settingsThemeSystem),
+                              icon: const Icon(Icons.brightness_auto_outlined),
+                            ),
+                            ButtonSegment<ThemeMode>(
+                              value: ThemeMode.light,
+                              label: Text(l10n.settingsThemeLight),
+                              icon: const Icon(Icons.light_mode_outlined),
+                            ),
+                            ButtonSegment<ThemeMode>(
+                              value: ThemeMode.dark,
+                              label: Text(l10n.settingsThemeDark),
+                              icon: const Icon(Icons.dark_mode_outlined),
+                            ),
+                          ],
+                          selected: {themeMode},
+                          onSelectionChanged: (sel) => ref
+                              .read(themeModeProvider.notifier)
+                              .setThemeMode(sel.first),
                         ),
                       ],
                     ),
@@ -318,9 +471,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               label: Text(l10n.settingsExportJson),
                             ),
                             OutlinedButton.icon(
-                              onPressed: _lastExportedJson == null
-                                  ? null
-                                  : _restoreLastExport,
+                              onPressed: _restoreBackup,
                               icon: const Icon(Icons.restore_outlined),
                               label: Text(l10n.settingsRestoreJson),
                             ),
@@ -360,9 +511,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                     tooltip: l10n.glossaryOpenExternalLink(
                                       s.authority,
                                     ),
-                                    onPressed: () => ref
-                                        .read(externalLinkLauncherProvider)
-                                        .openHttpsUrl(s.sourceUrl),
+                                    onPressed: () =>
+                                        _openRateSource(s.sourceUrl),
                                   ),
                                 ),
                             ],
@@ -381,20 +531,39 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   }
 }
 
-class _AddMemberDialog extends ConsumerStatefulWidget {
-  const _AddMemberDialog({required this.householdId});
+class _MemberDialog extends ConsumerStatefulWidget {
+  const _MemberDialog({
+    required this.householdId,
+    this.existing,
+  });
 
   final int householdId;
+  final MemberRow? existing;
 
   @override
-  ConsumerState<_AddMemberDialog> createState() => _AddMemberDialogState();
+  ConsumerState<_MemberDialog> createState() => _MemberDialogState();
 }
 
-class _AddMemberDialogState extends ConsumerState<_AddMemberDialog> {
+class _MemberDialogState extends ConsumerState<_MemberDialog> {
   final _formKey = GlobalKey<FormState>();
-  final _memberNameCtrl = TextEditingController();
-  final _dobCtrl = TextEditingController();
-  BiologicalSex _sex = BiologicalSex.female;
+  late final TextEditingController _memberNameCtrl;
+  late final TextEditingController _dobCtrl;
+  late BiologicalSex _sex;
+
+  @override
+  void initState() {
+    super.initState();
+    final existing = widget.existing;
+    _memberNameCtrl = TextEditingController(text: existing?.name ?? '');
+    _dobCtrl = TextEditingController(
+      text: existing != null
+          ? AuFormatters.formatDate(existing.dateOfBirth)
+          : '',
+    );
+    _sex = existing?.biologicalSex == BiologicalSex.male.name
+        ? BiologicalSex.male
+        : BiologicalSex.female;
+  }
 
   @override
   void dispose() {
@@ -403,11 +572,28 @@ class _AddMemberDialogState extends ConsumerState<_AddMemberDialog> {
     super.dispose();
   }
 
+  Future<void> _pickDob() async {
+    final now = ref.read(clockProvider)();
+    final parsed = AuFormatters.tryParseDate(_dobCtrl.text);
+    final initial = parsed ?? DateTime(now.year - 62, 6, 15);
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: initial.isAfter(now) ? now : initial,
+      firstDate: DateTime(1900),
+      lastDate: now,
+      locale: const Locale('en', 'AU'),
+    );
+    if (picked != null && mounted) {
+      setState(() => _dobCtrl.text = AuFormatters.formatDate(picked));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final isEdit = widget.existing != null;
     return AlertDialog(
-      title: Text(l10n.settingsAddMember),
+      title: Text(isEdit ? l10n.settingsEditMember : l10n.settingsAddMember),
       content: SingleChildScrollView(
         child: Form(
           key: _formKey,
@@ -415,6 +601,7 @@ class _AddMemberDialogState extends ConsumerState<_AddMemberDialog> {
             mainAxisSize: MainAxisSize.min,
             children: [
               TextFormField(
+                key: const Key('member_name_field'),
                 controller: _memberNameCtrl,
                 decoration: InputDecoration(
                   labelText: l10n.settingsMemberNameLabel,
@@ -425,9 +612,16 @@ class _AddMemberDialogState extends ConsumerState<_AddMemberDialog> {
               ),
               const SizedBox(height: 12),
               TextFormField(
+                key: const Key('member_dob_field'),
                 controller: _dobCtrl,
                 decoration: InputDecoration(
                   labelText: l10n.settingsMemberDobLabel,
+                  suffixIcon: IconButton(
+                    key: const Key('member_dob_picker_button'),
+                    icon: const Icon(Icons.calendar_today_outlined),
+                    tooltip: l10n.settingsPickDobTooltip,
+                    onPressed: _pickDob,
+                  ),
                 ),
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) {
@@ -476,12 +670,25 @@ class _AddMemberDialogState extends ConsumerState<_AddMemberDialog> {
               return;
             }
             final dob = AuFormatters.tryParseDate(_dobCtrl.text)!;
-            await ref.read(appDatabaseProvider).addMember(
-                  householdId: widget.householdId,
-                  name: _memberNameCtrl.text,
-                  dateOfBirth: dob,
-                  biologicalSex: _sex,
-                );
+            final db = ref.read(appDatabaseProvider);
+            final now = ref.read(clockProvider)();
+            if (widget.existing != null) {
+              await db.updateMember(
+                memberId: widget.existing!.id,
+                name: _memberNameCtrl.text,
+                dateOfBirth: dob,
+                biologicalSex: _sex,
+                now: now,
+              );
+            } else {
+              await db.addMember(
+                householdId: widget.householdId,
+                name: _memberNameCtrl.text,
+                dateOfBirth: dob,
+                biologicalSex: _sex,
+                now: now,
+              );
+            }
             if (context.mounted) {
               Navigator.of(context).pop(true);
             }

@@ -1,24 +1,15 @@
-import 'dart:io';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/interfaces/help_content_provider.dart';
 import 'package:retiremate/core/rates/bundled_regulatory_rates_provider.dart';
 
-class _FileAssetBundle extends CachingAssetBundle {
-  @override
-  Future<ByteData> load(String key) async {
-    final bytes = await File(key).readAsBytes();
-    return ByteData.sublistView(bytes);
-  }
-}
+import '../../helpers/test_asset_bundle.dart';
 
 void main() {
   group('BundledRegulatoryRatesProvider', () {
     late BundledRegulatoryRatesProvider provider;
 
     setUp(() {
-      provider = BundledRegulatoryRatesProvider(bundle: _FileAssetBundle());
+      provider = BundledRegulatoryRatesProvider(bundle: SyncFileAssetBundle());
     });
 
     test('loads all bundled Australian statutory schedules with HTTPS sources', () async {

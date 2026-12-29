@@ -69,6 +69,18 @@ void main() {
       expect(members, hasLength(1));
       expect(members.first.id, memberId);
 
+      // Update member in place.
+      await db.updateMember(
+        memberId: memberId,
+        name: 'Alex Updated',
+        dateOfBirth: DateTime(1963, 8, 20),
+        biologicalSex: BiologicalSex.male,
+      );
+      final edited = (await db.getMembersForHousehold(id1)).single;
+      expect(edited.name, 'Alex Updated');
+      expect(edited.dateOfBirth, DateTime(1963, 8, 20));
+      expect(edited.biologicalSex, BiologicalSex.male.name);
+
       await db.deleteMember(memberId);
       expect(await db.getMembersForHousehold(id1), isEmpty);
     });
@@ -132,6 +144,22 @@ void main() {
         values: const {'concessional_cap_aud': 30000.0},
       );
 
+      await db.saveLongevityAssessment(
+        label: 'Custom Horizon Plan',
+        currentAge: 63,
+        biologicalSex: BiologicalSex.female,
+        tableVersion: 'ALT_2020_22',
+        baselineExpectancyYears: 24.67,
+        totalAdjustmentYears: 2.0,
+        adjustedExpectancyYears: 26.5,
+        selectedPercentile: 90,
+        planningHorizonAge: 102.0,
+        customHorizonAge: 102.0,
+        factors: const [
+          (factorKey: 'exercise', optionKey: 'moderate', yearDelta: 1.5),
+        ],
+      );
+
       final jsonSnapshot = await backupService.exportToJson();
 
       final restoredDb = AppDatabase(NativeDatabase.memory());
@@ -154,6 +182,10 @@ void main() {
         ))['concessional_cap_aud'],
         30000.0,
       );
+      final assessments =
+          await restoredDb.watchLongevityAssessments().first;
+      expect(assessments, hasLength(1));
+      expect(assessments.single.customHorizonAge, 102.0);
     });
 
     test('rejects malformed or incompatible backup payloads', () async {
