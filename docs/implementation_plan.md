@@ -165,11 +165,11 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - User Guide chapter + automated screenshots.
 
 #### Sub-Phase 1.2 Success Criteria
-- [ ] ABS life expectancy calculations match published ABS table values within `<= 0.1` years across sample ages (50, 60, 65, 70, 80) for both sexes.
-- [ ] Couple joint-survivor probability mathematically satisfies $S_{\text{joint}}(t) \ge \max(S_1(t), S_2(t))$ across all ages and test cases.
-- [ ] Personalised snapshots persist to SQLite and display historical comparison cleanly.
-- [ ] Selected planning horizon updates `planningHorizonProvider` reactively.
-- [ ] Universal DoD met (>= 90% coverage, 0 analyzer warnings, `en_AU` l10n, help/links, screenshots).
+- [x] ABS life expectancy calculations match published ABS table values within `<= 0.1` years across sample ages (50, 60, 65, 70, 80) for both sexes.
+- [x] Couple joint-survivor probability mathematically satisfies $S_{\text{joint}}(t) \ge \max(S_1(t), S_2(t))$ across all ages and test cases.
+- [x] Personalised snapshots persist to SQLite and display historical comparison cleanly.
+- [x] Selected planning horizon updates `planningHorizonProvider` reactively.
+- [x] Universal DoD met (>= 90% coverage, 0 analyzer warnings, `en_AU` l10n, help/links, screenshots).
 
 ---
 

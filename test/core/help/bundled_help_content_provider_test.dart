@@ -1,25 +1,16 @@
-import 'dart:io';
-
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/help/bundled_help_content_provider.dart';
 import 'package:retiremate/core/help/external_link_launcher.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class _FileAssetBundle extends CachingAssetBundle {
-  @override
-  Future<ByteData> load(String key) async {
-    final bytes = await File(key).readAsBytes();
-    return ByteData.sublistView(bytes);
-  }
-}
+import '../../helpers/test_asset_bundle.dart';
 
 void main() {
   group('BundledHelpContentProvider', () {
     late BundledHelpContentProvider provider;
 
     setUp(() {
-      provider = BundledHelpContentProvider(bundle: _FileAssetBundle());
+      provider = BundledHelpContentProvider(bundle: SyncFileAssetBundle());
     });
 
     test('loads Australian glossary entries and validates every HTTPS URL', () async {

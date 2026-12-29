@@ -8,7 +8,7 @@
 
 ### Phase 1 — Core Foundation, Time & Money (`v1.0.0`)
 - **Core Foundation (Implemented — Sub-Phase 1.1):** 3NF SQLite database with backup/restore, `en_AU` localisation, adaptive desktop/tablet/phone navigation, bundled Australian regulatory rate schedules, searchable Australian Retirement Glossary with contextual UI help and curated official HTTPS links.
-- **Time Module (Sub-Phase 1.2):** ABS Australian Life Expectancy percentile tables (singles & couples) and personalised longevity calculator.
+- **Time Module (Implemented — Sub-Phase 1.2):** Official ABS/AGA Australian Life Tables 2020–22 percentile tables (10th–95th), couple joint-survivor survival curves, personalised 9-factor longevity calculator with snapshot history, and reactive planning horizon published across modules.
 - **Money Module (Sub-Phases 1.3 – 1.10):**
   - Revenue & Expense Tracker & NAB Bank Statement ETL Pipeline
   - Electricity Usage & Expense Tracker
@@ -34,6 +34,10 @@
 | Settings & Profile | Dashboard (Mobile) |
 |---|---|
 | ![Settings](docs/images/settings_desktop.png) | ![Dashboard Mobile](docs/images/dashboard_mobile.png) |
+
+| Time Module — Percentiles & Curve | Time Module — Personalised Calculator |
+|---|---|
+| ![Time Overview](docs/images/time_overview_desktop.png) | ![Time Calculator](docs/images/time_calculator_desktop.png) |
 
 ## Getting Started
 

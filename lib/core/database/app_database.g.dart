@@ -454,8 +454,9 @@ class $MembersTable extends Members with TableInfo<$MembersTable, MemberRow> {
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL REFERENCES household_profiles(id) ON DELETE CASCADE',
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES household_profiles (id) ON DELETE CASCADE',
+    ),
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -1411,8 +1412,9 @@ class $RegulatoryRateValuesTable extends RegulatoryRateValues
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL REFERENCES regulatory_rate_tables(id) ON DELETE CASCADE',
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES regulatory_rate_tables (id) ON DELETE CASCADE',
+    ),
   );
   static const VerificationMeta _metricKeyMeta = const VerificationMeta(
     'metricKey',
@@ -2024,6 +2026,1676 @@ class AppSettingsCompanion extends UpdateCompanion<AppSettingRow> {
   }
 }
 
+class $AbsLifeTablesTable extends AbsLifeTables
+    with TableInfo<$AbsLifeTablesTable, AbsLifeTableRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $AbsLifeTablesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _tableVersionMeta = const VerificationMeta(
+    'tableVersion',
+  );
+  @override
+  late final GeneratedColumn<String> tableVersion = GeneratedColumn<String>(
+    'table_version',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _biologicalSexMeta = const VerificationMeta(
+    'biologicalSex',
+  );
+  @override
+  late final GeneratedColumn<String> biologicalSex = GeneratedColumn<String>(
+    'biological_sex',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 16,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _ageMeta = const VerificationMeta('age');
+  @override
+  late final GeneratedColumn<int> age = GeneratedColumn<int>(
+    'age',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lxMeta = const VerificationMeta('lx');
+  @override
+  late final GeneratedColumn<double> lx = GeneratedColumn<double>(
+    'lx',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _qxMeta = const VerificationMeta('qx');
+  @override
+  late final GeneratedColumn<double> qx = GeneratedColumn<double>(
+    'qx',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _exMeta = const VerificationMeta('ex');
+  @override
+  late final GeneratedColumn<double> ex = GeneratedColumn<double>(
+    'ex',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    tableVersion,
+    biologicalSex,
+    age,
+    lx,
+    qx,
+    ex,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'abs_life_tables';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<AbsLifeTableRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('table_version')) {
+      context.handle(
+        _tableVersionMeta,
+        tableVersion.isAcceptableOrUnknown(
+          data['table_version']!,
+          _tableVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_tableVersionMeta);
+    }
+    if (data.containsKey('biological_sex')) {
+      context.handle(
+        _biologicalSexMeta,
+        biologicalSex.isAcceptableOrUnknown(
+          data['biological_sex']!,
+          _biologicalSexMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_biologicalSexMeta);
+    }
+    if (data.containsKey('age')) {
+      context.handle(
+        _ageMeta,
+        age.isAcceptableOrUnknown(data['age']!, _ageMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_ageMeta);
+    }
+    if (data.containsKey('lx')) {
+      context.handle(_lxMeta, lx.isAcceptableOrUnknown(data['lx']!, _lxMeta));
+    } else if (isInserting) {
+      context.missing(_lxMeta);
+    }
+    if (data.containsKey('qx')) {
+      context.handle(_qxMeta, qx.isAcceptableOrUnknown(data['qx']!, _qxMeta));
+    } else if (isInserting) {
+      context.missing(_qxMeta);
+    }
+    if (data.containsKey('ex')) {
+      context.handle(_exMeta, ex.isAcceptableOrUnknown(data['ex']!, _exMeta));
+    } else if (isInserting) {
+      context.missing(_exMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {tableVersion, biologicalSex, age},
+  ];
+  @override
+  AbsLifeTableRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return AbsLifeTableRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      tableVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}table_version'],
+      )!,
+      biologicalSex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}biological_sex'],
+      )!,
+      age: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}age'],
+      )!,
+      lx: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}lx'],
+      )!,
+      qx: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}qx'],
+      )!,
+      ex: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}ex'],
+      )!,
+    );
+  }
+
+  @override
+  $AbsLifeTablesTable createAlias(String alias) {
+    return $AbsLifeTablesTable(attachedDatabase, alias);
+  }
+}
+
+class AbsLifeTableRow extends DataClass implements Insertable<AbsLifeTableRow> {
+  final int id;
+  final String tableVersion;
+  final String biologicalSex;
+  final int age;
+  final double lx;
+  final double qx;
+  final double ex;
+  const AbsLifeTableRow({
+    required this.id,
+    required this.tableVersion,
+    required this.biologicalSex,
+    required this.age,
+    required this.lx,
+    required this.qx,
+    required this.ex,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['table_version'] = Variable<String>(tableVersion);
+    map['biological_sex'] = Variable<String>(biologicalSex);
+    map['age'] = Variable<int>(age);
+    map['lx'] = Variable<double>(lx);
+    map['qx'] = Variable<double>(qx);
+    map['ex'] = Variable<double>(ex);
+    return map;
+  }
+
+  AbsLifeTablesCompanion toCompanion(bool nullToAbsent) {
+    return AbsLifeTablesCompanion(
+      id: Value(id),
+      tableVersion: Value(tableVersion),
+      biologicalSex: Value(biologicalSex),
+      age: Value(age),
+      lx: Value(lx),
+      qx: Value(qx),
+      ex: Value(ex),
+    );
+  }
+
+  factory AbsLifeTableRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return AbsLifeTableRow(
+      id: serializer.fromJson<int>(json['id']),
+      tableVersion: serializer.fromJson<String>(json['tableVersion']),
+      biologicalSex: serializer.fromJson<String>(json['biologicalSex']),
+      age: serializer.fromJson<int>(json['age']),
+      lx: serializer.fromJson<double>(json['lx']),
+      qx: serializer.fromJson<double>(json['qx']),
+      ex: serializer.fromJson<double>(json['ex']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'tableVersion': serializer.toJson<String>(tableVersion),
+      'biologicalSex': serializer.toJson<String>(biologicalSex),
+      'age': serializer.toJson<int>(age),
+      'lx': serializer.toJson<double>(lx),
+      'qx': serializer.toJson<double>(qx),
+      'ex': serializer.toJson<double>(ex),
+    };
+  }
+
+  AbsLifeTableRow copyWith({
+    int? id,
+    String? tableVersion,
+    String? biologicalSex,
+    int? age,
+    double? lx,
+    double? qx,
+    double? ex,
+  }) => AbsLifeTableRow(
+    id: id ?? this.id,
+    tableVersion: tableVersion ?? this.tableVersion,
+    biologicalSex: biologicalSex ?? this.biologicalSex,
+    age: age ?? this.age,
+    lx: lx ?? this.lx,
+    qx: qx ?? this.qx,
+    ex: ex ?? this.ex,
+  );
+  AbsLifeTableRow copyWithCompanion(AbsLifeTablesCompanion data) {
+    return AbsLifeTableRow(
+      id: data.id.present ? data.id.value : this.id,
+      tableVersion: data.tableVersion.present
+          ? data.tableVersion.value
+          : this.tableVersion,
+      biologicalSex: data.biologicalSex.present
+          ? data.biologicalSex.value
+          : this.biologicalSex,
+      age: data.age.present ? data.age.value : this.age,
+      lx: data.lx.present ? data.lx.value : this.lx,
+      qx: data.qx.present ? data.qx.value : this.qx,
+      ex: data.ex.present ? data.ex.value : this.ex,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AbsLifeTableRow(')
+          ..write('id: $id, ')
+          ..write('tableVersion: $tableVersion, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('age: $age, ')
+          ..write('lx: $lx, ')
+          ..write('qx: $qx, ')
+          ..write('ex: $ex')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, tableVersion, biologicalSex, age, lx, qx, ex);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is AbsLifeTableRow &&
+          other.id == this.id &&
+          other.tableVersion == this.tableVersion &&
+          other.biologicalSex == this.biologicalSex &&
+          other.age == this.age &&
+          other.lx == this.lx &&
+          other.qx == this.qx &&
+          other.ex == this.ex);
+}
+
+class AbsLifeTablesCompanion extends UpdateCompanion<AbsLifeTableRow> {
+  final Value<int> id;
+  final Value<String> tableVersion;
+  final Value<String> biologicalSex;
+  final Value<int> age;
+  final Value<double> lx;
+  final Value<double> qx;
+  final Value<double> ex;
+  const AbsLifeTablesCompanion({
+    this.id = const Value.absent(),
+    this.tableVersion = const Value.absent(),
+    this.biologicalSex = const Value.absent(),
+    this.age = const Value.absent(),
+    this.lx = const Value.absent(),
+    this.qx = const Value.absent(),
+    this.ex = const Value.absent(),
+  });
+  AbsLifeTablesCompanion.insert({
+    this.id = const Value.absent(),
+    required String tableVersion,
+    required String biologicalSex,
+    required int age,
+    required double lx,
+    required double qx,
+    required double ex,
+  }) : tableVersion = Value(tableVersion),
+       biologicalSex = Value(biologicalSex),
+       age = Value(age),
+       lx = Value(lx),
+       qx = Value(qx),
+       ex = Value(ex);
+  static Insertable<AbsLifeTableRow> custom({
+    Expression<int>? id,
+    Expression<String>? tableVersion,
+    Expression<String>? biologicalSex,
+    Expression<int>? age,
+    Expression<double>? lx,
+    Expression<double>? qx,
+    Expression<double>? ex,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (tableVersion != null) 'table_version': tableVersion,
+      if (biologicalSex != null) 'biological_sex': biologicalSex,
+      if (age != null) 'age': age,
+      if (lx != null) 'lx': lx,
+      if (qx != null) 'qx': qx,
+      if (ex != null) 'ex': ex,
+    });
+  }
+
+  AbsLifeTablesCompanion copyWith({
+    Value<int>? id,
+    Value<String>? tableVersion,
+    Value<String>? biologicalSex,
+    Value<int>? age,
+    Value<double>? lx,
+    Value<double>? qx,
+    Value<double>? ex,
+  }) {
+    return AbsLifeTablesCompanion(
+      id: id ?? this.id,
+      tableVersion: tableVersion ?? this.tableVersion,
+      biologicalSex: biologicalSex ?? this.biologicalSex,
+      age: age ?? this.age,
+      lx: lx ?? this.lx,
+      qx: qx ?? this.qx,
+      ex: ex ?? this.ex,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (tableVersion.present) {
+      map['table_version'] = Variable<String>(tableVersion.value);
+    }
+    if (biologicalSex.present) {
+      map['biological_sex'] = Variable<String>(biologicalSex.value);
+    }
+    if (age.present) {
+      map['age'] = Variable<int>(age.value);
+    }
+    if (lx.present) {
+      map['lx'] = Variable<double>(lx.value);
+    }
+    if (qx.present) {
+      map['qx'] = Variable<double>(qx.value);
+    }
+    if (ex.present) {
+      map['ex'] = Variable<double>(ex.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('AbsLifeTablesCompanion(')
+          ..write('id: $id, ')
+          ..write('tableVersion: $tableVersion, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('age: $age, ')
+          ..write('lx: $lx, ')
+          ..write('qx: $qx, ')
+          ..write('ex: $ex')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LongevityAssessmentsTable extends LongevityAssessments
+    with TableInfo<$LongevityAssessmentsTable, LongevityAssessmentRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LongevityAssessmentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _memberIdMeta = const VerificationMeta(
+    'memberId',
+  );
+  @override
+  late final GeneratedColumn<int> memberId = GeneratedColumn<int>(
+    'member_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES members (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _labelMeta = const VerificationMeta('label');
+  @override
+  late final GeneratedColumn<String> label = GeneratedColumn<String>(
+    'label',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 120,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currentAgeMeta = const VerificationMeta(
+    'currentAge',
+  );
+  @override
+  late final GeneratedColumn<int> currentAge = GeneratedColumn<int>(
+    'current_age',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _biologicalSexMeta = const VerificationMeta(
+    'biologicalSex',
+  );
+  @override
+  late final GeneratedColumn<String> biologicalSex = GeneratedColumn<String>(
+    'biological_sex',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 16,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _tableVersionMeta = const VerificationMeta(
+    'tableVersion',
+  );
+  @override
+  late final GeneratedColumn<String> tableVersion = GeneratedColumn<String>(
+    'table_version',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 40,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _baselineExpectancyYearsMeta =
+      const VerificationMeta('baselineExpectancyYears');
+  @override
+  late final GeneratedColumn<double> baselineExpectancyYears =
+      GeneratedColumn<double>(
+        'baseline_expectancy_years',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _totalAdjustmentYearsMeta =
+      const VerificationMeta('totalAdjustmentYears');
+  @override
+  late final GeneratedColumn<double> totalAdjustmentYears =
+      GeneratedColumn<double>(
+        'total_adjustment_years',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _adjustedExpectancyYearsMeta =
+      const VerificationMeta('adjustedExpectancyYears');
+  @override
+  late final GeneratedColumn<double> adjustedExpectancyYears =
+      GeneratedColumn<double>(
+        'adjusted_expectancy_years',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _selectedPercentileMeta =
+      const VerificationMeta('selectedPercentile');
+  @override
+  late final GeneratedColumn<int> selectedPercentile = GeneratedColumn<int>(
+    'selected_percentile',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _planningHorizonAgeMeta =
+      const VerificationMeta('planningHorizonAge');
+  @override
+  late final GeneratedColumn<double> planningHorizonAge =
+      GeneratedColumn<double>(
+        'planning_horizon_age',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _customHorizonAgeMeta = const VerificationMeta(
+    'customHorizonAge',
+  );
+  @override
+  late final GeneratedColumn<double> customHorizonAge = GeneratedColumn<double>(
+    'custom_horizon_age',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _assessedAtMeta = const VerificationMeta(
+    'assessedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> assessedAt = GeneratedColumn<DateTime>(
+    'assessed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    memberId,
+    label,
+    currentAge,
+    biologicalSex,
+    tableVersion,
+    baselineExpectancyYears,
+    totalAdjustmentYears,
+    adjustedExpectancyYears,
+    selectedPercentile,
+    planningHorizonAge,
+    customHorizonAge,
+    assessedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'longevity_assessments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LongevityAssessmentRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('member_id')) {
+      context.handle(
+        _memberIdMeta,
+        memberId.isAcceptableOrUnknown(data['member_id']!, _memberIdMeta),
+      );
+    }
+    if (data.containsKey('label')) {
+      context.handle(
+        _labelMeta,
+        label.isAcceptableOrUnknown(data['label']!, _labelMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_labelMeta);
+    }
+    if (data.containsKey('current_age')) {
+      context.handle(
+        _currentAgeMeta,
+        currentAge.isAcceptableOrUnknown(data['current_age']!, _currentAgeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_currentAgeMeta);
+    }
+    if (data.containsKey('biological_sex')) {
+      context.handle(
+        _biologicalSexMeta,
+        biologicalSex.isAcceptableOrUnknown(
+          data['biological_sex']!,
+          _biologicalSexMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_biologicalSexMeta);
+    }
+    if (data.containsKey('table_version')) {
+      context.handle(
+        _tableVersionMeta,
+        tableVersion.isAcceptableOrUnknown(
+          data['table_version']!,
+          _tableVersionMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_tableVersionMeta);
+    }
+    if (data.containsKey('baseline_expectancy_years')) {
+      context.handle(
+        _baselineExpectancyYearsMeta,
+        baselineExpectancyYears.isAcceptableOrUnknown(
+          data['baseline_expectancy_years']!,
+          _baselineExpectancyYearsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_baselineExpectancyYearsMeta);
+    }
+    if (data.containsKey('total_adjustment_years')) {
+      context.handle(
+        _totalAdjustmentYearsMeta,
+        totalAdjustmentYears.isAcceptableOrUnknown(
+          data['total_adjustment_years']!,
+          _totalAdjustmentYearsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalAdjustmentYearsMeta);
+    }
+    if (data.containsKey('adjusted_expectancy_years')) {
+      context.handle(
+        _adjustedExpectancyYearsMeta,
+        adjustedExpectancyYears.isAcceptableOrUnknown(
+          data['adjusted_expectancy_years']!,
+          _adjustedExpectancyYearsMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_adjustedExpectancyYearsMeta);
+    }
+    if (data.containsKey('selected_percentile')) {
+      context.handle(
+        _selectedPercentileMeta,
+        selectedPercentile.isAcceptableOrUnknown(
+          data['selected_percentile']!,
+          _selectedPercentileMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_selectedPercentileMeta);
+    }
+    if (data.containsKey('planning_horizon_age')) {
+      context.handle(
+        _planningHorizonAgeMeta,
+        planningHorizonAge.isAcceptableOrUnknown(
+          data['planning_horizon_age']!,
+          _planningHorizonAgeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_planningHorizonAgeMeta);
+    }
+    if (data.containsKey('custom_horizon_age')) {
+      context.handle(
+        _customHorizonAgeMeta,
+        customHorizonAge.isAcceptableOrUnknown(
+          data['custom_horizon_age']!,
+          _customHorizonAgeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('assessed_at')) {
+      context.handle(
+        _assessedAtMeta,
+        assessedAt.isAcceptableOrUnknown(data['assessed_at']!, _assessedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  LongevityAssessmentRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LongevityAssessmentRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      memberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}member_id'],
+      ),
+      label: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}label'],
+      )!,
+      currentAge: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_age'],
+      )!,
+      biologicalSex: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}biological_sex'],
+      )!,
+      tableVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}table_version'],
+      )!,
+      baselineExpectancyYears: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}baseline_expectancy_years'],
+      )!,
+      totalAdjustmentYears: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}total_adjustment_years'],
+      )!,
+      adjustedExpectancyYears: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}adjusted_expectancy_years'],
+      )!,
+      selectedPercentile: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}selected_percentile'],
+      )!,
+      planningHorizonAge: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}planning_horizon_age'],
+      )!,
+      customHorizonAge: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}custom_horizon_age'],
+      ),
+      assessedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}assessed_at'],
+      )!,
+    );
+  }
+
+  @override
+  $LongevityAssessmentsTable createAlias(String alias) {
+    return $LongevityAssessmentsTable(attachedDatabase, alias);
+  }
+}
+
+class LongevityAssessmentRow extends DataClass
+    implements Insertable<LongevityAssessmentRow> {
+  final int id;
+  final int? memberId;
+  final String label;
+  final int currentAge;
+  final String biologicalSex;
+  final String tableVersion;
+  final double baselineExpectancyYears;
+  final double totalAdjustmentYears;
+  final double adjustedExpectancyYears;
+  final int selectedPercentile;
+  final double planningHorizonAge;
+  final double? customHorizonAge;
+  final DateTime assessedAt;
+  const LongevityAssessmentRow({
+    required this.id,
+    this.memberId,
+    required this.label,
+    required this.currentAge,
+    required this.biologicalSex,
+    required this.tableVersion,
+    required this.baselineExpectancyYears,
+    required this.totalAdjustmentYears,
+    required this.adjustedExpectancyYears,
+    required this.selectedPercentile,
+    required this.planningHorizonAge,
+    this.customHorizonAge,
+    required this.assessedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || memberId != null) {
+      map['member_id'] = Variable<int>(memberId);
+    }
+    map['label'] = Variable<String>(label);
+    map['current_age'] = Variable<int>(currentAge);
+    map['biological_sex'] = Variable<String>(biologicalSex);
+    map['table_version'] = Variable<String>(tableVersion);
+    map['baseline_expectancy_years'] = Variable<double>(
+      baselineExpectancyYears,
+    );
+    map['total_adjustment_years'] = Variable<double>(totalAdjustmentYears);
+    map['adjusted_expectancy_years'] = Variable<double>(
+      adjustedExpectancyYears,
+    );
+    map['selected_percentile'] = Variable<int>(selectedPercentile);
+    map['planning_horizon_age'] = Variable<double>(planningHorizonAge);
+    if (!nullToAbsent || customHorizonAge != null) {
+      map['custom_horizon_age'] = Variable<double>(customHorizonAge);
+    }
+    map['assessed_at'] = Variable<DateTime>(assessedAt);
+    return map;
+  }
+
+  LongevityAssessmentsCompanion toCompanion(bool nullToAbsent) {
+    return LongevityAssessmentsCompanion(
+      id: Value(id),
+      memberId: memberId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(memberId),
+      label: Value(label),
+      currentAge: Value(currentAge),
+      biologicalSex: Value(biologicalSex),
+      tableVersion: Value(tableVersion),
+      baselineExpectancyYears: Value(baselineExpectancyYears),
+      totalAdjustmentYears: Value(totalAdjustmentYears),
+      adjustedExpectancyYears: Value(adjustedExpectancyYears),
+      selectedPercentile: Value(selectedPercentile),
+      planningHorizonAge: Value(planningHorizonAge),
+      customHorizonAge: customHorizonAge == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customHorizonAge),
+      assessedAt: Value(assessedAt),
+    );
+  }
+
+  factory LongevityAssessmentRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LongevityAssessmentRow(
+      id: serializer.fromJson<int>(json['id']),
+      memberId: serializer.fromJson<int?>(json['memberId']),
+      label: serializer.fromJson<String>(json['label']),
+      currentAge: serializer.fromJson<int>(json['currentAge']),
+      biologicalSex: serializer.fromJson<String>(json['biologicalSex']),
+      tableVersion: serializer.fromJson<String>(json['tableVersion']),
+      baselineExpectancyYears: serializer.fromJson<double>(
+        json['baselineExpectancyYears'],
+      ),
+      totalAdjustmentYears: serializer.fromJson<double>(
+        json['totalAdjustmentYears'],
+      ),
+      adjustedExpectancyYears: serializer.fromJson<double>(
+        json['adjustedExpectancyYears'],
+      ),
+      selectedPercentile: serializer.fromJson<int>(json['selectedPercentile']),
+      planningHorizonAge: serializer.fromJson<double>(
+        json['planningHorizonAge'],
+      ),
+      customHorizonAge: serializer.fromJson<double?>(json['customHorizonAge']),
+      assessedAt: serializer.fromJson<DateTime>(json['assessedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'memberId': serializer.toJson<int?>(memberId),
+      'label': serializer.toJson<String>(label),
+      'currentAge': serializer.toJson<int>(currentAge),
+      'biologicalSex': serializer.toJson<String>(biologicalSex),
+      'tableVersion': serializer.toJson<String>(tableVersion),
+      'baselineExpectancyYears': serializer.toJson<double>(
+        baselineExpectancyYears,
+      ),
+      'totalAdjustmentYears': serializer.toJson<double>(totalAdjustmentYears),
+      'adjustedExpectancyYears': serializer.toJson<double>(
+        adjustedExpectancyYears,
+      ),
+      'selectedPercentile': serializer.toJson<int>(selectedPercentile),
+      'planningHorizonAge': serializer.toJson<double>(planningHorizonAge),
+      'customHorizonAge': serializer.toJson<double?>(customHorizonAge),
+      'assessedAt': serializer.toJson<DateTime>(assessedAt),
+    };
+  }
+
+  LongevityAssessmentRow copyWith({
+    int? id,
+    Value<int?> memberId = const Value.absent(),
+    String? label,
+    int? currentAge,
+    String? biologicalSex,
+    String? tableVersion,
+    double? baselineExpectancyYears,
+    double? totalAdjustmentYears,
+    double? adjustedExpectancyYears,
+    int? selectedPercentile,
+    double? planningHorizonAge,
+    Value<double?> customHorizonAge = const Value.absent(),
+    DateTime? assessedAt,
+  }) => LongevityAssessmentRow(
+    id: id ?? this.id,
+    memberId: memberId.present ? memberId.value : this.memberId,
+    label: label ?? this.label,
+    currentAge: currentAge ?? this.currentAge,
+    biologicalSex: biologicalSex ?? this.biologicalSex,
+    tableVersion: tableVersion ?? this.tableVersion,
+    baselineExpectancyYears:
+        baselineExpectancyYears ?? this.baselineExpectancyYears,
+    totalAdjustmentYears: totalAdjustmentYears ?? this.totalAdjustmentYears,
+    adjustedExpectancyYears:
+        adjustedExpectancyYears ?? this.adjustedExpectancyYears,
+    selectedPercentile: selectedPercentile ?? this.selectedPercentile,
+    planningHorizonAge: planningHorizonAge ?? this.planningHorizonAge,
+    customHorizonAge: customHorizonAge.present
+        ? customHorizonAge.value
+        : this.customHorizonAge,
+    assessedAt: assessedAt ?? this.assessedAt,
+  );
+  LongevityAssessmentRow copyWithCompanion(LongevityAssessmentsCompanion data) {
+    return LongevityAssessmentRow(
+      id: data.id.present ? data.id.value : this.id,
+      memberId: data.memberId.present ? data.memberId.value : this.memberId,
+      label: data.label.present ? data.label.value : this.label,
+      currentAge: data.currentAge.present
+          ? data.currentAge.value
+          : this.currentAge,
+      biologicalSex: data.biologicalSex.present
+          ? data.biologicalSex.value
+          : this.biologicalSex,
+      tableVersion: data.tableVersion.present
+          ? data.tableVersion.value
+          : this.tableVersion,
+      baselineExpectancyYears: data.baselineExpectancyYears.present
+          ? data.baselineExpectancyYears.value
+          : this.baselineExpectancyYears,
+      totalAdjustmentYears: data.totalAdjustmentYears.present
+          ? data.totalAdjustmentYears.value
+          : this.totalAdjustmentYears,
+      adjustedExpectancyYears: data.adjustedExpectancyYears.present
+          ? data.adjustedExpectancyYears.value
+          : this.adjustedExpectancyYears,
+      selectedPercentile: data.selectedPercentile.present
+          ? data.selectedPercentile.value
+          : this.selectedPercentile,
+      planningHorizonAge: data.planningHorizonAge.present
+          ? data.planningHorizonAge.value
+          : this.planningHorizonAge,
+      customHorizonAge: data.customHorizonAge.present
+          ? data.customHorizonAge.value
+          : this.customHorizonAge,
+      assessedAt: data.assessedAt.present
+          ? data.assessedAt.value
+          : this.assessedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LongevityAssessmentRow(')
+          ..write('id: $id, ')
+          ..write('memberId: $memberId, ')
+          ..write('label: $label, ')
+          ..write('currentAge: $currentAge, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('tableVersion: $tableVersion, ')
+          ..write('baselineExpectancyYears: $baselineExpectancyYears, ')
+          ..write('totalAdjustmentYears: $totalAdjustmentYears, ')
+          ..write('adjustedExpectancyYears: $adjustedExpectancyYears, ')
+          ..write('selectedPercentile: $selectedPercentile, ')
+          ..write('planningHorizonAge: $planningHorizonAge, ')
+          ..write('customHorizonAge: $customHorizonAge, ')
+          ..write('assessedAt: $assessedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    memberId,
+    label,
+    currentAge,
+    biologicalSex,
+    tableVersion,
+    baselineExpectancyYears,
+    totalAdjustmentYears,
+    adjustedExpectancyYears,
+    selectedPercentile,
+    planningHorizonAge,
+    customHorizonAge,
+    assessedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LongevityAssessmentRow &&
+          other.id == this.id &&
+          other.memberId == this.memberId &&
+          other.label == this.label &&
+          other.currentAge == this.currentAge &&
+          other.biologicalSex == this.biologicalSex &&
+          other.tableVersion == this.tableVersion &&
+          other.baselineExpectancyYears == this.baselineExpectancyYears &&
+          other.totalAdjustmentYears == this.totalAdjustmentYears &&
+          other.adjustedExpectancyYears == this.adjustedExpectancyYears &&
+          other.selectedPercentile == this.selectedPercentile &&
+          other.planningHorizonAge == this.planningHorizonAge &&
+          other.customHorizonAge == this.customHorizonAge &&
+          other.assessedAt == this.assessedAt);
+}
+
+class LongevityAssessmentsCompanion
+    extends UpdateCompanion<LongevityAssessmentRow> {
+  final Value<int> id;
+  final Value<int?> memberId;
+  final Value<String> label;
+  final Value<int> currentAge;
+  final Value<String> biologicalSex;
+  final Value<String> tableVersion;
+  final Value<double> baselineExpectancyYears;
+  final Value<double> totalAdjustmentYears;
+  final Value<double> adjustedExpectancyYears;
+  final Value<int> selectedPercentile;
+  final Value<double> planningHorizonAge;
+  final Value<double?> customHorizonAge;
+  final Value<DateTime> assessedAt;
+  const LongevityAssessmentsCompanion({
+    this.id = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.label = const Value.absent(),
+    this.currentAge = const Value.absent(),
+    this.biologicalSex = const Value.absent(),
+    this.tableVersion = const Value.absent(),
+    this.baselineExpectancyYears = const Value.absent(),
+    this.totalAdjustmentYears = const Value.absent(),
+    this.adjustedExpectancyYears = const Value.absent(),
+    this.selectedPercentile = const Value.absent(),
+    this.planningHorizonAge = const Value.absent(),
+    this.customHorizonAge = const Value.absent(),
+    this.assessedAt = const Value.absent(),
+  });
+  LongevityAssessmentsCompanion.insert({
+    this.id = const Value.absent(),
+    this.memberId = const Value.absent(),
+    required String label,
+    required int currentAge,
+    required String biologicalSex,
+    required String tableVersion,
+    required double baselineExpectancyYears,
+    required double totalAdjustmentYears,
+    required double adjustedExpectancyYears,
+    required int selectedPercentile,
+    required double planningHorizonAge,
+    this.customHorizonAge = const Value.absent(),
+    this.assessedAt = const Value.absent(),
+  }) : label = Value(label),
+       currentAge = Value(currentAge),
+       biologicalSex = Value(biologicalSex),
+       tableVersion = Value(tableVersion),
+       baselineExpectancyYears = Value(baselineExpectancyYears),
+       totalAdjustmentYears = Value(totalAdjustmentYears),
+       adjustedExpectancyYears = Value(adjustedExpectancyYears),
+       selectedPercentile = Value(selectedPercentile),
+       planningHorizonAge = Value(planningHorizonAge);
+  static Insertable<LongevityAssessmentRow> custom({
+    Expression<int>? id,
+    Expression<int>? memberId,
+    Expression<String>? label,
+    Expression<int>? currentAge,
+    Expression<String>? biologicalSex,
+    Expression<String>? tableVersion,
+    Expression<double>? baselineExpectancyYears,
+    Expression<double>? totalAdjustmentYears,
+    Expression<double>? adjustedExpectancyYears,
+    Expression<int>? selectedPercentile,
+    Expression<double>? planningHorizonAge,
+    Expression<double>? customHorizonAge,
+    Expression<DateTime>? assessedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (memberId != null) 'member_id': memberId,
+      if (label != null) 'label': label,
+      if (currentAge != null) 'current_age': currentAge,
+      if (biologicalSex != null) 'biological_sex': biologicalSex,
+      if (tableVersion != null) 'table_version': tableVersion,
+      if (baselineExpectancyYears != null)
+        'baseline_expectancy_years': baselineExpectancyYears,
+      if (totalAdjustmentYears != null)
+        'total_adjustment_years': totalAdjustmentYears,
+      if (adjustedExpectancyYears != null)
+        'adjusted_expectancy_years': adjustedExpectancyYears,
+      if (selectedPercentile != null) 'selected_percentile': selectedPercentile,
+      if (planningHorizonAge != null)
+        'planning_horizon_age': planningHorizonAge,
+      if (customHorizonAge != null) 'custom_horizon_age': customHorizonAge,
+      if (assessedAt != null) 'assessed_at': assessedAt,
+    });
+  }
+
+  LongevityAssessmentsCompanion copyWith({
+    Value<int>? id,
+    Value<int?>? memberId,
+    Value<String>? label,
+    Value<int>? currentAge,
+    Value<String>? biologicalSex,
+    Value<String>? tableVersion,
+    Value<double>? baselineExpectancyYears,
+    Value<double>? totalAdjustmentYears,
+    Value<double>? adjustedExpectancyYears,
+    Value<int>? selectedPercentile,
+    Value<double>? planningHorizonAge,
+    Value<double?>? customHorizonAge,
+    Value<DateTime>? assessedAt,
+  }) {
+    return LongevityAssessmentsCompanion(
+      id: id ?? this.id,
+      memberId: memberId ?? this.memberId,
+      label: label ?? this.label,
+      currentAge: currentAge ?? this.currentAge,
+      biologicalSex: biologicalSex ?? this.biologicalSex,
+      tableVersion: tableVersion ?? this.tableVersion,
+      baselineExpectancyYears:
+          baselineExpectancyYears ?? this.baselineExpectancyYears,
+      totalAdjustmentYears: totalAdjustmentYears ?? this.totalAdjustmentYears,
+      adjustedExpectancyYears:
+          adjustedExpectancyYears ?? this.adjustedExpectancyYears,
+      selectedPercentile: selectedPercentile ?? this.selectedPercentile,
+      planningHorizonAge: planningHorizonAge ?? this.planningHorizonAge,
+      customHorizonAge: customHorizonAge ?? this.customHorizonAge,
+      assessedAt: assessedAt ?? this.assessedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (memberId.present) {
+      map['member_id'] = Variable<int>(memberId.value);
+    }
+    if (label.present) {
+      map['label'] = Variable<String>(label.value);
+    }
+    if (currentAge.present) {
+      map['current_age'] = Variable<int>(currentAge.value);
+    }
+    if (biologicalSex.present) {
+      map['biological_sex'] = Variable<String>(biologicalSex.value);
+    }
+    if (tableVersion.present) {
+      map['table_version'] = Variable<String>(tableVersion.value);
+    }
+    if (baselineExpectancyYears.present) {
+      map['baseline_expectancy_years'] = Variable<double>(
+        baselineExpectancyYears.value,
+      );
+    }
+    if (totalAdjustmentYears.present) {
+      map['total_adjustment_years'] = Variable<double>(
+        totalAdjustmentYears.value,
+      );
+    }
+    if (adjustedExpectancyYears.present) {
+      map['adjusted_expectancy_years'] = Variable<double>(
+        adjustedExpectancyYears.value,
+      );
+    }
+    if (selectedPercentile.present) {
+      map['selected_percentile'] = Variable<int>(selectedPercentile.value);
+    }
+    if (planningHorizonAge.present) {
+      map['planning_horizon_age'] = Variable<double>(planningHorizonAge.value);
+    }
+    if (customHorizonAge.present) {
+      map['custom_horizon_age'] = Variable<double>(customHorizonAge.value);
+    }
+    if (assessedAt.present) {
+      map['assessed_at'] = Variable<DateTime>(assessedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LongevityAssessmentsCompanion(')
+          ..write('id: $id, ')
+          ..write('memberId: $memberId, ')
+          ..write('label: $label, ')
+          ..write('currentAge: $currentAge, ')
+          ..write('biologicalSex: $biologicalSex, ')
+          ..write('tableVersion: $tableVersion, ')
+          ..write('baselineExpectancyYears: $baselineExpectancyYears, ')
+          ..write('totalAdjustmentYears: $totalAdjustmentYears, ')
+          ..write('adjustedExpectancyYears: $adjustedExpectancyYears, ')
+          ..write('selectedPercentile: $selectedPercentile, ')
+          ..write('planningHorizonAge: $planningHorizonAge, ')
+          ..write('customHorizonAge: $customHorizonAge, ')
+          ..write('assessedAt: $assessedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $LongevityFactorInputsTable extends LongevityFactorInputs
+    with TableInfo<$LongevityFactorInputsTable, LongevityFactorInputRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $LongevityFactorInputsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _assessmentIdMeta = const VerificationMeta(
+    'assessmentId',
+  );
+  @override
+  late final GeneratedColumn<int> assessmentId = GeneratedColumn<int>(
+    'assessment_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES longevity_assessments (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _factorKeyMeta = const VerificationMeta(
+    'factorKey',
+  );
+  @override
+  late final GeneratedColumn<String> factorKey = GeneratedColumn<String>(
+    'factor_key',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 60,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _selectedOptionKeyMeta = const VerificationMeta(
+    'selectedOptionKey',
+  );
+  @override
+  late final GeneratedColumn<String> selectedOptionKey =
+      GeneratedColumn<String>(
+        'selected_option_key',
+        aliasedName,
+        false,
+        additionalChecks: GeneratedColumn.checkTextLength(
+          minTextLength: 1,
+          maxTextLength: 60,
+        ),
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _yearDeltaMeta = const VerificationMeta(
+    'yearDelta',
+  );
+  @override
+  late final GeneratedColumn<double> yearDelta = GeneratedColumn<double>(
+    'year_delta',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    assessmentId,
+    factorKey,
+    selectedOptionKey,
+    yearDelta,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'longevity_factor_inputs';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<LongevityFactorInputRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('assessment_id')) {
+      context.handle(
+        _assessmentIdMeta,
+        assessmentId.isAcceptableOrUnknown(
+          data['assessment_id']!,
+          _assessmentIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_assessmentIdMeta);
+    }
+    if (data.containsKey('factor_key')) {
+      context.handle(
+        _factorKeyMeta,
+        factorKey.isAcceptableOrUnknown(data['factor_key']!, _factorKeyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_factorKeyMeta);
+    }
+    if (data.containsKey('selected_option_key')) {
+      context.handle(
+        _selectedOptionKeyMeta,
+        selectedOptionKey.isAcceptableOrUnknown(
+          data['selected_option_key']!,
+          _selectedOptionKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_selectedOptionKeyMeta);
+    }
+    if (data.containsKey('year_delta')) {
+      context.handle(
+        _yearDeltaMeta,
+        yearDelta.isAcceptableOrUnknown(data['year_delta']!, _yearDeltaMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_yearDeltaMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {assessmentId, factorKey},
+  ];
+  @override
+  LongevityFactorInputRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return LongevityFactorInputRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      assessmentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}assessment_id'],
+      )!,
+      factorKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}factor_key'],
+      )!,
+      selectedOptionKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selected_option_key'],
+      )!,
+      yearDelta: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}year_delta'],
+      )!,
+    );
+  }
+
+  @override
+  $LongevityFactorInputsTable createAlias(String alias) {
+    return $LongevityFactorInputsTable(attachedDatabase, alias);
+  }
+}
+
+class LongevityFactorInputRow extends DataClass
+    implements Insertable<LongevityFactorInputRow> {
+  final int id;
+  final int assessmentId;
+  final String factorKey;
+  final String selectedOptionKey;
+  final double yearDelta;
+  const LongevityFactorInputRow({
+    required this.id,
+    required this.assessmentId,
+    required this.factorKey,
+    required this.selectedOptionKey,
+    required this.yearDelta,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['assessment_id'] = Variable<int>(assessmentId);
+    map['factor_key'] = Variable<String>(factorKey);
+    map['selected_option_key'] = Variable<String>(selectedOptionKey);
+    map['year_delta'] = Variable<double>(yearDelta);
+    return map;
+  }
+
+  LongevityFactorInputsCompanion toCompanion(bool nullToAbsent) {
+    return LongevityFactorInputsCompanion(
+      id: Value(id),
+      assessmentId: Value(assessmentId),
+      factorKey: Value(factorKey),
+      selectedOptionKey: Value(selectedOptionKey),
+      yearDelta: Value(yearDelta),
+    );
+  }
+
+  factory LongevityFactorInputRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return LongevityFactorInputRow(
+      id: serializer.fromJson<int>(json['id']),
+      assessmentId: serializer.fromJson<int>(json['assessmentId']),
+      factorKey: serializer.fromJson<String>(json['factorKey']),
+      selectedOptionKey: serializer.fromJson<String>(json['selectedOptionKey']),
+      yearDelta: serializer.fromJson<double>(json['yearDelta']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'assessmentId': serializer.toJson<int>(assessmentId),
+      'factorKey': serializer.toJson<String>(factorKey),
+      'selectedOptionKey': serializer.toJson<String>(selectedOptionKey),
+      'yearDelta': serializer.toJson<double>(yearDelta),
+    };
+  }
+
+  LongevityFactorInputRow copyWith({
+    int? id,
+    int? assessmentId,
+    String? factorKey,
+    String? selectedOptionKey,
+    double? yearDelta,
+  }) => LongevityFactorInputRow(
+    id: id ?? this.id,
+    assessmentId: assessmentId ?? this.assessmentId,
+    factorKey: factorKey ?? this.factorKey,
+    selectedOptionKey: selectedOptionKey ?? this.selectedOptionKey,
+    yearDelta: yearDelta ?? this.yearDelta,
+  );
+  LongevityFactorInputRow copyWithCompanion(
+    LongevityFactorInputsCompanion data,
+  ) {
+    return LongevityFactorInputRow(
+      id: data.id.present ? data.id.value : this.id,
+      assessmentId: data.assessmentId.present
+          ? data.assessmentId.value
+          : this.assessmentId,
+      factorKey: data.factorKey.present ? data.factorKey.value : this.factorKey,
+      selectedOptionKey: data.selectedOptionKey.present
+          ? data.selectedOptionKey.value
+          : this.selectedOptionKey,
+      yearDelta: data.yearDelta.present ? data.yearDelta.value : this.yearDelta,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LongevityFactorInputRow(')
+          ..write('id: $id, ')
+          ..write('assessmentId: $assessmentId, ')
+          ..write('factorKey: $factorKey, ')
+          ..write('selectedOptionKey: $selectedOptionKey, ')
+          ..write('yearDelta: $yearDelta')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, assessmentId, factorKey, selectedOptionKey, yearDelta);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is LongevityFactorInputRow &&
+          other.id == this.id &&
+          other.assessmentId == this.assessmentId &&
+          other.factorKey == this.factorKey &&
+          other.selectedOptionKey == this.selectedOptionKey &&
+          other.yearDelta == this.yearDelta);
+}
+
+class LongevityFactorInputsCompanion
+    extends UpdateCompanion<LongevityFactorInputRow> {
+  final Value<int> id;
+  final Value<int> assessmentId;
+  final Value<String> factorKey;
+  final Value<String> selectedOptionKey;
+  final Value<double> yearDelta;
+  const LongevityFactorInputsCompanion({
+    this.id = const Value.absent(),
+    this.assessmentId = const Value.absent(),
+    this.factorKey = const Value.absent(),
+    this.selectedOptionKey = const Value.absent(),
+    this.yearDelta = const Value.absent(),
+  });
+  LongevityFactorInputsCompanion.insert({
+    this.id = const Value.absent(),
+    required int assessmentId,
+    required String factorKey,
+    required String selectedOptionKey,
+    required double yearDelta,
+  }) : assessmentId = Value(assessmentId),
+       factorKey = Value(factorKey),
+       selectedOptionKey = Value(selectedOptionKey),
+       yearDelta = Value(yearDelta);
+  static Insertable<LongevityFactorInputRow> custom({
+    Expression<int>? id,
+    Expression<int>? assessmentId,
+    Expression<String>? factorKey,
+    Expression<String>? selectedOptionKey,
+    Expression<double>? yearDelta,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (assessmentId != null) 'assessment_id': assessmentId,
+      if (factorKey != null) 'factor_key': factorKey,
+      if (selectedOptionKey != null) 'selected_option_key': selectedOptionKey,
+      if (yearDelta != null) 'year_delta': yearDelta,
+    });
+  }
+
+  LongevityFactorInputsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? assessmentId,
+    Value<String>? factorKey,
+    Value<String>? selectedOptionKey,
+    Value<double>? yearDelta,
+  }) {
+    return LongevityFactorInputsCompanion(
+      id: id ?? this.id,
+      assessmentId: assessmentId ?? this.assessmentId,
+      factorKey: factorKey ?? this.factorKey,
+      selectedOptionKey: selectedOptionKey ?? this.selectedOptionKey,
+      yearDelta: yearDelta ?? this.yearDelta,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (assessmentId.present) {
+      map['assessment_id'] = Variable<int>(assessmentId.value);
+    }
+    if (factorKey.present) {
+      map['factor_key'] = Variable<String>(factorKey.value);
+    }
+    if (selectedOptionKey.present) {
+      map['selected_option_key'] = Variable<String>(selectedOptionKey.value);
+    }
+    if (yearDelta.present) {
+      map['year_delta'] = Variable<double>(yearDelta.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('LongevityFactorInputsCompanion(')
+          ..write('id: $id, ')
+          ..write('assessmentId: $assessmentId, ')
+          ..write('factorKey: $factorKey, ')
+          ..write('selectedOptionKey: $selectedOptionKey, ')
+          ..write('yearDelta: $yearDelta')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -2035,6 +3707,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $RegulatoryRateValuesTable regulatoryRateValues =
       $RegulatoryRateValuesTable(this);
   late final $AppSettingsTable appSettings = $AppSettingsTable(this);
+  late final $AbsLifeTablesTable absLifeTables = $AbsLifeTablesTable(this);
+  late final $LongevityAssessmentsTable longevityAssessments =
+      $LongevityAssessmentsTable(this);
+  late final $LongevityFactorInputsTable longevityFactorInputs =
+      $LongevityFactorInputsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -2045,6 +3722,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     regulatoryRateTables,
     regulatoryRateValues,
     appSettings,
+    absLifeTables,
+    longevityAssessments,
+    longevityFactorInputs,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -2061,6 +3741,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('regulatory_rate_values', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'members',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('longevity_assessments', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'longevity_assessments',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('longevity_factor_inputs', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -2101,10 +3795,7 @@ final class $$HouseholdProfilesTableReferences
     _$AppDatabase db,
   ) => MultiTypedResultKey.fromTable(
     db.members,
-    aliasName: $_aliasNameGenerator(
-      db.householdProfiles.id,
-      db.members.householdId,
-    ),
+    aliasName: 'household_profiles__id__members__household_id',
   );
 
   $$MembersTableProcessedTableManager get membersRefs {
@@ -2348,7 +4039,9 @@ class $$HouseholdProfilesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$HouseholdProfilesTable, HouseholdProfileRow>(
+                    table,
+                  ),
                   $$HouseholdProfilesTableReferences(db, table, e),
                 ),
               )
@@ -2361,10 +4054,11 @@ class $$HouseholdProfilesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (membersRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       HouseholdProfileRow,
                       $HouseholdProfilesTable,
-                      MemberRow
+                      MemberRow,
+                      $MembersTable
                     >(
                       currentTable: table,
                       referencedTable: $$HouseholdProfilesTableReferences
@@ -2375,10 +4069,8 @@ class $$HouseholdProfilesTableTableManager
                             table,
                             p0,
                           ).membersRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.householdId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'household_id',
                       typedResults: items,
                     ),
                 ];
@@ -2403,35 +4095,32 @@ typedef $$HouseholdProfilesTableProcessedTableManager =
       HouseholdProfileRow,
       PrefetchHooks Function({bool membersRefs})
     >;
-typedef $$MembersTableCreateCompanionBuilder =
-    MembersCompanion Function({
-      Value<int> id,
-      required int householdId,
-      required String name,
-      required DateTime dateOfBirth,
-      required String biologicalSex,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-    });
-typedef $$MembersTableUpdateCompanionBuilder =
-    MembersCompanion Function({
-      Value<int> id,
-      Value<int> householdId,
-      Value<String> name,
-      Value<DateTime> dateOfBirth,
-      Value<String> biologicalSex,
-      Value<DateTime> createdAt,
-      Value<DateTime> updatedAt,
-    });
+typedef $$MembersTableCreateCompanionBuilder = MembersCompanion Function({
+  Value<int> id,
+  required int householdId,
+  required String name,
+  required DateTime dateOfBirth,
+  required String biologicalSex,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
+typedef $$MembersTableUpdateCompanionBuilder = MembersCompanion Function({
+  Value<int> id,
+  Value<int> householdId,
+  Value<String> name,
+  Value<DateTime> dateOfBirth,
+  Value<String> biologicalSex,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+});
 
 final class $$MembersTableReferences
     extends BaseReferences<_$AppDatabase, $MembersTable, MemberRow> {
   $$MembersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static $HouseholdProfilesTable _householdIdTable(_$AppDatabase db) =>
-      db.householdProfiles.createAlias(
-        $_aliasNameGenerator(db.members.householdId, db.householdProfiles.id),
-      );
+  static $HouseholdProfilesTable _householdIdTable(_$AppDatabase db) => db
+      .householdProfiles
+      .createAlias('members__household_id__household_profiles__id');
 
   $$HouseholdProfilesTableProcessedTableManager get householdId {
     final $_column = $_itemColumn<int>('household_id')!;
@@ -2444,6 +4133,31 @@ final class $$MembersTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $LongevityAssessmentsTable,
+    List<LongevityAssessmentRow>
+  >
+  _longevityAssessmentsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.longevityAssessments,
+        aliasName: 'members__id__longevity_assessments__member_id',
+      );
+
+  $$LongevityAssessmentsTableProcessedTableManager
+  get longevityAssessmentsRefs {
+    final manager = $$LongevityAssessmentsTableTableManager(
+      $_db,
+      $_db.longevityAssessments,
+    ).filter((f) => f.memberId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _longevityAssessmentsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -2508,6 +4222,31 @@ class $$MembersTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> longevityAssessmentsRefs(
+    Expression<bool> Function($$LongevityAssessmentsTableFilterComposer f) f,
+  ) {
+    final $$LongevityAssessmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.longevityAssessments,
+      getReferencedColumn: (t) => t.memberId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LongevityAssessmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.longevityAssessments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -2628,6 +4367,32 @@ class $$MembersTableAnnotationComposer
         );
     return composer;
   }
+
+  Expression<T> longevityAssessmentsRefs<T extends Object>(
+    Expression<T> Function($$LongevityAssessmentsTableAnnotationComposer a) f,
+  ) {
+    final $$LongevityAssessmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.longevityAssessments,
+          getReferencedColumn: (t) => t.memberId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$LongevityAssessmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.longevityAssessments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$MembersTableTableManager
@@ -2643,7 +4408,10 @@ class $$MembersTableTableManager
           $$MembersTableUpdateCompanionBuilder,
           (MemberRow, $$MembersTableReferences),
           MemberRow,
-          PrefetchHooks Function({bool householdId})
+          PrefetchHooks Function({
+            bool householdId,
+            bool longevityAssessmentsRefs,
+          })
         > {
   $$MembersTableTableManager(_$AppDatabase db, $MembersTable table)
     : super(
@@ -2695,52 +4463,74 @@ class $$MembersTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<$MembersTable, MemberRow>(table),
                   $$MembersTableReferences(db, table, e),
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({householdId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (householdId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.householdId,
-                                referencedTable: $$MembersTableReferences
-                                    ._householdIdTable(db),
-                                referencedColumn: $$MembersTableReferences
-                                    ._householdIdTable(db)
-                                    .id,
-                              )
-                              as T;
-                    }
+          prefetchHooksCallback:
+              ({householdId = false, longevityAssessmentsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (longevityAssessmentsRefs) db.longevityAssessments,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (householdId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.householdId,
+                            referencedTable: $$MembersTableReferences
+                                ._householdIdTable(db),
+                            referencedColumn: $$MembersTableReferences
+                                ._householdIdTable(db)
+                                .id,
+                          ) as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (longevityAssessmentsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MemberRow,
+                          $MembersTable,
+                          LongevityAssessmentRow,
+                          $LongevityAssessmentsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MembersTableReferences
+                              ._longevityAssessmentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MembersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).longevityAssessmentsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'member_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -2757,7 +4547,7 @@ typedef $$MembersTableProcessedTableManager =
       $$MembersTableUpdateCompanionBuilder,
       (MemberRow, $$MembersTableReferences),
       MemberRow,
-      PrefetchHooks Function({bool householdId})
+      PrefetchHooks Function({bool householdId, bool longevityAssessmentsRefs})
     >;
 typedef $$RegulatoryRateTablesTableCreateCompanionBuilder =
     RegulatoryRateTablesCompanion Function({
@@ -2800,10 +4590,8 @@ final class $$RegulatoryRateTablesTableReferences
   _regulatoryRateValuesRefsTable(_$AppDatabase db) =>
       MultiTypedResultKey.fromTable(
         db.regulatoryRateValues,
-        aliasName: $_aliasNameGenerator(
-          db.regulatoryRateTables.id,
-          db.regulatoryRateValues.rateTableId,
-        ),
+        aliasName:
+            'regulatory_rate_tables__id__regulatory_rate_values__rate_table_id',
       );
 
   $$RegulatoryRateValuesTableProcessedTableManager
@@ -3071,7 +4859,10 @@ class $$RegulatoryRateTablesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $RegulatoryRateTablesTable,
+                    RegulatoryRateTableRow
+                  >(table),
                   $$RegulatoryRateTablesTableReferences(db, table, e),
                 ),
               )
@@ -3086,10 +4877,11 @@ class $$RegulatoryRateTablesTableTableManager
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (regulatoryRateValuesRefs)
-                    await $_getPrefetchedData<
+                    await $_getPrefetchedDataByColumns<
                       RegulatoryRateTableRow,
                       $RegulatoryRateTablesTable,
-                      RegulatoryRateValueRow
+                      RegulatoryRateValueRow,
+                      $RegulatoryRateValuesTable
                     >(
                       currentTable: table,
                       referencedTable: $$RegulatoryRateTablesTableReferences
@@ -3100,10 +4892,8 @@ class $$RegulatoryRateTablesTableTableManager
                             table,
                             p0,
                           ).regulatoryRateValuesRefs,
-                      referencedItemsForCurrentItem: (item, referencedItems) =>
-                          referencedItems.where(
-                            (e) => e.rateTableId == item.id,
-                          ),
+                      currentColumn: 'id',
+                      referencedColumn: 'rate_table_id',
                       typedResults: items,
                     ),
                 ];
@@ -3158,10 +4948,7 @@ final class $$RegulatoryRateValuesTableReferences
 
   static $RegulatoryRateTablesTable _rateTableIdTable(_$AppDatabase db) =>
       db.regulatoryRateTables.createAlias(
-        $_aliasNameGenerator(
-          db.regulatoryRateValues.rateTableId,
-          db.regulatoryRateTables.id,
-        ),
+        'regulatory_rate_values__rate_table_id__regulatory_rate_tables__id',
       );
 
   $$RegulatoryRateTablesTableProcessedTableManager get rateTableId {
@@ -3382,7 +5169,10 @@ class $$RegulatoryRateValuesTableTableManager
           withReferenceMapper: (p0) => p0
               .map(
                 (e) => (
-                  e.readTable(table),
+                  e.readTable<
+                    $RegulatoryRateValuesTable,
+                    RegulatoryRateValueRow
+                  >(table),
                   $$RegulatoryRateValuesTableReferences(db, table, e),
                 ),
               )
@@ -3408,19 +5198,15 @@ class $$RegulatoryRateValuesTableTableManager
                     >
                   >(state) {
                     if (rateTableId) {
-                      state =
-                          state.withJoin(
-                                currentTable: table,
-                                currentColumn: table.rateTableId,
-                                referencedTable:
-                                    $$RegulatoryRateValuesTableReferences
-                                        ._rateTableIdTable(db),
-                                referencedColumn:
-                                    $$RegulatoryRateValuesTableReferences
-                                        ._rateTableIdTable(db)
-                                        .id,
-                              )
-                              as T;
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.rateTableId,
+                        referencedTable: $$RegulatoryRateValuesTableReferences
+                            ._rateTableIdTable(db),
+                        referencedColumn: $$RegulatoryRateValuesTableReferences
+                            ._rateTableIdTable(db)
+                            .id,
+                      ) as T;
                     }
 
                     return state;
@@ -3603,7 +5389,16 @@ class $$AppSettingsTableTableManager
                 updatedAt: updatedAt,
               ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$AppSettingsTable, AppSettingRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AppSettingsTable,
+                    AppSettingRow
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
         ),
@@ -3627,6 +5422,1197 @@ typedef $$AppSettingsTableProcessedTableManager =
       AppSettingRow,
       PrefetchHooks Function()
     >;
+typedef $$AbsLifeTablesTableCreateCompanionBuilder =
+    AbsLifeTablesCompanion Function({
+      Value<int> id,
+      required String tableVersion,
+      required String biologicalSex,
+      required int age,
+      required double lx,
+      required double qx,
+      required double ex,
+    });
+typedef $$AbsLifeTablesTableUpdateCompanionBuilder =
+    AbsLifeTablesCompanion Function({
+      Value<int> id,
+      Value<String> tableVersion,
+      Value<String> biologicalSex,
+      Value<int> age,
+      Value<double> lx,
+      Value<double> qx,
+      Value<double> ex,
+    });
+
+class $$AbsLifeTablesTableFilterComposer
+    extends Composer<_$AppDatabase, $AbsLifeTablesTable> {
+  $$AbsLifeTablesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get age => $composableBuilder(
+    column: $table.age,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get lx => $composableBuilder(
+    column: $table.lx,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get qx => $composableBuilder(
+    column: $table.qx,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get ex => $composableBuilder(
+    column: $table.ex,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$AbsLifeTablesTableOrderingComposer
+    extends Composer<_$AppDatabase, $AbsLifeTablesTable> {
+  $$AbsLifeTablesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get age => $composableBuilder(
+    column: $table.age,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get lx => $composableBuilder(
+    column: $table.lx,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get qx => $composableBuilder(
+    column: $table.qx,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get ex => $composableBuilder(
+    column: $table.ex,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$AbsLifeTablesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $AbsLifeTablesTable> {
+  $$AbsLifeTablesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get age =>
+      $composableBuilder(column: $table.age, builder: (column) => column);
+
+  GeneratedColumn<double> get lx =>
+      $composableBuilder(column: $table.lx, builder: (column) => column);
+
+  GeneratedColumn<double> get qx =>
+      $composableBuilder(column: $table.qx, builder: (column) => column);
+
+  GeneratedColumn<double> get ex =>
+      $composableBuilder(column: $table.ex, builder: (column) => column);
+}
+
+class $$AbsLifeTablesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $AbsLifeTablesTable,
+          AbsLifeTableRow,
+          $$AbsLifeTablesTableFilterComposer,
+          $$AbsLifeTablesTableOrderingComposer,
+          $$AbsLifeTablesTableAnnotationComposer,
+          $$AbsLifeTablesTableCreateCompanionBuilder,
+          $$AbsLifeTablesTableUpdateCompanionBuilder,
+          (
+            AbsLifeTableRow,
+            BaseReferences<_$AppDatabase, $AbsLifeTablesTable, AbsLifeTableRow>,
+          ),
+          AbsLifeTableRow,
+          PrefetchHooks Function()
+        > {
+  $$AbsLifeTablesTableTableManager(_$AppDatabase db, $AbsLifeTablesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$AbsLifeTablesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$AbsLifeTablesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$AbsLifeTablesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> tableVersion = const Value.absent(),
+                Value<String> biologicalSex = const Value.absent(),
+                Value<int> age = const Value.absent(),
+                Value<double> lx = const Value.absent(),
+                Value<double> qx = const Value.absent(),
+                Value<double> ex = const Value.absent(),
+              }) => AbsLifeTablesCompanion(
+                id: id,
+                tableVersion: tableVersion,
+                biologicalSex: biologicalSex,
+                age: age,
+                lx: lx,
+                qx: qx,
+                ex: ex,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String tableVersion,
+                required String biologicalSex,
+                required int age,
+                required double lx,
+                required double qx,
+                required double ex,
+              }) => AbsLifeTablesCompanion.insert(
+                id: id,
+                tableVersion: tableVersion,
+                biologicalSex: biologicalSex,
+                age: age,
+                lx: lx,
+                qx: qx,
+                ex: ex,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$AbsLifeTablesTable, AbsLifeTableRow>(table),
+                  BaseReferences<
+                    _$AppDatabase,
+                    $AbsLifeTablesTable,
+                    AbsLifeTableRow
+                  >(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$AbsLifeTablesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $AbsLifeTablesTable,
+      AbsLifeTableRow,
+      $$AbsLifeTablesTableFilterComposer,
+      $$AbsLifeTablesTableOrderingComposer,
+      $$AbsLifeTablesTableAnnotationComposer,
+      $$AbsLifeTablesTableCreateCompanionBuilder,
+      $$AbsLifeTablesTableUpdateCompanionBuilder,
+      (
+        AbsLifeTableRow,
+        BaseReferences<_$AppDatabase, $AbsLifeTablesTable, AbsLifeTableRow>,
+      ),
+      AbsLifeTableRow,
+      PrefetchHooks Function()
+    >;
+typedef $$LongevityAssessmentsTableCreateCompanionBuilder =
+    LongevityAssessmentsCompanion Function({
+      Value<int> id,
+      Value<int?> memberId,
+      required String label,
+      required int currentAge,
+      required String biologicalSex,
+      required String tableVersion,
+      required double baselineExpectancyYears,
+      required double totalAdjustmentYears,
+      required double adjustedExpectancyYears,
+      required int selectedPercentile,
+      required double planningHorizonAge,
+      Value<double?> customHorizonAge,
+      Value<DateTime> assessedAt,
+    });
+typedef $$LongevityAssessmentsTableUpdateCompanionBuilder =
+    LongevityAssessmentsCompanion Function({
+      Value<int> id,
+      Value<int?> memberId,
+      Value<String> label,
+      Value<int> currentAge,
+      Value<String> biologicalSex,
+      Value<String> tableVersion,
+      Value<double> baselineExpectancyYears,
+      Value<double> totalAdjustmentYears,
+      Value<double> adjustedExpectancyYears,
+      Value<int> selectedPercentile,
+      Value<double> planningHorizonAge,
+      Value<double?> customHorizonAge,
+      Value<DateTime> assessedAt,
+    });
+
+final class $$LongevityAssessmentsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $LongevityAssessmentsTable,
+          LongevityAssessmentRow
+        > {
+  $$LongevityAssessmentsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MembersTable _memberIdTable(_$AppDatabase db) =>
+      db.members.createAlias('longevity_assessments__member_id__members__id');
+
+  $$MembersTableProcessedTableManager? get memberId {
+    final $_column = $_itemColumn<int>('member_id');
+    if ($_column == null) return null;
+    final manager = $$MembersTableTableManager(
+      $_db,
+      $_db.members,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_memberIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $LongevityFactorInputsTable,
+    List<LongevityFactorInputRow>
+  >
+  _longevityFactorInputsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.longevityFactorInputs,
+        aliasName:
+            'longevity_assessments__id__longevity_factor_inputs__assessment_id',
+      );
+
+  $$LongevityFactorInputsTableProcessedTableManager
+  get longevityFactorInputsRefs {
+    final manager = $$LongevityFactorInputsTableTableManager(
+      $_db,
+      $_db.longevityFactorInputs,
+    ).filter((f) => f.assessmentId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _longevityFactorInputsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$LongevityAssessmentsTableFilterComposer
+    extends Composer<_$AppDatabase, $LongevityAssessmentsTable> {
+  $$LongevityAssessmentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get currentAge => $composableBuilder(
+    column: $table.currentAge,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get baselineExpectancyYears => $composableBuilder(
+    column: $table.baselineExpectancyYears,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalAdjustmentYears => $composableBuilder(
+    column: $table.totalAdjustmentYears,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get adjustedExpectancyYears => $composableBuilder(
+    column: $table.adjustedExpectancyYears,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get selectedPercentile => $composableBuilder(
+    column: $table.selectedPercentile,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get planningHorizonAge => $composableBuilder(
+    column: $table.planningHorizonAge,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get customHorizonAge => $composableBuilder(
+    column: $table.customHorizonAge,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get assessedAt => $composableBuilder(
+    column: $table.assessedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MembersTableFilterComposer get memberId {
+    final $$MembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableFilterComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> longevityFactorInputsRefs(
+    Expression<bool> Function($$LongevityFactorInputsTableFilterComposer f) f,
+  ) {
+    final $$LongevityFactorInputsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.longevityFactorInputs,
+          getReferencedColumn: (t) => t.assessmentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$LongevityFactorInputsTableFilterComposer(
+                $db: $db,
+                $table: $db.longevityFactorInputs,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$LongevityAssessmentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LongevityAssessmentsTable> {
+  $$LongevityAssessmentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get label => $composableBuilder(
+    column: $table.label,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get currentAge => $composableBuilder(
+    column: $table.currentAge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get baselineExpectancyYears => $composableBuilder(
+    column: $table.baselineExpectancyYears,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalAdjustmentYears => $composableBuilder(
+    column: $table.totalAdjustmentYears,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get adjustedExpectancyYears => $composableBuilder(
+    column: $table.adjustedExpectancyYears,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get selectedPercentile => $composableBuilder(
+    column: $table.selectedPercentile,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get planningHorizonAge => $composableBuilder(
+    column: $table.planningHorizonAge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get customHorizonAge => $composableBuilder(
+    column: $table.customHorizonAge,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get assessedAt => $composableBuilder(
+    column: $table.assessedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MembersTableOrderingComposer get memberId {
+    final $$MembersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableOrderingComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$LongevityAssessmentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LongevityAssessmentsTable> {
+  $$LongevityAssessmentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get label =>
+      $composableBuilder(column: $table.label, builder: (column) => column);
+
+  GeneratedColumn<int> get currentAge => $composableBuilder(
+    column: $table.currentAge,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get biologicalSex => $composableBuilder(
+    column: $table.biologicalSex,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get tableVersion => $composableBuilder(
+    column: $table.tableVersion,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get baselineExpectancyYears => $composableBuilder(
+    column: $table.baselineExpectancyYears,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get totalAdjustmentYears => $composableBuilder(
+    column: $table.totalAdjustmentYears,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get adjustedExpectancyYears => $composableBuilder(
+    column: $table.adjustedExpectancyYears,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get selectedPercentile => $composableBuilder(
+    column: $table.selectedPercentile,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get planningHorizonAge => $composableBuilder(
+    column: $table.planningHorizonAge,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get customHorizonAge => $composableBuilder(
+    column: $table.customHorizonAge,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get assessedAt => $composableBuilder(
+    column: $table.assessedAt,
+    builder: (column) => column,
+  );
+
+  $$MembersTableAnnotationComposer get memberId {
+    final $$MembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> longevityFactorInputsRefs<T extends Object>(
+    Expression<T> Function($$LongevityFactorInputsTableAnnotationComposer a) f,
+  ) {
+    final $$LongevityFactorInputsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.longevityFactorInputs,
+          getReferencedColumn: (t) => t.assessmentId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$LongevityFactorInputsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.longevityFactorInputs,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$LongevityAssessmentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LongevityAssessmentsTable,
+          LongevityAssessmentRow,
+          $$LongevityAssessmentsTableFilterComposer,
+          $$LongevityAssessmentsTableOrderingComposer,
+          $$LongevityAssessmentsTableAnnotationComposer,
+          $$LongevityAssessmentsTableCreateCompanionBuilder,
+          $$LongevityAssessmentsTableUpdateCompanionBuilder,
+          (LongevityAssessmentRow, $$LongevityAssessmentsTableReferences),
+          LongevityAssessmentRow,
+          PrefetchHooks Function({
+            bool memberId,
+            bool longevityFactorInputsRefs,
+          })
+        > {
+  $$LongevityAssessmentsTableTableManager(
+    _$AppDatabase db,
+    $LongevityAssessmentsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LongevityAssessmentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$LongevityAssessmentsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$LongevityAssessmentsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                Value<String> label = const Value.absent(),
+                Value<int> currentAge = const Value.absent(),
+                Value<String> biologicalSex = const Value.absent(),
+                Value<String> tableVersion = const Value.absent(),
+                Value<double> baselineExpectancyYears = const Value.absent(),
+                Value<double> totalAdjustmentYears = const Value.absent(),
+                Value<double> adjustedExpectancyYears = const Value.absent(),
+                Value<int> selectedPercentile = const Value.absent(),
+                Value<double> planningHorizonAge = const Value.absent(),
+                Value<double?> customHorizonAge = const Value.absent(),
+                Value<DateTime> assessedAt = const Value.absent(),
+              }) => LongevityAssessmentsCompanion(
+                id: id,
+                memberId: memberId,
+                label: label,
+                currentAge: currentAge,
+                biologicalSex: biologicalSex,
+                tableVersion: tableVersion,
+                baselineExpectancyYears: baselineExpectancyYears,
+                totalAdjustmentYears: totalAdjustmentYears,
+                adjustedExpectancyYears: adjustedExpectancyYears,
+                selectedPercentile: selectedPercentile,
+                planningHorizonAge: planningHorizonAge,
+                customHorizonAge: customHorizonAge,
+                assessedAt: assessedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                required String label,
+                required int currentAge,
+                required String biologicalSex,
+                required String tableVersion,
+                required double baselineExpectancyYears,
+                required double totalAdjustmentYears,
+                required double adjustedExpectancyYears,
+                required int selectedPercentile,
+                required double planningHorizonAge,
+                Value<double?> customHorizonAge = const Value.absent(),
+                Value<DateTime> assessedAt = const Value.absent(),
+              }) => LongevityAssessmentsCompanion.insert(
+                id: id,
+                memberId: memberId,
+                label: label,
+                currentAge: currentAge,
+                biologicalSex: biologicalSex,
+                tableVersion: tableVersion,
+                baselineExpectancyYears: baselineExpectancyYears,
+                totalAdjustmentYears: totalAdjustmentYears,
+                adjustedExpectancyYears: adjustedExpectancyYears,
+                selectedPercentile: selectedPercentile,
+                planningHorizonAge: planningHorizonAge,
+                customHorizonAge: customHorizonAge,
+                assessedAt: assessedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $LongevityAssessmentsTable,
+                    LongevityAssessmentRow
+                  >(table),
+                  $$LongevityAssessmentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({memberId = false, longevityFactorInputsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (longevityFactorInputsRefs) db.longevityFactorInputs,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (memberId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.memberId,
+                            referencedTable:
+                                $$LongevityAssessmentsTableReferences
+                                    ._memberIdTable(db),
+                            referencedColumn:
+                                $$LongevityAssessmentsTableReferences
+                                    ._memberIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (longevityFactorInputsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          LongevityAssessmentRow,
+                          $LongevityAssessmentsTable,
+                          LongevityFactorInputRow,
+                          $LongevityFactorInputsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$LongevityAssessmentsTableReferences
+                              ._longevityFactorInputsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$LongevityAssessmentsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).longevityFactorInputsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'assessment_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$LongevityAssessmentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LongevityAssessmentsTable,
+      LongevityAssessmentRow,
+      $$LongevityAssessmentsTableFilterComposer,
+      $$LongevityAssessmentsTableOrderingComposer,
+      $$LongevityAssessmentsTableAnnotationComposer,
+      $$LongevityAssessmentsTableCreateCompanionBuilder,
+      $$LongevityAssessmentsTableUpdateCompanionBuilder,
+      (LongevityAssessmentRow, $$LongevityAssessmentsTableReferences),
+      LongevityAssessmentRow,
+      PrefetchHooks Function({bool memberId, bool longevityFactorInputsRefs})
+    >;
+typedef $$LongevityFactorInputsTableCreateCompanionBuilder =
+    LongevityFactorInputsCompanion Function({
+      Value<int> id,
+      required int assessmentId,
+      required String factorKey,
+      required String selectedOptionKey,
+      required double yearDelta,
+    });
+typedef $$LongevityFactorInputsTableUpdateCompanionBuilder =
+    LongevityFactorInputsCompanion Function({
+      Value<int> id,
+      Value<int> assessmentId,
+      Value<String> factorKey,
+      Value<String> selectedOptionKey,
+      Value<double> yearDelta,
+    });
+
+final class $$LongevityFactorInputsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $LongevityFactorInputsTable,
+          LongevityFactorInputRow
+        > {
+  $$LongevityFactorInputsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $LongevityAssessmentsTable _assessmentIdTable(_$AppDatabase db) =>
+      db.longevityAssessments.createAlias(
+        'longevity_factor_inputs__assessment_id__longevity_assessments__id',
+      );
+
+  $$LongevityAssessmentsTableProcessedTableManager get assessmentId {
+    final $_column = $_itemColumn<int>('assessment_id')!;
+
+    final manager = $$LongevityAssessmentsTableTableManager(
+      $_db,
+      $_db.longevityAssessments,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_assessmentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$LongevityFactorInputsTableFilterComposer
+    extends Composer<_$AppDatabase, $LongevityFactorInputsTable> {
+  $$LongevityFactorInputsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get factorKey => $composableBuilder(
+    column: $table.factorKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectedOptionKey => $composableBuilder(
+    column: $table.selectedOptionKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get yearDelta => $composableBuilder(
+    column: $table.yearDelta,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$LongevityAssessmentsTableFilterComposer get assessmentId {
+    final $$LongevityAssessmentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.assessmentId,
+      referencedTable: $db.longevityAssessments,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$LongevityAssessmentsTableFilterComposer(
+            $db: $db,
+            $table: $db.longevityAssessments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$LongevityFactorInputsTableOrderingComposer
+    extends Composer<_$AppDatabase, $LongevityFactorInputsTable> {
+  $$LongevityFactorInputsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get factorKey => $composableBuilder(
+    column: $table.factorKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectedOptionKey => $composableBuilder(
+    column: $table.selectedOptionKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get yearDelta => $composableBuilder(
+    column: $table.yearDelta,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$LongevityAssessmentsTableOrderingComposer get assessmentId {
+    final $$LongevityAssessmentsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.assessmentId,
+          referencedTable: $db.longevityAssessments,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$LongevityAssessmentsTableOrderingComposer(
+                $db: $db,
+                $table: $db.longevityAssessments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$LongevityFactorInputsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $LongevityFactorInputsTable> {
+  $$LongevityFactorInputsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get factorKey =>
+      $composableBuilder(column: $table.factorKey, builder: (column) => column);
+
+  GeneratedColumn<String> get selectedOptionKey => $composableBuilder(
+    column: $table.selectedOptionKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get yearDelta =>
+      $composableBuilder(column: $table.yearDelta, builder: (column) => column);
+
+  $$LongevityAssessmentsTableAnnotationComposer get assessmentId {
+    final $$LongevityAssessmentsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.assessmentId,
+          referencedTable: $db.longevityAssessments,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$LongevityAssessmentsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.longevityAssessments,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$LongevityFactorInputsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $LongevityFactorInputsTable,
+          LongevityFactorInputRow,
+          $$LongevityFactorInputsTableFilterComposer,
+          $$LongevityFactorInputsTableOrderingComposer,
+          $$LongevityFactorInputsTableAnnotationComposer,
+          $$LongevityFactorInputsTableCreateCompanionBuilder,
+          $$LongevityFactorInputsTableUpdateCompanionBuilder,
+          (LongevityFactorInputRow, $$LongevityFactorInputsTableReferences),
+          LongevityFactorInputRow,
+          PrefetchHooks Function({bool assessmentId})
+        > {
+  $$LongevityFactorInputsTableTableManager(
+    _$AppDatabase db,
+    $LongevityFactorInputsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$LongevityFactorInputsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$LongevityFactorInputsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$LongevityFactorInputsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> assessmentId = const Value.absent(),
+                Value<String> factorKey = const Value.absent(),
+                Value<String> selectedOptionKey = const Value.absent(),
+                Value<double> yearDelta = const Value.absent(),
+              }) => LongevityFactorInputsCompanion(
+                id: id,
+                assessmentId: assessmentId,
+                factorKey: factorKey,
+                selectedOptionKey: selectedOptionKey,
+                yearDelta: yearDelta,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int assessmentId,
+                required String factorKey,
+                required String selectedOptionKey,
+                required double yearDelta,
+              }) => LongevityFactorInputsCompanion.insert(
+                id: id,
+                assessmentId: assessmentId,
+                factorKey: factorKey,
+                selectedOptionKey: selectedOptionKey,
+                yearDelta: yearDelta,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $LongevityFactorInputsTable,
+                    LongevityFactorInputRow
+                  >(table),
+                  $$LongevityFactorInputsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({assessmentId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (assessmentId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.assessmentId,
+                        referencedTable: $$LongevityFactorInputsTableReferences
+                            ._assessmentIdTable(db),
+                        referencedColumn: $$LongevityFactorInputsTableReferences
+                            ._assessmentIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$LongevityFactorInputsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $LongevityFactorInputsTable,
+      LongevityFactorInputRow,
+      $$LongevityFactorInputsTableFilterComposer,
+      $$LongevityFactorInputsTableOrderingComposer,
+      $$LongevityFactorInputsTableAnnotationComposer,
+      $$LongevityFactorInputsTableCreateCompanionBuilder,
+      $$LongevityFactorInputsTableUpdateCompanionBuilder,
+      (LongevityFactorInputRow, $$LongevityFactorInputsTableReferences),
+      LongevityFactorInputRow,
+      PrefetchHooks Function({bool assessmentId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -3641,4 +6627,10 @@ class $AppDatabaseManager {
       $$RegulatoryRateValuesTableTableManager(_db, _db.regulatoryRateValues);
   $$AppSettingsTableTableManager get appSettings =>
       $$AppSettingsTableTableManager(_db, _db.appSettings);
+  $$AbsLifeTablesTableTableManager get absLifeTables =>
+      $$AbsLifeTablesTableTableManager(_db, _db.absLifeTables);
+  $$LongevityAssessmentsTableTableManager get longevityAssessments =>
+      $$LongevityAssessmentsTableTableManager(_db, _db.longevityAssessments);
+  $$LongevityFactorInputsTableTableManager get longevityFactorInputs =>
+      $$LongevityFactorInputsTableTableManager(_db, _db.longevityFactorInputs);
 }

@@ -21,18 +21,21 @@ class BackupFormatException implements Exception {
 class DatabaseBackupService {
   const DatabaseBackupService(this._db);
 
-  static const int currentBackupVersion = 1;
+  static const int currentBackupVersion = 3;
 
   final AppDatabase _db;
 
-  /// Exports all persisted core tables into a deterministic, pretty-printed
-  /// JSON snapshot.
+  /// Exports all persisted tables into a deterministic, pretty-printed JSON
+  /// snapshot.
   Future<String> exportToJson({DateTime? exportedAt}) async {
     final households = await _db.select(_db.householdProfiles).get();
     final members = await _db.select(_db.members).get();
     final rateTables = await _db.select(_db.regulatoryRateTables).get();
     final rateValues = await _db.select(_db.regulatoryRateValues).get();
     final settings = await _db.select(_db.appSettings).get();
+    final lifeTables = await _db.select(_db.absLifeTables).get();
+    final assessments = await _db.select(_db.longevityAssessments).get();
+    final factorInputs = await _db.select(_db.longevityFactorInputs).get();
 
     final payload = <String, Object?>{
       'backupVersion': currentBackupVersion,
@@ -92,14 +95,54 @@ class DatabaseBackupService {
               'updatedAt': s.updatedAt.toUtc().toIso8601String(),
             },
         ],
+        'abs_life_tables': [
+          for (final l in lifeTables)
+            {
+              'id': l.id,
+              'tableVersion': l.tableVersion,
+              'biologicalSex': l.biologicalSex,
+              'age': l.age,
+              'lx': l.lx,
+              'qx': l.qx,
+              'ex': l.ex,
+            },
+        ],
+        'longevity_assessments': [
+          for (final a in assessments)
+            {
+              'id': a.id,
+              'memberId': a.memberId,
+              'label': a.label,
+              'currentAge': a.currentAge,
+              'biologicalSex': a.biologicalSex,
+              'tableVersion': a.tableVersion,
+              'baselineExpectancyYears': a.baselineExpectancyYears,
+              'totalAdjustmentYears': a.totalAdjustmentYears,
+              'adjustedExpectancyYears': a.adjustedExpectancyYears,
+              'selectedPercentile': a.selectedPercentile,
+              'planningHorizonAge': a.planningHorizonAge,
+              'customHorizonAge': a.customHorizonAge,
+              'assessedAt': a.assessedAt.toUtc().toIso8601String(),
+            },
+        ],
+        'longevity_factor_inputs': [
+          for (final f in factorInputs)
+            {
+              'id': f.id,
+              'assessmentId': f.assessmentId,
+              'factorKey': f.factorKey,
+              'selectedOptionKey': f.selectedOptionKey,
+              'yearDelta': f.yearDelta,
+            },
+        ],
       },
     };
 
     return const JsonEncoder.withIndent('  ').convert(payload);
   }
 
-  /// Validates and restores a JSON snapshot atomically inside a single SQLite
-  /// transaction.
+  /// Validates and restores a JSON snapshot (v1, v2, or v3) atomically inside a
+  /// single SQLite transaction.
   Future<void> restoreFromJson(String rawJson) async {
     final Object? decoded;
     try {
@@ -129,9 +172,15 @@ class DatabaseBackupService {
     final rateTables = _requireList(tables, 'regulatory_rate_tables');
     final rateValues = _requireList(tables, 'regulatory_rate_values');
     final settings = _requireList(tables, 'app_settings');
+    final lifeTables = _optionalList(tables, 'abs_life_tables');
+    final assessments = _optionalList(tables, 'longevity_assessments');
+    final factorInputs = _optionalList(tables, 'longevity_factor_inputs');
 
     await _db.transaction(() async {
       // Delete children before parents to honour FK constraints.
+      await _db.delete(_db.longevityFactorInputs).go();
+      await _db.delete(_db.longevityAssessments).go();
+      await _db.delete(_db.absLifeTables).go();
       await _db.delete(_db.members).go();
       await _db.delete(_db.householdProfiles).go();
       await _db.delete(_db.regulatoryRateValues).go();
@@ -145,8 +194,10 @@ class DatabaseBackupService {
                 name: _requireString(row, 'name'),
                 householdType: _requireString(row, 'householdType'),
                 stateTerritory: _requireString(row, 'stateTerritory'),
-                createdAt: Value(DateTime.parse(_requireString(row, 'createdAt'))),
-                updatedAt: Value(DateTime.parse(_requireString(row, 'updatedAt'))),
+                createdAt:
+                    Value(DateTime.parse(_requireString(row, 'createdAt'))),
+                updatedAt:
+                    Value(DateTime.parse(_requireString(row, 'updatedAt'))),
               ),
             );
       }
@@ -159,8 +210,10 @@ class DatabaseBackupService {
                 name: _requireString(row, 'name'),
                 dateOfBirth: DateTime.parse(_requireString(row, 'dateOfBirth')),
                 biologicalSex: _requireString(row, 'biologicalSex'),
-                createdAt: Value(DateTime.parse(_requireString(row, 'createdAt'))),
-                updatedAt: Value(DateTime.parse(_requireString(row, 'updatedAt'))),
+                createdAt:
+                    Value(DateTime.parse(_requireString(row, 'createdAt'))),
+                updatedAt:
+                    Value(DateTime.parse(_requireString(row, 'updatedAt'))),
               ),
             );
       }
@@ -177,7 +230,9 @@ class DatabaseBackupService {
                 effectiveFrom:
                     DateTime.parse(_requireString(row, 'effectiveFrom')),
                 effectiveTo: Value(
-                  effectiveToRaw is String ? DateTime.parse(effectiveToRaw) : null,
+                  effectiveToRaw is String
+                      ? DateTime.parse(effectiveToRaw)
+                      : null,
                 ),
               ),
             );
@@ -200,7 +255,62 @@ class DatabaseBackupService {
                 id: Value(_requireInt(row, 'id')),
                 settingKey: _requireString(row, 'settingKey'),
                 settingValue: _requireString(row, 'settingValue'),
-                updatedAt: Value(DateTime.parse(_requireString(row, 'updatedAt'))),
+                updatedAt:
+                    Value(DateTime.parse(_requireString(row, 'updatedAt'))),
+              ),
+            );
+      }
+
+      for (final row in lifeTables) {
+        await _db.into(_db.absLifeTables).insert(
+              AbsLifeTablesCompanion.insert(
+                id: Value(_requireInt(row, 'id')),
+                tableVersion: _requireString(row, 'tableVersion'),
+                biologicalSex: _requireString(row, 'biologicalSex'),
+                age: _requireInt(row, 'age'),
+                lx: _requireDouble(row, 'lx'),
+                qx: _requireDouble(row, 'qx'),
+                ex: _requireDouble(row, 'ex'),
+              ),
+            );
+      }
+
+      for (final row in assessments) {
+        final memberIdRaw = row['memberId'];
+        final customHorizonRaw = row['customHorizonAge'];
+        await _db.into(_db.longevityAssessments).insert(
+              LongevityAssessmentsCompanion.insert(
+                id: Value(_requireInt(row, 'id')),
+                memberId: Value(memberIdRaw is int ? memberIdRaw : null),
+                label: _requireString(row, 'label'),
+                currentAge: _requireInt(row, 'currentAge'),
+                biologicalSex: _requireString(row, 'biologicalSex'),
+                tableVersion: _requireString(row, 'tableVersion'),
+                baselineExpectancyYears:
+                    _requireDouble(row, 'baselineExpectancyYears'),
+                totalAdjustmentYears:
+                    _requireDouble(row, 'totalAdjustmentYears'),
+                adjustedExpectancyYears:
+                    _requireDouble(row, 'adjustedExpectancyYears'),
+                selectedPercentile: _requireInt(row, 'selectedPercentile'),
+                planningHorizonAge: _requireDouble(row, 'planningHorizonAge'),
+                customHorizonAge: Value(
+                  customHorizonRaw is num ? customHorizonRaw.toDouble() : null,
+                ),
+                assessedAt:
+                    Value(DateTime.parse(_requireString(row, 'assessedAt'))),
+              ),
+            );
+      }
+
+      for (final row in factorInputs) {
+        await _db.into(_db.longevityFactorInputs).insert(
+              LongevityFactorInputsCompanion.insert(
+                id: Value(_requireInt(row, 'id')),
+                assessmentId: _requireInt(row, 'assessmentId'),
+                factorKey: _requireString(row, 'factorKey'),
+                selectedOptionKey: _requireString(row, 'selectedOptionKey'),
+                yearDelta: _requireDouble(row, 'yearDelta'),
               ),
             );
       }
@@ -222,6 +332,16 @@ class DatabaseBackupService {
         else
           throw BackupFormatException('Invalid row entry in table "$key".'),
     ];
+  }
+
+  List<Map<String, Object?>> _optionalList(
+    Map<String, Object?> parent,
+    String key,
+  ) {
+    if (!parent.containsKey(key)) {
+      return const [];
+    }
+    return _requireList(parent, key);
   }
 
   int _requireInt(Map<String, Object?> row, String key) {

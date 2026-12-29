@@ -1,74 +1,22 @@
-import 'dart:io';
-
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
-import 'package:retiremate/app.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/database/database_providers.dart';
-import 'package:retiremate/core/help/bundled_help_content_provider.dart';
-import 'package:retiremate/core/help/external_link_launcher.dart';
-import 'package:retiremate/core/help/help_providers.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
-import 'package:retiremate/core/rates/bundled_regulatory_rates_provider.dart';
-import 'package:retiremate/core/rates/regulatory_rates_providers.dart';
 import 'package:retiremate/core/widgets/help_info_button.dart';
 import 'package:retiremate/l10n/generated/app_localizations.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-class _FileAssetBundle extends CachingAssetBundle {
-  @override
-  Future<ByteData> load(String key) {
-    final bytes = File(key).readAsBytesSync();
-    return Future<ByteData>.value(ByteData.sublistView(bytes));
-  }
-}
+import '../helpers/test_app_harness.dart';
 
 void main() {
   setUpAll(() async {
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     await initializeDateFormatting('en_AU');
   });
-
-  Widget buildTestApp({
-    required AppDatabase db,
-    String initialLocation = AppRoutes.dashboard,
-    bool launcherSucceeds = true,
-    List<String>? launchedUrls,
-  }) {
-    final bundle = _FileAssetBundle();
-    return ProviderScope(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        regulatoryRatesProvider.overrideWithValue(
-          BundledRegulatoryRatesProvider(bundle: bundle),
-        ),
-        helpContentProvider.overrideWithValue(
-          BundledHelpContentProvider(bundle: bundle),
-        ),
-        externalLinkLauncherProvider.overrideWithValue(
-          ExternalLinkLauncher(
-            launcher: (uri, {mode = LaunchMode.platformDefault}) async {
-              launchedUrls?.add(uri.toString());
-              return launcherSucceeds;
-            },
-          ),
-        ),
-      ],
-      child: RetireMateApp(initialLocation: initialLocation),
-    );
-  }
-
-  Future<void> disposeTestApp(WidgetTester tester, AppDatabase db) async {
-    await tester.pumpWidget(const SizedBox.shrink());
-    await tester.pump(Duration.zero);
-    await db.close();
-    await tester.pump(Duration.zero);
-  }
 
   group('Adaptive Shell & Navigation', () {
     testWidgets('renders bottom NavigationBar on Compact phone viewport', (
@@ -80,23 +28,32 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(buildTestApp(db: db));
+      await tester.pumpWidget(buildRetireMateTestApp(db: db));
       await tester.pumpAndSettle();
 
       expect(find.byType(NavigationBar), findsOneWidget);
       expect(find.byType(NavigationRail), findsNothing);
       expect(find.text('Retirement Overview'), findsOneWidget);
 
-      // Navigate across tabs on phone.
-      await tester.tap(find.text('Time'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Time'),
+        ),
+      );
       await tester.pumpAndSettle();
-      expect(find.text('Time Module'), findsWidgets);
+      expect(find.text('Percentiles & Curve'), findsOneWidget);
 
-      await tester.tap(find.text('Money'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(NavigationBar),
+          matching: find.text('Money'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Superannuation Tracker'), findsOneWidget);
 
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
 
     testWidgets('renders compact NavigationRail on Medium tablet viewport', (
@@ -108,32 +65,44 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(buildTestApp(db: db));
+      await tester.pumpWidget(buildRetireMateTestApp(db: db));
       await tester.pumpAndSettle();
 
       final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
       expect(rail.extended, isFalse);
 
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
 
-    testWidgets('renders extended NavigationRail on Expanded desktop viewport', (
+    testWidgets('renders extended NavigationRail and interactive horizon chip on desktop', (
       tester,
     ) async {
       final db = AppDatabase(NativeDatabase.memory());
+      await db.upsertPrimaryHousehold(
+        name: 'Alex Household',
+        householdType: HouseholdType.single,
+        stateTerritory: 'VIC',
+      );
 
       tester.view.physicalSize = const Size(1280, 800);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
-      await tester.pumpWidget(buildTestApp(db: db));
+      await tester.pumpWidget(buildRetireMateTestApp(db: db));
       await tester.pumpAndSettle();
 
       final rail = tester.widget<NavigationRail>(find.byType(NavigationRail));
       expect(rail.extended, isTrue);
       expect(find.text('RetireMate'), findsOneWidget);
 
-      await disposeTestApp(tester, db);
+      // Tapping Planning Horizon ActionChip navigates to Time screen.
+      final horizonChip = find.byKey(const Key('dashboard_horizon_chip'));
+      expect(horizonChip, findsOneWidget);
+      await tester.tap(horizonChip);
+      await tester.pumpAndSettle();
+      expect(find.text('Percentiles & Curve'), findsOneWidget);
+
+      await disposeRetireMateTestApp(tester, db);
     });
   });
 
@@ -149,7 +118,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
 
       await tester.pumpWidget(
-        buildTestApp(db: db, launchedUrls: launched),
+        buildRetireMateTestApp(db: db, launchedUrls: launched),
       );
       await tester.pumpAndSettle();
 
@@ -167,7 +136,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(HelpArticleDialog), findsNothing);
 
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
 
     testWidgets('handles failed link launch and missing help article gracefully', (
@@ -180,7 +149,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
 
       await tester.pumpWidget(
-        buildTestApp(
+        buildRetireMateTestApp(
           db: db,
           initialLocation: AppRoutes.glossary,
           launcherSucceeds: false,
@@ -188,7 +157,6 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Search & clear in Glossary.
       await tester.enterText(find.byType(TextField), 'Franking');
       await tester.pumpAndSettle();
       expect(
@@ -196,12 +164,10 @@ void main() {
         findsOneWidget,
       );
 
-      // Tap external link chip -> failure snackbar.
       await tester.tap(find.byType(ActionChip).first);
       await tester.pumpAndSettle();
       expect(find.textContaining('Could not open external link'), findsOneWidget);
 
-      // Clear search and test category chip + no results.
       await tester.tap(find.byIcon(Icons.clear));
       await tester.pumpAndSettle();
 
@@ -219,7 +185,7 @@ void main() {
         findsOneWidget,
       );
 
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
 
     testWidgets('shows fallback message when help article is null', (
@@ -242,22 +208,28 @@ void main() {
         find.text('No help article is registered for this topic yet.'),
         findsOneWidget,
       );
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
   });
 
-  group('Settings — Profile, Members & Backup/Restore', () {
-    testWidgets('saves household profile, adds/deletes member, exports & restores backup', (
+  group('Settings — Profile, Members, Theme, Backup/Restore & Links', () {
+    testWidgets('saves profile, adds/edits/deletes member, toggles theme, exports & restores file backup, and handles link errors', (
       tester,
     ) async {
       final db = AppDatabase(NativeDatabase.memory());
+      final fakeGateway = FakeBackupFileGateway();
 
-      tester.view.physicalSize = const Size(1280, 960);
+      tester.view.physicalSize = const Size(1280, 1080);
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.resetPhysicalSize);
 
       await tester.pumpWidget(
-        buildTestApp(db: db, initialLocation: AppRoutes.settings),
+        buildRetireMateTestApp(
+          db: db,
+          initialLocation: AppRoutes.settings,
+          backupGateway: fakeGateway,
+          launcherSucceeds: false,
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -267,7 +239,10 @@ void main() {
       expect(find.text('This field is required.'), findsOneWidget);
 
       // Enter household name and save.
-      await tester.enterText(find.byType(TextFormField).first, 'Alex & Jordan');
+      await tester.enterText(
+        find.byKey(const Key('settings_profile_name_field')),
+        'Alex & Jordan',
+      );
       await tester.tap(find.text('Save Profile'));
       await tester.pumpAndSettle();
       expect(find.text('Household profile saved.'), findsOneWidget);
@@ -276,12 +251,11 @@ void main() {
       await tester.tap(find.text('Add Member'));
       await tester.pumpAndSettle();
 
-      final dialogFields = find.descendant(
-        of: find.byType(AlertDialog),
-        matching: find.byType(TextFormField),
+      await tester.enterText(find.byKey(const Key('member_name_field')), 'Alex');
+      await tester.enterText(
+        find.byKey(const Key('member_dob_field')),
+        'bad-date',
       );
-      await tester.enterText(dialogFields.at(0), 'Alex');
-      await tester.enterText(dialogFields.at(1), 'bad-date');
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(
@@ -289,21 +263,91 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.enterText(dialogFields.at(1), '14/03/1964');
+      // Open and cancel DOB calendar picker to verify picker integration.
+      await tester.tap(find.byKey(const Key('member_dob_picker_button')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancel').last);
+      await tester.pumpAndSettle();
+
+      await tester.enterText(
+        find.byKey(const Key('member_dob_field')),
+        '14/03/1964',
+      );
       await tester.tap(find.text('Save'));
       await tester.pumpAndSettle();
       expect(find.text('Alex'), findsOneWidget);
       expect(find.textContaining('14/03/1964'), findsOneWidget);
 
-      // Export and restore JSON snapshot.
+      // Edit existing member in place.
+      await tester.tap(find.byIcon(Icons.edit_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Edit Member'), findsOneWidget);
+      await tester.enterText(
+        find.byKey(const Key('member_name_field')),
+        'Alex Smith',
+      );
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+      expect(find.text('Member updated.'), findsOneWidget);
+      expect(find.text('Alex Smith'), findsOneWidget);
+
+      // Switch ThemeMode to Dark and verify persistence.
+      await tester.ensureVisible(
+        find.byKey(const Key('settings_theme_selector')),
+      );
+      await tester.tap(find.text('Dark'));
+      await tester.pumpAndSettle();
+      expect(await db.getSetting('app_theme_mode'), 'dark');
+
+      // Export JSON snapshot through BackupFileGateway.
       await tester.ensureVisible(find.text('Export JSON Snapshot'));
       await tester.tap(find.text('Export JSON Snapshot'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Exported backup snapshot'), findsOneWidget);
+      expect(
+        fakeGateway.lastSavedFileName,
+        'retiremate_backup_20260701.json',
+      );
 
+      // Modify profile name locally, then restore exported backup and verify
+      // the form refreshes immediately back to 'Alex & Jordan' (TD-04).
+      await tester.ensureVisible(
+        find.byKey(const Key('settings_profile_name_field')),
+      );
+      await tester.enterText(
+        find.byKey(const Key('settings_profile_name_field')),
+        'Temporary Unsaved Change',
+      );
+      await tester.tap(find.text('Save Profile'));
+      await tester.pumpAndSettle();
+
+      await tester.ensureVisible(find.text('Validate & Restore JSON'));
       await tester.tap(find.text('Validate & Restore JSON'));
       await tester.pumpAndSettle();
       expect(find.text('Backup snapshot restored cleanly.'), findsOneWidget);
+
+      final nameField = tester.widget<TextFormField>(
+        find.byKey(const Key('settings_profile_name_field')),
+      );
+      expect(nameField.controller?.text, 'Alex & Jordan');
+
+      // Test cancelled export & cancelled restore feedback.
+      fakeGateway
+        ..saveResult = false
+        ..pickCancelled = true;
+      await tester.tap(find.text('Export JSON Snapshot'));
+      await tester.pumpAndSettle();
+      expect(find.text('Backup export cancelled.'), findsOneWidget);
+
+      await tester.tap(find.text('Validate & Restore JSON'));
+      await tester.pumpAndSettle();
+      expect(find.text('Backup restore cancelled.'), findsOneWidget);
+
+      // Test regulatory schedule external link failure snackbar (TD-11).
+      await tester.ensureVisible(find.byIcon(Icons.open_in_new).first);
+      await tester.tap(find.byIcon(Icons.open_in_new).first);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Could not open external link'), findsOneWidget);
 
       // Delete member.
       await tester.ensureVisible(find.byIcon(Icons.delete_outline));
@@ -311,7 +355,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('No household members added yet.'), findsOneWidget);
 
-      await disposeTestApp(tester, db);
+      await disposeRetireMateTestApp(tester, db);
     });
   });
 }

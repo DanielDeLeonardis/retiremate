@@ -17,7 +17,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerBanner =>
-      'Informational tool only â€” RetireMate does not provide licensed financial, tax, legal, or medical advice.';
+      'Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.';
 
   @override
   String get navDashboard => 'Dashboard';
@@ -73,7 +73,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardPhase1Title => 'Phase 1 Modules (Core)';
 
   @override
-  String get dashboardPhase2Title => 'Phase 2 Modules (Holistic â€” Upcoming)';
+  String get dashboardPhase2Title => 'Phase 2 Modules (Holistic — Upcoming)';
 
   @override
   String get dashboardRegulatoryCardTitle =>
@@ -91,14 +91,399 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dashboardComingSoon => 'Scheduled in roadmap';
 
   @override
-  String get moduleTimeTitle => 'Time Module';
+  String get moduleTimeTitle => 'Time';
 
   @override
   String get moduleTimeDescription =>
-      'ABS life expectancy percentile tables and personalised longevity calculator (Sub-Phase 1.2).';
+      'ABS/AGA life expectancy percentile tables, couple joint-survivor curves, personalised longevity calculator, and planning horizon.';
 
   @override
-  String get moduleMoneyTitle => 'Money Module';
+  String dashboardHorizonChip(String age, String years) {
+    return 'Planning Horizon: Age $age ($years yrs)';
+  }
+
+  @override
+  String get timeTabOverview => 'Percentiles & Curve';
+
+  @override
+  String get timeTabCalculator => 'Personalised Calculator';
+
+  @override
+  String get timeSingleMode => 'Single';
+
+  @override
+  String get timeCoupleMode => 'Couple';
+
+  @override
+  String get timePrimaryPerson => 'Primary Person';
+
+  @override
+  String get timePartnerPerson => 'Partner';
+
+  @override
+  String get timeCurrentAgeLabel => 'Current Age';
+
+  @override
+  String get timeSexLabel => 'Sex (ABS Table)';
+
+  @override
+  String get timeKpiBaselineExpectancy => 'ABS Baseline Expectancy';
+
+  @override
+  String get timeKpiPersonalisedExpectancy => 'Personalised Expectancy';
+
+  @override
+  String get timeKpiPlanningHorizon => 'Planning Horizon';
+
+  @override
+  String timeYearsRemaining(String years, String age) {
+    return '$years yrs remaining (to age $age)';
+  }
+
+  @override
+  String timeAdjustmentDelta(String delta) {
+    return '$delta yrs lifestyle adjustment';
+  }
+
+  @override
+  String timeHorizonSourcePercentile(int percentile) {
+    return '${percentile}th percentile target';
+  }
+
+  @override
+  String get timeHorizonSourceCustom => 'Custom target age';
+
+  @override
+  String get timeSelectHorizonTitle => 'Retirement Planning Horizon';
+
+  @override
+  String get timeSelectHorizonSubtitle =>
+      'Published automatically to Dashboard & Cash Flow Simulator.';
+
+  @override
+  String get timeCustomAgeLabel => 'Custom Target Age';
+
+  @override
+  String timeCustomAgeInvalid(int minAge) {
+    return 'Enter an age between $minAge and 115.';
+  }
+
+  @override
+  String get timeApplyCustomAge => 'Apply Custom';
+
+  @override
+  String get timeClearCustomAge => 'Use Percentile';
+
+  @override
+  String get timeSurvivalChartTitle => 'Survival Probability Curve';
+
+  @override
+  String get timeSurvivalChartSubtitle =>
+      'Based on Australian Life Tables 2020-22 (ABS / AGA)';
+
+  @override
+  String get timeChartAgeAxis => 'Age (years)';
+
+  @override
+  String get timeChartSurvivalAxis => 'Chance of Surviving (%)';
+
+  @override
+  String timeChartTooltipAge(String age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get timeLegendBaseline => 'ABS Baseline';
+
+  @override
+  String get timeLegendPersonalised => 'Personalised';
+
+  @override
+  String get timeLegendPartner => 'Partner';
+
+  @override
+  String get timeLegendJointSurvivor => 'Couple Joint Survivor';
+
+  @override
+  String get timePercentilesTableTitle => 'Life Expectancy Percentile Table';
+
+  @override
+  String get timeColPercentile => 'Percentile';
+
+  @override
+  String get timeColChanceToExceed => 'Chance to Exceed';
+
+  @override
+  String get timeColBaselineAge => 'ABS Age (Yrs Left)';
+
+  @override
+  String get timeColPersonalisedAge => 'Personalised Age';
+
+  @override
+  String get timeColJointYears => 'Joint Horizon';
+
+  @override
+  String timePercentileLabel(int percentile) {
+    return '${percentile}th';
+  }
+
+  @override
+  String timeChanceLabel(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String timeAgeYearsCompact(String age, String years) {
+    return 'Age $age (${years}y)';
+  }
+
+  @override
+  String get timeCalculatorTitle => 'Lifestyle & Longevity Factors';
+
+  @override
+  String get timeCalculatorSubtitle =>
+      'Adjust factors below to see transparent year-by-year impacts against the Australian baseline.';
+
+  @override
+  String get timeCalculatorTargetLabel => 'Editing factors for';
+
+  @override
+  String get timeImpactSummaryTitle => 'Factor Impact Breakdown';
+
+  @override
+  String timeBreakdownSummary(
+    String baselineLabel,
+    String baselineYears,
+    String personalisedLabel,
+    String adjustedYears,
+    String deltaYears,
+  ) {
+    return '$baselineLabel: ${baselineYears}y to $personalisedLabel: ${adjustedYears}y (${deltaYears}y)';
+  }
+
+  @override
+  String timeYearsShort(String years) {
+    return '${years}y';
+  }
+
+  @override
+  String get timeResetFactors => 'Reset Defaults';
+
+  @override
+  String get timeSaveSnapshot => 'Save Snapshot';
+
+  @override
+  String timeSnapshotDefaultLabel(String date) {
+    return 'Snapshot $date';
+  }
+
+  @override
+  String get timeSnapshotLabelHint => 'Snapshot label (e.g. Active 2026 Plan)';
+
+  @override
+  String get timeSnapshotSaved => 'Longevity snapshot saved.';
+
+  @override
+  String timeActiveSnapshotBanner(String label, String date) {
+    return 'Using saved snapshot: $label ($date)';
+  }
+
+  @override
+  String get timeUnsavedChangesBadge => 'Unsaved changes';
+
+  @override
+  String get timeRevertSnapshot => 'Revert';
+
+  @override
+  String get timeSnapshotActiveBadge => 'Active';
+
+  @override
+  String get timeSnapshotLoadButton => 'Use';
+
+  @override
+  String get timeSnapshotsHistoryTitle => 'Saved Longevity Snapshots';
+
+  @override
+  String get timeNoSnapshots =>
+      'No snapshots saved yet. Save a calculation above to track how lifestyle changes shift your outlook over time.';
+
+  @override
+  String get timeDeleteSnapshot => 'Delete snapshot';
+
+  @override
+  String timeSnapshotSummary(
+    int age,
+    String baseline,
+    String adjusted,
+    String delta,
+    String horizon,
+  ) {
+    return 'Age $age • ABS ${baseline}y to Personalised ${adjusted}y (${delta}y) • Horizon Age $horizon';
+  }
+
+  @override
+  String get timeFactorExercise => 'Exercise & Physical Activity';
+
+  @override
+  String get timeFactorCompanionship => 'Companionship & Social Connections';
+
+  @override
+  String get timeFactorDiet => 'Diet & Eating Habits';
+
+  @override
+  String get timeFactorSmoking => 'Smoking Status';
+
+  @override
+  String get timeFactorAlcohol => 'Alcohol Consumption';
+
+  @override
+  String get timeFactorBmi => 'Body Weight & BMI';
+
+  @override
+  String get timeFactorBloodPressure => 'Blood Pressure & Chronic Conditions';
+
+  @override
+  String get timeFactorSleepStress => 'Sleep Quality & Stress';
+
+  @override
+  String get timeFactorFamilyLongevity => 'Family Longevity History';
+
+  @override
+  String get timeOptExerciseSedentary => 'Sedentary (minimal activity)';
+
+  @override
+  String get timeOptExerciseLight => 'Light (occasional walking)';
+
+  @override
+  String get timeOptExerciseModerate => 'Moderate (150+ min/wk)';
+
+  @override
+  String get timeOptExerciseVigorous => 'Vigorous + Strength training';
+
+  @override
+  String get timeOptCompIsolated => 'Socially isolated';
+
+  @override
+  String get timeOptCompLimited => 'Limited regular contact';
+
+  @override
+  String get timeOptCompStrong => 'Strong partner / friends / family';
+
+  @override
+  String get timeOptCompThriving => 'Thriving community & close ties';
+
+  @override
+  String get timeOptDietPoor => 'Highly processed / low veg';
+
+  @override
+  String get timeOptDietAverage => 'Average Australian diet';
+
+  @override
+  String get timeOptDietBalanced => 'Balanced wholefoods';
+
+  @override
+  String get timeOptDietWholefood => 'Mediterranean / nutrient-dense';
+
+  @override
+  String get timeOptSmokeCurrentHeavy => 'Current heavy smoker';
+
+  @override
+  String get timeOptSmokeCurrentLight => 'Current light smoker';
+
+  @override
+  String get timeOptSmokeFormerRecent => 'Former smoker (< 10 yrs ago)';
+
+  @override
+  String get timeOptSmokeFormerLong => 'Former smoker (10+ yrs ago)';
+
+  @override
+  String get timeOptSmokeNever => 'Never smoked';
+
+  @override
+  String get timeOptAlcHeavy => 'Heavy (> 20 std drinks/wk)';
+
+  @override
+  String get timeOptAlcAbove => 'Above NHMRC guidelines';
+
+  @override
+  String get timeOptAlcGuidelines => 'Within NHMRC guidelines (<= 10/wk)';
+
+  @override
+  String get timeOptAlcNone => 'None / rare';
+
+  @override
+  String get timeOptBmiObese => 'Obese (BMI >= 30)';
+
+  @override
+  String get timeOptBmiOverweight => 'Overweight (BMI 25–29.9)';
+
+  @override
+  String get timeOptBmiHealthy => 'Healthy range (BMI 18.5–24.9)';
+
+  @override
+  String get timeOptBmiUnderweight => 'Underweight (BMI < 18.5)';
+
+  @override
+  String get timeOptBpUncontrolled =>
+      'Uncontrolled hypertension / chronic illness';
+
+  @override
+  String get timeOptBpManaged => 'Well-managed with medication';
+
+  @override
+  String get timeOptBpOptimal => 'Optimal blood pressure & markers';
+
+  @override
+  String get timeOptSleepPoor => 'Poor sleep / chronic stress';
+
+  @override
+  String get timeOptSleepVariable => 'Variable sleep or moderate stress';
+
+  @override
+  String get timeOptSleepConsistent => 'Consistent restorative sleep (7–8h)';
+
+  @override
+  String get timeOptFamilyUnder70 => 'Parents passed under age 70';
+
+  @override
+  String get timeOptFamilyAverage => 'Average family longevity (70–85)';
+
+  @override
+  String get timeOptFamilyOver85 => 'Parents lived past age 85';
+
+  @override
+  String get timeBmiCalculatorTitle => 'BMI Calculator';
+
+  @override
+  String get timeBmiHeightLabel => 'Height (cm)';
+
+  @override
+  String get timeBmiWeightLabel => 'Weight (kg)';
+
+  @override
+  String get timeBmiApplyButton => 'Apply to BMI';
+
+  @override
+  String timeBmiResultLabel(String bmi, String category) {
+    return 'BMI $bmi — $category';
+  }
+
+  @override
+  String timeBmiHealthyRange(String minKg, String maxKg) {
+    return 'Healthy weight for this height: $minKg – $maxKg kg';
+  }
+
+  @override
+  String get timeBmiInvalidInput =>
+      'Enter height (100–250 cm) and weight (25–300 kg).';
+
+  @override
+  String timeBmiAppliedMessage(String bmi, String category) {
+    return 'BMI $bmi applied ($category).';
+  }
+
+  @override
+  String get moduleMoneyTitle => 'Money';
 
   @override
   String get moduleMoneyDescription =>
@@ -241,10 +626,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsAddMember => 'Add Member';
 
   @override
+  String get settingsEditMember => 'Edit Member';
+
+  @override
   String get settingsMemberNameLabel => 'Member Name';
 
   @override
   String get settingsMemberDobLabel => 'Date of Birth (dd/MM/yyyy)';
+
+  @override
+  String get settingsPickDobTooltip => 'Pick date of birth';
 
   @override
   String get settingsMemberSexLabel => 'Biological Sex (for ABS Life Tables)';
@@ -259,10 +650,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsMemberAdded => 'Member added.';
 
   @override
+  String get settingsMemberUpdated => 'Member updated.';
+
+  @override
   String get settingsDeleteMember => 'Remove member';
 
   @override
   String get settingsNoMembers => 'No household members added yet.';
+
+  @override
+  String get settingsThemeSection => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
 
   @override
   String get settingsBackupSection => 'Backup, Restore & Export';
@@ -283,7 +689,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settingsBackupCancelled => 'Backup export cancelled.';
+
+  @override
   String get settingsRestoreSuccess => 'Backup snapshot restored cleanly.';
+
+  @override
+  String get settingsRestoreCancelled => 'Backup restore cancelled.';
 
   @override
   String settingsRestoreFailed(String error) {
@@ -412,14 +824,399 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get dashboardComingSoon => 'Scheduled in roadmap';
 
   @override
-  String get moduleTimeTitle => 'Time Module';
+  String get moduleTimeTitle => 'Time';
 
   @override
   String get moduleTimeDescription =>
-      'ABS life expectancy percentile tables and personalised longevity calculator (Sub-Phase 1.2).';
+      'ABS/AGA life expectancy percentile tables, couple joint-survivor curves, personalised longevity calculator, and planning horizon.';
 
   @override
-  String get moduleMoneyTitle => 'Money Module';
+  String dashboardHorizonChip(String age, String years) {
+    return 'Planning Horizon: Age $age ($years yrs)';
+  }
+
+  @override
+  String get timeTabOverview => 'Percentiles & Curve';
+
+  @override
+  String get timeTabCalculator => 'Personalised Calculator';
+
+  @override
+  String get timeSingleMode => 'Single';
+
+  @override
+  String get timeCoupleMode => 'Couple';
+
+  @override
+  String get timePrimaryPerson => 'Primary Person';
+
+  @override
+  String get timePartnerPerson => 'Partner';
+
+  @override
+  String get timeCurrentAgeLabel => 'Current Age';
+
+  @override
+  String get timeSexLabel => 'Sex (ABS Table)';
+
+  @override
+  String get timeKpiBaselineExpectancy => 'ABS Baseline Expectancy';
+
+  @override
+  String get timeKpiPersonalisedExpectancy => 'Personalised Expectancy';
+
+  @override
+  String get timeKpiPlanningHorizon => 'Planning Horizon';
+
+  @override
+  String timeYearsRemaining(String years, String age) {
+    return '$years yrs remaining (to age $age)';
+  }
+
+  @override
+  String timeAdjustmentDelta(String delta) {
+    return '$delta yrs lifestyle adjustment';
+  }
+
+  @override
+  String timeHorizonSourcePercentile(int percentile) {
+    return '${percentile}th percentile target';
+  }
+
+  @override
+  String get timeHorizonSourceCustom => 'Custom target age';
+
+  @override
+  String get timeSelectHorizonTitle => 'Retirement Planning Horizon';
+
+  @override
+  String get timeSelectHorizonSubtitle =>
+      'Published automatically to Dashboard & Cash Flow Simulator.';
+
+  @override
+  String get timeCustomAgeLabel => 'Custom Target Age';
+
+  @override
+  String timeCustomAgeInvalid(int minAge) {
+    return 'Enter an age between $minAge and 115.';
+  }
+
+  @override
+  String get timeApplyCustomAge => 'Apply Custom';
+
+  @override
+  String get timeClearCustomAge => 'Use Percentile';
+
+  @override
+  String get timeSurvivalChartTitle => 'Survival Probability Curve';
+
+  @override
+  String get timeSurvivalChartSubtitle =>
+      'Based on Australian Life Tables 2020-22 (ABS / AGA)';
+
+  @override
+  String get timeChartAgeAxis => 'Age (years)';
+
+  @override
+  String get timeChartSurvivalAxis => 'Chance of Surviving (%)';
+
+  @override
+  String timeChartTooltipAge(String age) {
+    return 'Age $age';
+  }
+
+  @override
+  String get timeLegendBaseline => 'ABS Baseline';
+
+  @override
+  String get timeLegendPersonalised => 'Personalised';
+
+  @override
+  String get timeLegendPartner => 'Partner';
+
+  @override
+  String get timeLegendJointSurvivor => 'Couple Joint Survivor';
+
+  @override
+  String get timePercentilesTableTitle => 'Life Expectancy Percentile Table';
+
+  @override
+  String get timeColPercentile => 'Percentile';
+
+  @override
+  String get timeColChanceToExceed => 'Chance to Exceed';
+
+  @override
+  String get timeColBaselineAge => 'ABS Age (Yrs Left)';
+
+  @override
+  String get timeColPersonalisedAge => 'Personalised Age';
+
+  @override
+  String get timeColJointYears => 'Joint Horizon';
+
+  @override
+  String timePercentileLabel(int percentile) {
+    return '${percentile}th';
+  }
+
+  @override
+  String timeChanceLabel(int pct) {
+    return '$pct%';
+  }
+
+  @override
+  String timeAgeYearsCompact(String age, String years) {
+    return 'Age $age (${years}y)';
+  }
+
+  @override
+  String get timeCalculatorTitle => 'Lifestyle & Longevity Factors';
+
+  @override
+  String get timeCalculatorSubtitle =>
+      'Adjust factors below to see transparent year-by-year impacts against the Australian baseline.';
+
+  @override
+  String get timeCalculatorTargetLabel => 'Editing factors for';
+
+  @override
+  String get timeImpactSummaryTitle => 'Factor Impact Breakdown';
+
+  @override
+  String timeBreakdownSummary(
+    String baselineLabel,
+    String baselineYears,
+    String personalisedLabel,
+    String adjustedYears,
+    String deltaYears,
+  ) {
+    return '$baselineLabel: ${baselineYears}y to $personalisedLabel: ${adjustedYears}y (${deltaYears}y)';
+  }
+
+  @override
+  String timeYearsShort(String years) {
+    return '${years}y';
+  }
+
+  @override
+  String get timeResetFactors => 'Reset Defaults';
+
+  @override
+  String get timeSaveSnapshot => 'Save Snapshot';
+
+  @override
+  String timeSnapshotDefaultLabel(String date) {
+    return 'Snapshot $date';
+  }
+
+  @override
+  String get timeSnapshotLabelHint => 'Snapshot label (e.g. Active 2026 Plan)';
+
+  @override
+  String get timeSnapshotSaved => 'Longevity snapshot saved.';
+
+  @override
+  String timeActiveSnapshotBanner(String label, String date) {
+    return 'Using saved snapshot: $label ($date)';
+  }
+
+  @override
+  String get timeUnsavedChangesBadge => 'Unsaved changes';
+
+  @override
+  String get timeRevertSnapshot => 'Revert';
+
+  @override
+  String get timeSnapshotActiveBadge => 'Active';
+
+  @override
+  String get timeSnapshotLoadButton => 'Use';
+
+  @override
+  String get timeSnapshotsHistoryTitle => 'Saved Longevity Snapshots';
+
+  @override
+  String get timeNoSnapshots =>
+      'No snapshots saved yet. Save a calculation above to track how lifestyle changes shift your outlook over time.';
+
+  @override
+  String get timeDeleteSnapshot => 'Delete snapshot';
+
+  @override
+  String timeSnapshotSummary(
+    int age,
+    String baseline,
+    String adjusted,
+    String delta,
+    String horizon,
+  ) {
+    return 'Age $age • ABS ${baseline}y to Personalised ${adjusted}y (${delta}y) • Horizon Age $horizon';
+  }
+
+  @override
+  String get timeFactorExercise => 'Exercise & Physical Activity';
+
+  @override
+  String get timeFactorCompanionship => 'Companionship & Social Connections';
+
+  @override
+  String get timeFactorDiet => 'Diet & Eating Habits';
+
+  @override
+  String get timeFactorSmoking => 'Smoking Status';
+
+  @override
+  String get timeFactorAlcohol => 'Alcohol Consumption';
+
+  @override
+  String get timeFactorBmi => 'Body Weight & BMI';
+
+  @override
+  String get timeFactorBloodPressure => 'Blood Pressure & Chronic Conditions';
+
+  @override
+  String get timeFactorSleepStress => 'Sleep Quality & Stress';
+
+  @override
+  String get timeFactorFamilyLongevity => 'Family Longevity History';
+
+  @override
+  String get timeOptExerciseSedentary => 'Sedentary (minimal activity)';
+
+  @override
+  String get timeOptExerciseLight => 'Light (occasional walking)';
+
+  @override
+  String get timeOptExerciseModerate => 'Moderate (150+ min/wk)';
+
+  @override
+  String get timeOptExerciseVigorous => 'Vigorous + Strength training';
+
+  @override
+  String get timeOptCompIsolated => 'Socially isolated';
+
+  @override
+  String get timeOptCompLimited => 'Limited regular contact';
+
+  @override
+  String get timeOptCompStrong => 'Strong partner / friends / family';
+
+  @override
+  String get timeOptCompThriving => 'Thriving community & close ties';
+
+  @override
+  String get timeOptDietPoor => 'Highly processed / low veg';
+
+  @override
+  String get timeOptDietAverage => 'Average Australian diet';
+
+  @override
+  String get timeOptDietBalanced => 'Balanced wholefoods';
+
+  @override
+  String get timeOptDietWholefood => 'Mediterranean / nutrient-dense';
+
+  @override
+  String get timeOptSmokeCurrentHeavy => 'Current heavy smoker';
+
+  @override
+  String get timeOptSmokeCurrentLight => 'Current light smoker';
+
+  @override
+  String get timeOptSmokeFormerRecent => 'Former smoker (< 10 yrs ago)';
+
+  @override
+  String get timeOptSmokeFormerLong => 'Former smoker (10+ yrs ago)';
+
+  @override
+  String get timeOptSmokeNever => 'Never smoked';
+
+  @override
+  String get timeOptAlcHeavy => 'Heavy (> 20 std drinks/wk)';
+
+  @override
+  String get timeOptAlcAbove => 'Above NHMRC guidelines';
+
+  @override
+  String get timeOptAlcGuidelines => 'Within NHMRC guidelines (<= 10/wk)';
+
+  @override
+  String get timeOptAlcNone => 'None / rare';
+
+  @override
+  String get timeOptBmiObese => 'Obese (BMI >= 30)';
+
+  @override
+  String get timeOptBmiOverweight => 'Overweight (BMI 25–29.9)';
+
+  @override
+  String get timeOptBmiHealthy => 'Healthy range (BMI 18.5–24.9)';
+
+  @override
+  String get timeOptBmiUnderweight => 'Underweight (BMI < 18.5)';
+
+  @override
+  String get timeOptBpUncontrolled =>
+      'Uncontrolled hypertension / chronic illness';
+
+  @override
+  String get timeOptBpManaged => 'Well-managed with medication';
+
+  @override
+  String get timeOptBpOptimal => 'Optimal blood pressure & markers';
+
+  @override
+  String get timeOptSleepPoor => 'Poor sleep / chronic stress';
+
+  @override
+  String get timeOptSleepVariable => 'Variable sleep or moderate stress';
+
+  @override
+  String get timeOptSleepConsistent => 'Consistent restorative sleep (7–8h)';
+
+  @override
+  String get timeOptFamilyUnder70 => 'Parents passed under age 70';
+
+  @override
+  String get timeOptFamilyAverage => 'Average family longevity (70–85)';
+
+  @override
+  String get timeOptFamilyOver85 => 'Parents lived past age 85';
+
+  @override
+  String get timeBmiCalculatorTitle => 'BMI Calculator';
+
+  @override
+  String get timeBmiHeightLabel => 'Height (cm)';
+
+  @override
+  String get timeBmiWeightLabel => 'Weight (kg)';
+
+  @override
+  String get timeBmiApplyButton => 'Apply to BMI';
+
+  @override
+  String timeBmiResultLabel(String bmi, String category) {
+    return 'BMI $bmi — $category';
+  }
+
+  @override
+  String timeBmiHealthyRange(String minKg, String maxKg) {
+    return 'Healthy weight for this height: $minKg – $maxKg kg';
+  }
+
+  @override
+  String get timeBmiInvalidInput =>
+      'Enter height (100–250 cm) and weight (25–300 kg).';
+
+  @override
+  String timeBmiAppliedMessage(String bmi, String category) {
+    return 'BMI $bmi applied ($category).';
+  }
+
+  @override
+  String get moduleMoneyTitle => 'Money';
 
   @override
   String get moduleMoneyDescription =>
@@ -562,10 +1359,16 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settingsAddMember => 'Add Member';
 
   @override
+  String get settingsEditMember => 'Edit Member';
+
+  @override
   String get settingsMemberNameLabel => 'Member Name';
 
   @override
   String get settingsMemberDobLabel => 'Date of Birth (dd/MM/yyyy)';
+
+  @override
+  String get settingsPickDobTooltip => 'Pick date of birth';
 
   @override
   String get settingsMemberSexLabel => 'Biological Sex (for ABS Life Tables)';
@@ -580,10 +1383,25 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settingsMemberAdded => 'Member added.';
 
   @override
+  String get settingsMemberUpdated => 'Member updated.';
+
+  @override
   String get settingsDeleteMember => 'Remove member';
 
   @override
   String get settingsNoMembers => 'No household members added yet.';
+
+  @override
+  String get settingsThemeSection => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'System';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
 
   @override
   String get settingsBackupSection => 'Backup, Restore & Export';
@@ -604,7 +1422,13 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   }
 
   @override
+  String get settingsBackupCancelled => 'Backup export cancelled.';
+
+  @override
   String get settingsRestoreSuccess => 'Backup snapshot restored cleanly.';
+
+  @override
+  String get settingsRestoreCancelled => 'Backup restore cancelled.';
 
   @override
   String settingsRestoreFailed(String error) {

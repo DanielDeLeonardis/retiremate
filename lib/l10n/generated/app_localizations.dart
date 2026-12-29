@@ -112,7 +112,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerBanner.
   ///
   /// In en, this message translates to:
-  /// **'Informational tool only â€” RetireMate does not provide licensed financial, tax, legal, or medical advice.'**
+  /// **'Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.'**
   String get disclaimerBanner;
 
   /// No description provided for @navDashboard.
@@ -202,7 +202,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardPhase2Title.
   ///
   /// In en, this message translates to:
-  /// **'Phase 2 Modules (Holistic â€” Upcoming)'**
+  /// **'Phase 2 Modules (Holistic — Upcoming)'**
   String get dashboardPhase2Title;
 
   /// No description provided for @dashboardRegulatoryCardTitle.
@@ -232,19 +232,697 @@ abstract class AppLocalizations {
   /// No description provided for @moduleTimeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Time Module'**
+  /// **'Time'**
   String get moduleTimeTitle;
 
   /// No description provided for @moduleTimeDescription.
   ///
   /// In en, this message translates to:
-  /// **'ABS life expectancy percentile tables and personalised longevity calculator (Sub-Phase 1.2).'**
+  /// **'ABS/AGA life expectancy percentile tables, couple joint-survivor curves, personalised longevity calculator, and planning horizon.'**
   String get moduleTimeDescription;
+
+  /// No description provided for @dashboardHorizonChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning Horizon: Age {age} ({years} yrs)'**
+  String dashboardHorizonChip(String age, String years);
+
+  /// No description provided for @timeTabOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentiles & Curve'**
+  String get timeTabOverview;
+
+  /// No description provided for @timeTabCalculator.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised Calculator'**
+  String get timeTabCalculator;
+
+  /// No description provided for @timeSingleMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Single'**
+  String get timeSingleMode;
+
+  /// No description provided for @timeCoupleMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Couple'**
+  String get timeCoupleMode;
+
+  /// No description provided for @timePrimaryPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Primary Person'**
+  String get timePrimaryPerson;
+
+  /// No description provided for @timePartnerPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get timePartnerPerson;
+
+  /// No description provided for @timeCurrentAgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Age'**
+  String get timeCurrentAgeLabel;
+
+  /// No description provided for @timeSexLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sex (ABS Table)'**
+  String get timeSexLabel;
+
+  /// No description provided for @timeKpiBaselineExpectancy.
+  ///
+  /// In en, this message translates to:
+  /// **'ABS Baseline Expectancy'**
+  String get timeKpiBaselineExpectancy;
+
+  /// No description provided for @timeKpiPersonalisedExpectancy.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised Expectancy'**
+  String get timeKpiPersonalisedExpectancy;
+
+  /// No description provided for @timeKpiPlanningHorizon.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning Horizon'**
+  String get timeKpiPlanningHorizon;
+
+  /// No description provided for @timeYearsRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{years} yrs remaining (to age {age})'**
+  String timeYearsRemaining(String years, String age);
+
+  /// No description provided for @timeAdjustmentDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'{delta} yrs lifestyle adjustment'**
+  String timeAdjustmentDelta(String delta);
+
+  /// No description provided for @timeHorizonSourcePercentile.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentile}th percentile target'**
+  String timeHorizonSourcePercentile(int percentile);
+
+  /// No description provided for @timeHorizonSourceCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom target age'**
+  String get timeHorizonSourceCustom;
+
+  /// No description provided for @timeSelectHorizonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Retirement Planning Horizon'**
+  String get timeSelectHorizonTitle;
+
+  /// No description provided for @timeSelectHorizonSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Published automatically to Dashboard & Cash Flow Simulator.'**
+  String get timeSelectHorizonSubtitle;
+
+  /// No description provided for @timeCustomAgeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom Target Age'**
+  String get timeCustomAgeLabel;
+
+  /// No description provided for @timeCustomAgeInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an age between {minAge} and 115.'**
+  String timeCustomAgeInvalid(int minAge);
+
+  /// No description provided for @timeApplyCustomAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply Custom'**
+  String get timeApplyCustomAge;
+
+  /// No description provided for @timeClearCustomAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Percentile'**
+  String get timeClearCustomAge;
+
+  /// No description provided for @timeSurvivalChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Survival Probability Curve'**
+  String get timeSurvivalChartTitle;
+
+  /// No description provided for @timeSurvivalChartSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on Australian Life Tables 2020-22 (ABS / AGA)'**
+  String get timeSurvivalChartSubtitle;
+
+  /// No description provided for @timeChartAgeAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Age (years)'**
+  String get timeChartAgeAxis;
+
+  /// No description provided for @timeChartSurvivalAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance of Surviving (%)'**
+  String get timeChartSurvivalAxis;
+
+  /// No description provided for @timeChartTooltipAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age}'**
+  String timeChartTooltipAge(String age);
+
+  /// No description provided for @timeLegendBaseline.
+  ///
+  /// In en, this message translates to:
+  /// **'ABS Baseline'**
+  String get timeLegendBaseline;
+
+  /// No description provided for @timeLegendPersonalised.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised'**
+  String get timeLegendPersonalised;
+
+  /// No description provided for @timeLegendPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'Partner'**
+  String get timeLegendPartner;
+
+  /// No description provided for @timeLegendJointSurvivor.
+  ///
+  /// In en, this message translates to:
+  /// **'Couple Joint Survivor'**
+  String get timeLegendJointSurvivor;
+
+  /// No description provided for @timePercentilesTableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Life Expectancy Percentile Table'**
+  String get timePercentilesTableTitle;
+
+  /// No description provided for @timeColPercentile.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentile'**
+  String get timeColPercentile;
+
+  /// No description provided for @timeColChanceToExceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Chance to Exceed'**
+  String get timeColChanceToExceed;
+
+  /// No description provided for @timeColBaselineAge.
+  ///
+  /// In en, this message translates to:
+  /// **'ABS Age (Yrs Left)'**
+  String get timeColBaselineAge;
+
+  /// No description provided for @timeColPersonalisedAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Personalised Age'**
+  String get timeColPersonalisedAge;
+
+  /// No description provided for @timeColJointYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Joint Horizon'**
+  String get timeColJointYears;
+
+  /// No description provided for @timePercentileLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{percentile}th'**
+  String timePercentileLabel(int percentile);
+
+  /// No description provided for @timeChanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}%'**
+  String timeChanceLabel(int pct);
+
+  /// No description provided for @timeAgeYearsCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age} ({years}y)'**
+  String timeAgeYearsCompact(String age, String years);
+
+  /// No description provided for @timeCalculatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lifestyle & Longevity Factors'**
+  String get timeCalculatorTitle;
+
+  /// No description provided for @timeCalculatorSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust factors below to see transparent year-by-year impacts against the Australian baseline.'**
+  String get timeCalculatorSubtitle;
+
+  /// No description provided for @timeCalculatorTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Editing factors for'**
+  String get timeCalculatorTargetLabel;
+
+  /// No description provided for @timeImpactSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Factor Impact Breakdown'**
+  String get timeImpactSummaryTitle;
+
+  /// No description provided for @timeBreakdownSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{baselineLabel}: {baselineYears}y to {personalisedLabel}: {adjustedYears}y ({deltaYears}y)'**
+  String timeBreakdownSummary(
+    String baselineLabel,
+    String baselineYears,
+    String personalisedLabel,
+    String adjustedYears,
+    String deltaYears,
+  );
+
+  /// No description provided for @timeYearsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{years}y'**
+  String timeYearsShort(String years);
+
+  /// No description provided for @timeResetFactors.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset Defaults'**
+  String get timeResetFactors;
+
+  /// No description provided for @timeSaveSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Snapshot'**
+  String get timeSaveSnapshot;
+
+  /// No description provided for @timeSnapshotDefaultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot {date}'**
+  String timeSnapshotDefaultLabel(String date);
+
+  /// No description provided for @timeSnapshotLabelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Snapshot label (e.g. Active 2026 Plan)'**
+  String get timeSnapshotLabelHint;
+
+  /// No description provided for @timeSnapshotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Longevity snapshot saved.'**
+  String get timeSnapshotSaved;
+
+  /// No description provided for @timeActiveSnapshotBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'Using saved snapshot: {label} ({date})'**
+  String timeActiveSnapshotBanner(String label, String date);
+
+  /// No description provided for @timeUnsavedChangesBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Unsaved changes'**
+  String get timeUnsavedChangesBadge;
+
+  /// No description provided for @timeRevertSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert'**
+  String get timeRevertSnapshot;
+
+  /// No description provided for @timeSnapshotActiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get timeSnapshotActiveBadge;
+
+  /// No description provided for @timeSnapshotLoadButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get timeSnapshotLoadButton;
+
+  /// No description provided for @timeSnapshotsHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved Longevity Snapshots'**
+  String get timeSnapshotsHistoryTitle;
+
+  /// No description provided for @timeNoSnapshots.
+  ///
+  /// In en, this message translates to:
+  /// **'No snapshots saved yet. Save a calculation above to track how lifestyle changes shift your outlook over time.'**
+  String get timeNoSnapshots;
+
+  /// No description provided for @timeDeleteSnapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete snapshot'**
+  String get timeDeleteSnapshot;
+
+  /// No description provided for @timeSnapshotSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Age {age} • ABS {baseline}y to Personalised {adjusted}y ({delta}y) • Horizon Age {horizon}'**
+  String timeSnapshotSummary(
+    int age,
+    String baseline,
+    String adjusted,
+    String delta,
+    String horizon,
+  );
+
+  /// No description provided for @timeFactorExercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise & Physical Activity'**
+  String get timeFactorExercise;
+
+  /// No description provided for @timeFactorCompanionship.
+  ///
+  /// In en, this message translates to:
+  /// **'Companionship & Social Connections'**
+  String get timeFactorCompanionship;
+
+  /// No description provided for @timeFactorDiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Diet & Eating Habits'**
+  String get timeFactorDiet;
+
+  /// No description provided for @timeFactorSmoking.
+  ///
+  /// In en, this message translates to:
+  /// **'Smoking Status'**
+  String get timeFactorSmoking;
+
+  /// No description provided for @timeFactorAlcohol.
+  ///
+  /// In en, this message translates to:
+  /// **'Alcohol Consumption'**
+  String get timeFactorAlcohol;
+
+  /// No description provided for @timeFactorBmi.
+  ///
+  /// In en, this message translates to:
+  /// **'Body Weight & BMI'**
+  String get timeFactorBmi;
+
+  /// No description provided for @timeFactorBloodPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'Blood Pressure & Chronic Conditions'**
+  String get timeFactorBloodPressure;
+
+  /// No description provided for @timeFactorSleepStress.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep Quality & Stress'**
+  String get timeFactorSleepStress;
+
+  /// No description provided for @timeFactorFamilyLongevity.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Longevity History'**
+  String get timeFactorFamilyLongevity;
+
+  /// No description provided for @timeOptExerciseSedentary.
+  ///
+  /// In en, this message translates to:
+  /// **'Sedentary (minimal activity)'**
+  String get timeOptExerciseSedentary;
+
+  /// No description provided for @timeOptExerciseLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light (occasional walking)'**
+  String get timeOptExerciseLight;
+
+  /// No description provided for @timeOptExerciseModerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Moderate (150+ min/wk)'**
+  String get timeOptExerciseModerate;
+
+  /// No description provided for @timeOptExerciseVigorous.
+  ///
+  /// In en, this message translates to:
+  /// **'Vigorous + Strength training'**
+  String get timeOptExerciseVigorous;
+
+  /// No description provided for @timeOptCompIsolated.
+  ///
+  /// In en, this message translates to:
+  /// **'Socially isolated'**
+  String get timeOptCompIsolated;
+
+  /// No description provided for @timeOptCompLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Limited regular contact'**
+  String get timeOptCompLimited;
+
+  /// No description provided for @timeOptCompStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong partner / friends / family'**
+  String get timeOptCompStrong;
+
+  /// No description provided for @timeOptCompThriving.
+  ///
+  /// In en, this message translates to:
+  /// **'Thriving community & close ties'**
+  String get timeOptCompThriving;
+
+  /// No description provided for @timeOptDietPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Highly processed / low veg'**
+  String get timeOptDietPoor;
+
+  /// No description provided for @timeOptDietAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average Australian diet'**
+  String get timeOptDietAverage;
+
+  /// No description provided for @timeOptDietBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced wholefoods'**
+  String get timeOptDietBalanced;
+
+  /// No description provided for @timeOptDietWholefood.
+  ///
+  /// In en, this message translates to:
+  /// **'Mediterranean / nutrient-dense'**
+  String get timeOptDietWholefood;
+
+  /// No description provided for @timeOptSmokeCurrentHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Current heavy smoker'**
+  String get timeOptSmokeCurrentHeavy;
+
+  /// No description provided for @timeOptSmokeCurrentLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Current light smoker'**
+  String get timeOptSmokeCurrentLight;
+
+  /// No description provided for @timeOptSmokeFormerRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Former smoker (< 10 yrs ago)'**
+  String get timeOptSmokeFormerRecent;
+
+  /// No description provided for @timeOptSmokeFormerLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Former smoker (10+ yrs ago)'**
+  String get timeOptSmokeFormerLong;
+
+  /// No description provided for @timeOptSmokeNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Never smoked'**
+  String get timeOptSmokeNever;
+
+  /// No description provided for @timeOptAlcHeavy.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy (> 20 std drinks/wk)'**
+  String get timeOptAlcHeavy;
+
+  /// No description provided for @timeOptAlcAbove.
+  ///
+  /// In en, this message translates to:
+  /// **'Above NHMRC guidelines'**
+  String get timeOptAlcAbove;
+
+  /// No description provided for @timeOptAlcGuidelines.
+  ///
+  /// In en, this message translates to:
+  /// **'Within NHMRC guidelines (<= 10/wk)'**
+  String get timeOptAlcGuidelines;
+
+  /// No description provided for @timeOptAlcNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None / rare'**
+  String get timeOptAlcNone;
+
+  /// No description provided for @timeOptBmiObese.
+  ///
+  /// In en, this message translates to:
+  /// **'Obese (BMI >= 30)'**
+  String get timeOptBmiObese;
+
+  /// No description provided for @timeOptBmiOverweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Overweight (BMI 25–29.9)'**
+  String get timeOptBmiOverweight;
+
+  /// No description provided for @timeOptBmiHealthy.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy range (BMI 18.5–24.9)'**
+  String get timeOptBmiHealthy;
+
+  /// No description provided for @timeOptBmiUnderweight.
+  ///
+  /// In en, this message translates to:
+  /// **'Underweight (BMI < 18.5)'**
+  String get timeOptBmiUnderweight;
+
+  /// No description provided for @timeOptBpUncontrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncontrolled hypertension / chronic illness'**
+  String get timeOptBpUncontrolled;
+
+  /// No description provided for @timeOptBpManaged.
+  ///
+  /// In en, this message translates to:
+  /// **'Well-managed with medication'**
+  String get timeOptBpManaged;
+
+  /// No description provided for @timeOptBpOptimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimal blood pressure & markers'**
+  String get timeOptBpOptimal;
+
+  /// No description provided for @timeOptSleepPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor sleep / chronic stress'**
+  String get timeOptSleepPoor;
+
+  /// No description provided for @timeOptSleepVariable.
+  ///
+  /// In en, this message translates to:
+  /// **'Variable sleep or moderate stress'**
+  String get timeOptSleepVariable;
+
+  /// No description provided for @timeOptSleepConsistent.
+  ///
+  /// In en, this message translates to:
+  /// **'Consistent restorative sleep (7–8h)'**
+  String get timeOptSleepConsistent;
+
+  /// No description provided for @timeOptFamilyUnder70.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents passed under age 70'**
+  String get timeOptFamilyUnder70;
+
+  /// No description provided for @timeOptFamilyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average family longevity (70–85)'**
+  String get timeOptFamilyAverage;
+
+  /// No description provided for @timeOptFamilyOver85.
+  ///
+  /// In en, this message translates to:
+  /// **'Parents lived past age 85'**
+  String get timeOptFamilyOver85;
+
+  /// No description provided for @timeBmiCalculatorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI Calculator'**
+  String get timeBmiCalculatorTitle;
+
+  /// No description provided for @timeBmiHeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Height (cm)'**
+  String get timeBmiHeightLabel;
+
+  /// No description provided for @timeBmiWeightLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight (kg)'**
+  String get timeBmiWeightLabel;
+
+  /// No description provided for @timeBmiApplyButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to BMI'**
+  String get timeBmiApplyButton;
+
+  /// No description provided for @timeBmiResultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI {bmi} — {category}'**
+  String timeBmiResultLabel(String bmi, String category);
+
+  /// No description provided for @timeBmiHealthyRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy weight for this height: {minKg} – {maxKg} kg'**
+  String timeBmiHealthyRange(String minKg, String maxKg);
+
+  /// No description provided for @timeBmiInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter height (100–250 cm) and weight (25–300 kg).'**
+  String get timeBmiInvalidInput;
+
+  /// No description provided for @timeBmiAppliedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI {bmi} applied ({category}).'**
+  String timeBmiAppliedMessage(String bmi, String category);
 
   /// No description provided for @moduleMoneyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Money Module'**
+  /// **'Money'**
   String get moduleMoneyTitle;
 
   /// No description provided for @moduleMoneyDescription.
@@ -493,6 +1171,12 @@ abstract class AppLocalizations {
   /// **'Add Member'**
   String get settingsAddMember;
 
+  /// No description provided for @settingsEditMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Member'**
+  String get settingsEditMember;
+
   /// No description provided for @settingsMemberNameLabel.
   ///
   /// In en, this message translates to:
@@ -504,6 +1188,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date of Birth (dd/MM/yyyy)'**
   String get settingsMemberDobLabel;
+
+  /// No description provided for @settingsPickDobTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick date of birth'**
+  String get settingsPickDobTooltip;
 
   /// No description provided for @settingsMemberSexLabel.
   ///
@@ -529,6 +1219,12 @@ abstract class AppLocalizations {
   /// **'Member added.'**
   String get settingsMemberAdded;
 
+  /// No description provided for @settingsMemberUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Member updated.'**
+  String get settingsMemberUpdated;
+
   /// No description provided for @settingsDeleteMember.
   ///
   /// In en, this message translates to:
@@ -540,6 +1236,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No household members added yet.'**
   String get settingsNoMembers;
+
+  /// No description provided for @settingsThemeSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsThemeSection;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
 
   /// No description provided for @settingsBackupSection.
   ///
@@ -571,11 +1291,23 @@ abstract class AppLocalizations {
   /// **'Exported backup snapshot ({bytes} bytes).'**
   String settingsExportSuccess(int bytes);
 
+  /// No description provided for @settingsBackupCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup export cancelled.'**
+  String get settingsBackupCancelled;
+
   /// No description provided for @settingsRestoreSuccess.
   ///
   /// In en, this message translates to:
   /// **'Backup snapshot restored cleanly.'**
   String get settingsRestoreSuccess;
+
+  /// No description provided for @settingsRestoreCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restore cancelled.'**
+  String get settingsRestoreCancelled;
 
   /// No description provided for @settingsRestoreFailed.
   ///

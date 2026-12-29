@@ -9,6 +9,8 @@ import '../../../core/rates/regulatory_rates_providers.dart';
 import '../../../core/widgets/disclaimer_banner.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../time/application/time_providers.dart';
+import '../../time/domain/life_table_models.dart';
 
 /// Main overview screen summarising the household profile, active Australian
 /// regulatory schedules, and module navigation.
@@ -21,6 +23,7 @@ class DashboardScreen extends ConsumerWidget {
     final householdAsync = ref.watch(primaryHouseholdProvider);
     final membersAsync = ref.watch(householdMembersProvider);
     final ratesAsync = ref.watch(syncedRegulatorySchedulesProvider);
+    final horizonAsync = ref.watch(planningHorizonProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -53,18 +56,21 @@ class DashboardScreen extends ConsumerWidget {
                     final profileCard = _ProfileSummaryCard(
                       householdAsync: householdAsync,
                       membersAsync: membersAsync,
+                      horizonAsync: horizonAsync,
                     );
                     final ratesCard = _RegulatorySummaryCard(
                       ratesAsync: ratesAsync,
                     );
                     if (twoCols) {
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(child: profileCard),
-                          const SizedBox(width: 16),
-                          Expanded(child: ratesCard),
-                        ],
+                      return IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: profileCard),
+                            const SizedBox(width: 16),
+                            Expanded(child: ratesCard),
+                          ],
+                        ),
                       );
                     }
                     return Column(
@@ -157,10 +163,12 @@ class _ProfileSummaryCard extends StatelessWidget {
   const _ProfileSummaryCard({
     required this.householdAsync,
     required this.membersAsync,
+    required this.horizonAsync,
   });
 
   final AsyncValue<HouseholdProfileRow?> householdAsync;
   final AsyncValue<List<MemberRow>> membersAsync;
+  final AsyncValue<PlanningHorizon> horizonAsync;
 
   @override
   Widget build(BuildContext context) {
@@ -211,6 +219,18 @@ class _ProfileSummaryCard extends StatelessWidget {
                   ),
                   Chip(label: Text(household.stateTerritory)),
                   Chip(label: Text(l10n.dashboardMembersCount(members.length))),
+                  if (horizonAsync.valueOrNull case final horizon?)
+                    ActionChip(
+                      key: const Key('dashboard_horizon_chip'),
+                      avatar: const Icon(Icons.flag_outlined, size: 16),
+                      label: Text(
+                        l10n.dashboardHorizonChip(
+                          horizon.effectiveHorizonAge.toStringAsFixed(1),
+                          horizon.effectiveRemainingYears.toStringAsFixed(1),
+                        ),
+                      ),
+                      onPressed: () => context.go(AppRoutes.time),
+                    ),
                 ],
               ),
             ],

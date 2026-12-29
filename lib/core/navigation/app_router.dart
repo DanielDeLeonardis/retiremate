@@ -4,7 +4,7 @@ import '../../features/dashboard/presentation/dashboard_screen.dart';
 import '../../features/glossary/presentation/glossary_screen.dart';
 import '../../features/money/presentation/money_hub_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
-import '../../features/time/presentation/time_placeholder_screen.dart';
+import '../../features/time/presentation/time_screen.dart';
 import 'adaptive_shell.dart';
 
 /// Top-level route paths for RetireMate.
@@ -38,7 +38,7 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.dashboard}) {
             routes: [
               GoRoute(
                 path: AppRoutes.time,
-                builder: (context, state) => const TimePlaceholderScreen(),
+                builder: (context, state) => const TimeScreen(),
               ),
             ],
           ),

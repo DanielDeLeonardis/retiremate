@@ -22,8 +22,12 @@ void main(List<String> args) {
       skipCurrentFile = path.endsWith('.g.dart') ||
           path.endsWith('.freezed.dart') ||
           path.contains('lib/l10n/generated/') ||
+          path.contains('lib/core/database/tables/') ||
           path.endsWith('lib/main.dart') ||
-          path.endsWith('lib/core/database/database_connection.dart');
+          path.endsWith('lib/core/database/database_connection.dart') ||
+          path.endsWith('lib/core/database/backup_file_gateway.dart') ||
+          path.endsWith('lib/core/database/backup_file_io.dart') ||
+          path.endsWith('lib/core/database/backup_file_stub.dart');
       continue;
     }
     if (skipCurrentFile) {

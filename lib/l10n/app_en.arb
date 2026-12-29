@@ -2,7 +2,7 @@
   "@@locale": "en",
   "appTitle": "RetireMate",
   "appSubtitle": "Australian Retirement Planning & Management",
-  "disclaimerBanner": "Informational tool only â€” RetireMate does not provide licensed financial, tax, legal, or medical advice.",
+  "disclaimerBanner": "Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.",
   "navDashboard": "Dashboard",
   "navTime": "Time",
   "navMoney": "Money",
@@ -24,7 +24,7 @@
     }
   },
   "dashboardPhase1Title": "Phase 1 Modules (Core)",
-  "dashboardPhase2Title": "Phase 2 Modules (Holistic â€” Upcoming)",
+  "dashboardPhase2Title": "Phase 2 Modules (Holistic — Upcoming)",
   "dashboardRegulatoryCardTitle": "Active Australian Statutory Schedules",
   "dashboardRegulatorySchedulesCount": "{count} bundled tables ready",
   "@dashboardRegulatorySchedulesCount": {
@@ -36,9 +36,284 @@
   },
   "dashboardOpenModule": "Open",
   "dashboardComingSoon": "Scheduled in roadmap",
-  "moduleTimeTitle": "Time Module",
-  "moduleTimeDescription": "ABS life expectancy percentile tables and personalised longevity calculator (Sub-Phase 1.2).",
-  "moduleMoneyTitle": "Money Module",
+  "moduleTimeTitle": "Time",
+  "moduleTimeDescription": "ABS/AGA life expectancy percentile tables, couple joint-survivor curves, personalised longevity calculator, and planning horizon.",
+  "dashboardHorizonChip": "Planning Horizon: Age {age} ({years} yrs)",
+  "@dashboardHorizonChip": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "timeTabOverview": "Percentiles & Curve",
+  "timeTabCalculator": "Personalised Calculator",
+  "timeSingleMode": "Single",
+  "timeCoupleMode": "Couple",
+  "timePrimaryPerson": "Primary Person",
+  "timePartnerPerson": "Partner",
+  "timeCurrentAgeLabel": "Current Age",
+  "timeSexLabel": "Sex (ABS Table)",
+  "timeKpiBaselineExpectancy": "ABS Baseline Expectancy",
+  "timeKpiPersonalisedExpectancy": "Personalised Expectancy",
+  "timeKpiPlanningHorizon": "Planning Horizon",
+  "timeYearsRemaining": "{years} yrs remaining (to age {age})",
+  "@timeYearsRemaining": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      },
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "timeAdjustmentDelta": "{delta} yrs lifestyle adjustment",
+  "@timeAdjustmentDelta": {
+    "placeholders": {
+      "delta": {
+        "type": "String"
+      }
+    }
+  },
+  "timeHorizonSourcePercentile": "{percentile}th percentile target",
+  "@timeHorizonSourcePercentile": {
+    "placeholders": {
+      "percentile": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHorizonSourceCustom": "Custom target age",
+  "timeSelectHorizonTitle": "Retirement Planning Horizon",
+  "timeSelectHorizonSubtitle": "Published automatically to Dashboard & Cash Flow Simulator.",
+  "timeCustomAgeLabel": "Custom Target Age",
+  "timeCustomAgeInvalid": "Enter an age between {minAge} and 115.",
+  "@timeCustomAgeInvalid": {
+    "placeholders": {
+      "minAge": {
+        "type": "int"
+      }
+    }
+  },
+  "timeApplyCustomAge": "Apply Custom",
+  "timeClearCustomAge": "Use Percentile",
+  "timeSurvivalChartTitle": "Survival Probability Curve",
+  "timeSurvivalChartSubtitle": "Based on Australian Life Tables 2020-22 (ABS / AGA)",
+  "timeChartAgeAxis": "Age (years)",
+  "timeChartSurvivalAxis": "Chance of Surviving (%)",
+  "timeChartTooltipAge": "Age {age}",
+  "@timeChartTooltipAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "timeLegendBaseline": "ABS Baseline",
+  "timeLegendPersonalised": "Personalised",
+  "timeLegendPartner": "Partner",
+  "timeLegendJointSurvivor": "Couple Joint Survivor",
+  "timePercentilesTableTitle": "Life Expectancy Percentile Table",
+  "timeColPercentile": "Percentile",
+  "timeColChanceToExceed": "Chance to Exceed",
+  "timeColBaselineAge": "ABS Age (Yrs Left)",
+  "timeColPersonalisedAge": "Personalised Age",
+  "timeColJointYears": "Joint Horizon",
+  "timePercentileLabel": "{percentile}th",
+  "@timePercentileLabel": {
+    "placeholders": {
+      "percentile": {
+        "type": "int"
+      }
+    }
+  },
+  "timeChanceLabel": "{pct}%",
+  "@timeChanceLabel": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "timeAgeYearsCompact": "Age {age} ({years}y)",
+  "@timeAgeYearsCompact": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      },
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "timeCalculatorTitle": "Lifestyle & Longevity Factors",
+  "timeCalculatorSubtitle": "Adjust factors below to see transparent year-by-year impacts against the Australian baseline.",
+  "timeCalculatorTargetLabel": "Editing factors for",
+  "timeImpactSummaryTitle": "Factor Impact Breakdown",
+  "timeBreakdownSummary": "{baselineLabel}: {baselineYears}y to {personalisedLabel}: {adjustedYears}y ({deltaYears}y)",
+  "@timeBreakdownSummary": {
+    "placeholders": {
+      "baselineLabel": {
+        "type": "String"
+      },
+      "baselineYears": {
+        "type": "String"
+      },
+      "personalisedLabel": {
+        "type": "String"
+      },
+      "adjustedYears": {
+        "type": "String"
+      },
+      "deltaYears": {
+        "type": "String"
+      }
+    }
+  },
+  "timeYearsShort": "{years}y",
+  "@timeYearsShort": {
+    "placeholders": {
+      "years": {
+        "type": "String"
+      }
+    }
+  },
+  "timeResetFactors": "Reset Defaults",
+  "timeSaveSnapshot": "Save Snapshot",
+  "timeSnapshotDefaultLabel": "Snapshot {date}",
+  "@timeSnapshotDefaultLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "timeSnapshotLabelHint": "Snapshot label (e.g. Active 2026 Plan)",
+  "timeSnapshotSaved": "Longevity snapshot saved.",
+  "timeActiveSnapshotBanner": "Using saved snapshot: {label} ({date})",
+  "@timeActiveSnapshotBanner": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "timeUnsavedChangesBadge": "Unsaved changes",
+  "timeRevertSnapshot": "Revert",
+  "timeSnapshotActiveBadge": "Active",
+  "timeSnapshotLoadButton": "Use",
+  "timeSnapshotsHistoryTitle": "Saved Longevity Snapshots",
+  "timeNoSnapshots": "No snapshots saved yet. Save a calculation above to track how lifestyle changes shift your outlook over time.",
+  "timeDeleteSnapshot": "Delete snapshot",
+  "timeSnapshotSummary": "Age {age} • ABS {baseline}y to Personalised {adjusted}y ({delta}y) • Horizon Age {horizon}",
+  "@timeSnapshotSummary": {
+    "placeholders": {
+      "age": {
+        "type": "int"
+      },
+      "baseline": {
+        "type": "String"
+      },
+      "adjusted": {
+        "type": "String"
+      },
+      "delta": {
+        "type": "String"
+      },
+      "horizon": {
+        "type": "String"
+      }
+    }
+  },
+  "timeFactorExercise": "Exercise & Physical Activity",
+  "timeFactorCompanionship": "Companionship & Social Connections",
+  "timeFactorDiet": "Diet & Eating Habits",
+  "timeFactorSmoking": "Smoking Status",
+  "timeFactorAlcohol": "Alcohol Consumption",
+  "timeFactorBmi": "Body Weight & BMI",
+  "timeFactorBloodPressure": "Blood Pressure & Chronic Conditions",
+  "timeFactorSleepStress": "Sleep Quality & Stress",
+  "timeFactorFamilyLongevity": "Family Longevity History",
+  "timeOptExerciseSedentary": "Sedentary (minimal activity)",
+  "timeOptExerciseLight": "Light (occasional walking)",
+  "timeOptExerciseModerate": "Moderate (150+ min/wk)",
+  "timeOptExerciseVigorous": "Vigorous + Strength training",
+  "timeOptCompIsolated": "Socially isolated",
+  "timeOptCompLimited": "Limited regular contact",
+  "timeOptCompStrong": "Strong partner / friends / family",
+  "timeOptCompThriving": "Thriving community & close ties",
+  "timeOptDietPoor": "Highly processed / low veg",
+  "timeOptDietAverage": "Average Australian diet",
+  "timeOptDietBalanced": "Balanced wholefoods",
+  "timeOptDietWholefood": "Mediterranean / nutrient-dense",
+  "timeOptSmokeCurrentHeavy": "Current heavy smoker",
+  "timeOptSmokeCurrentLight": "Current light smoker",
+  "timeOptSmokeFormerRecent": "Former smoker (< 10 yrs ago)",
+  "timeOptSmokeFormerLong": "Former smoker (10+ yrs ago)",
+  "timeOptSmokeNever": "Never smoked",
+  "timeOptAlcHeavy": "Heavy (> 20 std drinks/wk)",
+  "timeOptAlcAbove": "Above NHMRC guidelines",
+  "timeOptAlcGuidelines": "Within NHMRC guidelines (<= 10/wk)",
+  "timeOptAlcNone": "None / rare",
+  "timeOptBmiObese": "Obese (BMI >= 30)",
+  "timeOptBmiOverweight": "Overweight (BMI 25–29.9)",
+  "timeOptBmiHealthy": "Healthy range (BMI 18.5–24.9)",
+  "timeOptBmiUnderweight": "Underweight (BMI < 18.5)",
+  "timeOptBpUncontrolled": "Uncontrolled hypertension / chronic illness",
+  "timeOptBpManaged": "Well-managed with medication",
+  "timeOptBpOptimal": "Optimal blood pressure & markers",
+  "timeOptSleepPoor": "Poor sleep / chronic stress",
+  "timeOptSleepVariable": "Variable sleep or moderate stress",
+  "timeOptSleepConsistent": "Consistent restorative sleep (7–8h)",
+  "timeOptFamilyUnder70": "Parents passed under age 70",
+  "timeOptFamilyAverage": "Average family longevity (70–85)",
+  "timeOptFamilyOver85": "Parents lived past age 85",
+  "timeBmiCalculatorTitle": "BMI Calculator",
+  "timeBmiHeightLabel": "Height (cm)",
+  "timeBmiWeightLabel": "Weight (kg)",
+  "timeBmiApplyButton": "Apply to BMI",
+  "timeBmiResultLabel": "BMI {bmi} — {category}",
+  "@timeBmiResultLabel": {
+    "placeholders": {
+      "bmi": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "timeBmiHealthyRange": "Healthy weight for this height: {minKg} – {maxKg} kg",
+  "@timeBmiHealthyRange": {
+    "placeholders": {
+      "minKg": {
+        "type": "String"
+      },
+      "maxKg": {
+        "type": "String"
+      }
+    }
+  },
+  "timeBmiInvalidInput": "Enter height (100–250 cm) and weight (25–300 kg).",
+  "timeBmiAppliedMessage": "BMI {bmi} applied ({category}).",
+  "@timeBmiAppliedMessage": {
+    "placeholders": {
+      "bmi": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleMoneyTitle": "Money",
   "moduleMoneyDescription": "Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.",
   "moduleHealthTitle": "Health",
   "moduleHealthDescription": "Healthspan, risk factors, Australian screening reminders, and private health insurance.",
@@ -108,14 +383,21 @@
   "settingsProfileSaved": "Household profile saved.",
   "settingsMembersSection": "Household Members",
   "settingsAddMember": "Add Member",
+  "settingsEditMember": "Edit Member",
   "settingsMemberNameLabel": "Member Name",
   "settingsMemberDobLabel": "Date of Birth (dd/MM/yyyy)",
+  "settingsPickDobTooltip": "Pick date of birth",
   "settingsMemberSexLabel": "Biological Sex (for ABS Life Tables)",
   "settingsSexFemale": "Female",
   "settingsSexMale": "Male",
   "settingsMemberAdded": "Member added.",
+  "settingsMemberUpdated": "Member updated.",
   "settingsDeleteMember": "Remove member",
   "settingsNoMembers": "No household members added yet.",
+  "settingsThemeSection": "Appearance",
+  "settingsThemeSystem": "System",
+  "settingsThemeLight": "Light",
+  "settingsThemeDark": "Dark",
   "settingsBackupSection": "Backup, Restore & Export",
   "settingsBackupDescription": "All RetireMate data is stored locally in a 3NF SQLite database. Export a JSON snapshot anytime for safekeeping.",
   "settingsExportJson": "Export JSON Snapshot",
@@ -128,7 +410,9 @@
       }
     }
   },
+  "settingsBackupCancelled": "Backup export cancelled.",
   "settingsRestoreSuccess": "Backup snapshot restored cleanly.",
+  "settingsRestoreCancelled": "Backup restore cancelled.",
   "settingsRestoreFailed": "Backup restore failed: {error}",
   "@settingsRestoreFailed": {
     "placeholders": {
