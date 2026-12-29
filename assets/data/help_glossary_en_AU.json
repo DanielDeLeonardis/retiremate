@@ -1,0 +1,240 @@
+{
+  "locale": "en_AU",
+  "entries": [
+    {
+      "id": "household_profile",
+      "term": "Household Profile (Single vs Couple)",
+      "category": "General",
+      "shortSummary": "Defines whether retirement calculations apply Australian single or couple statutory thresholds.",
+      "detailedExplanation": "Australian Age Pension thresholds, deeming limits, Commonwealth Seniors Health Card caps, ASFA Retirement Standard benchmarks, and joint-survivor life expectancy calculations differ substantially between singles and couples. Setting your household profile and member dates of birth allows RetireMate to apply the correct statutory schedules automatically.",
+      "links": [
+        {
+          "label": "Age Pension — Who Can Get It",
+          "source": "Services Australia",
+          "url": "https://www.servicesaustralia.gov.au/who-can-get-age-pension"
+        },
+        {
+          "label": "Retirement Planner Guide",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/retirement-income"
+        }
+      ]
+    },
+    {
+      "id": "life_expectancy_percentile",
+      "term": "Life Expectancy Percentiles & Longevity Risk",
+      "category": "Time",
+      "shortSummary": "Probability-based projections of how long you may live, used to avoid outliving your retirement savings.",
+      "detailedExplanation": "Average (50th percentile) life expectancy means half of people live longer than that age. Planning retirement cash flows to a higher survival percentile (such as the 90th percentile, or joint-survivor probability for couples) helps protect against longevity risk while balancing purposeful spending during active early retirement years.",
+      "links": [
+        {
+          "label": "Australian Life Tables & Life Expectancy",
+          "source": "Australian Bureau of Statistics (ABS)",
+          "url": "https://www.abs.gov.au/statistics/people/population/life-expectancy"
+        }
+      ]
+    },
+    {
+      "id": "sign_convention",
+      "term": "Canonical Transaction Sign Convention (+ / -)",
+      "category": "Revenue & Expenses",
+      "shortSummary": "RetireMate records all income and credits as positive (+) and all expenses and outflows as negative (-).",
+      "detailedExplanation": "To keep dashboards, budgets, and cash flow projections intuitive, income (salary, dividends, rent received, refunds) is stored as positive amounts (+) while expenses and debits are negative (-). Raw NAB bank CSV statements already follow this convention; historical spreadsheet imports automatically invert legacy positive-expense amounts during ingestion.",
+      "links": [
+        {
+          "label": "Budgeting & Tracking Spending",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/budgeting"
+        }
+      ]
+    },
+    {
+      "id": "super_preservation_age",
+      "term": "Preservation Age & Condition of Release",
+      "category": "Superannuation",
+      "shortSummary": "The minimum age (60 for those born from 1 July 1964) at which you can access preserved superannuation upon retiring.",
+      "detailedExplanation": "In Australia, superannuation is preserved until you reach your preservation age and satisfy a condition of release (such as retiring permanently, ceasing an employment arrangement from age 60, or reaching age 65). Account-based pension withdrawals from a taxed super fund are generally tax-free from age 60.",
+      "links": [
+        {
+          "label": "Withdrawing and Using Your Super",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super"
+        }
+      ]
+    },
+    {
+      "id": "transfer_balance_cap",
+      "term": "Transfer Balance Cap (TBC)",
+      "category": "Superannuation",
+      "shortSummary": "Lifetime ATO limit on how much superannuation can be transferred into a tax-free retirement-phase pension.",
+      "detailedExplanation": "The general Transfer Balance Cap limits the total amount you can move into tax-free retirement-phase superannuation income streams. Earnings on amounts inside the pension phase are generally tax-free, while any super above your personal cap can remain in accumulation phase where earnings are taxed at up to 15%.",
+      "links": [
+        {
+          "label": "Transfer Balance Cap",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/transfer-balance-cap"
+        }
+      ]
+    },
+    {
+      "id": "downsizer_contribution",
+      "term": "Downsizer Contribution ($300,000)",
+      "category": "Superannuation",
+      "shortSummary": "Eligible Australians aged 55+ can contribute up to $300,000 each from selling their family home into super.",
+      "detailedExplanation": "If you are aged 55 or older and sell an eligible Australian home owned for at least 10 years, you may contribute up to $300,000 per person ($600,000 per couple) into superannuation. Downsizer contributions do not count toward non-concessional caps and are not restricted by your Total Super Balance, though moving funds to pension phase still counts toward your Transfer Balance Cap.",
+      "links": [
+        {
+          "label": "Downsizer Super Contributions",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/growing-and-keeping-track-of-your-super/how-to-save-more-in-your-super/downsizer-super-contributions"
+        }
+      ]
+    },
+    {
+      "id": "binding_death_nomination",
+      "term": "Binding Death Benefit Nomination",
+      "category": "Superannuation",
+      "shortSummary": "A formal direction requiring your super trustee to pay your death benefit to your nominated dependants or estate.",
+      "detailedExplanation": "Superannuation does not automatically form part of your estate under a Will. A valid Binding Death Benefit Nomination legally directs the fund trustee on how to distribute your super. Lapsing binding nominations typically expire every 3 years unless renewed, whereas non-lapsing nominations remain active until amended or revoked.",
+      "links": [
+        {
+          "label": "Super Death Benefits",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-death-benefits"
+        }
+      ]
+    },
+    {
+      "id": "franking_credits",
+      "term": "Franking Credits (Dividend Imputation)",
+      "category": "Shares",
+      "shortSummary": "Tax credits attached to Australian company dividends reflecting corporate tax (typically 30%) already paid.",
+      "detailedExplanation": "Under Australia's dividend imputation system, franked dividends carry franking credits for company tax already paid to the ATO. Individuals and complying super funds include the grossed-up dividend (cash dividend plus franking credit) in assessable income and receive a refundable tax offset for the franking credit.",
+      "links": [
+        {
+          "label": "Dividends and Franking Credits",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets/investing-in-shares/receiving-dividends-and-other-distributions"
+        },
+        {
+          "label": "Understanding Dividends & DRP",
+          "source": "ASX",
+          "url": "https://www.asx.com.au/investors/learn-about-our-investment-solutions/shares/costs-and-tax"
+        }
+      ]
+    },
+    {
+      "id": "rba_inflation_target",
+      "term": "RBA Inflation Target (2% – 3%)",
+      "category": "Budget",
+      "shortSummary": "The Reserve Bank of Australia's medium-term CPI inflation target band, used to project future living costs.",
+      "detailedExplanation": "The RBA targets consumer price inflation between 2% and 3% over time (with 2.5% as the midpoint). RetireMate uses the RBA target as a sensible default when projecting future retirement budgets, while allowing per-category overrides for items like health insurance or energy.",
+      "links": [
+        {
+          "label": "Inflation Target Overview",
+          "source": "Reserve Bank of Australia (RBA)",
+          "url": "https://www.rba.gov.au/inflation/inflation-target.html"
+        }
+      ]
+    },
+    {
+      "id": "genuine_redundancy",
+      "term": "Genuine Redundancy Tax-Free Limit",
+      "category": "Retrenchment",
+      "shortSummary": "Portion of a genuine redundancy payout exempt from tax based on ATO base and per-completed-year limits.",
+      "detailedExplanation": "When a role is genuinely made redundant before Age Pension age, the ATO exempts a portion of the payout equal to an annually indexed Base Limit plus a Per-Year Limit multiplied by completed whole years of service. Any amount above the tax-free limit is taxed as an Employment Termination Payment (ETP).",
+      "links": [
+        {
+          "label": "Redundancy Payments & Tax-Free Limits",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/jobs-and-employment-types/working-as-an-employee/leaving-your-job/redundancy-payments"
+        }
+      ]
+    },
+    {
+      "id": "age_pension_tests",
+      "term": "Age Pension Assets Test, Income Test & Deeming",
+      "category": "Age Pension",
+      "shortSummary": "Services Australia applies both an Assets Test and Income Test (using deeming rates) and pays the lower result.",
+      "detailedExplanation": "Eligibility for the Australian Age Pension is assessed under both an Assets Test (exempting your principal home and valuing personal contents/vehicles at second-hand 'garage sale' market value) and an Income Test (which applies tiered deeming rates to financial assets and incorporates the Work Bonus). Thresholds are indexed each 20 March and 20 September.",
+      "links": [
+        {
+          "label": "Age Pension Assets Test",
+          "source": "Services Australia",
+          "url": "https://www.servicesaustralia.gov.au/assets-test-for-age-pension"
+        },
+        {
+          "label": "Age Pension Income Test & Deeming",
+          "source": "Services Australia",
+          "url": "https://www.servicesaustralia.gov.au/income-test-for-age-pension"
+        }
+      ]
+    },
+    {
+      "id": "lifetime_income_stream",
+      "term": "Lifetime Income Streams (60% / 30% Rule)",
+      "category": "Age Pension",
+      "shortSummary": "Concessional Age Pension assessment where only 60% (then 30%) of purchase price counts toward the Assets Test.",
+      "detailedExplanation": "Qualifying Australian lifetime income streams (such as compliant lifetime annuities) are assessed favourably by Services Australia: 60% of the purchase price counts under the Assets Test until age 84 (or a minimum of 5 years), dropping to 30% thereafter, while 60% of annual payments count under the Income Test.",
+      "links": [
+        {
+          "label": "Income Streams Assessment",
+          "source": "Services Australia",
+          "url": "https://www.servicesaustralia.gov.au/income-streams"
+        }
+      ]
+    },
+    {
+      "id": "asfa_retirement_standard",
+      "term": "ASFA Retirement Standard (Modest vs Comfortable)",
+      "category": "Cash Flow & FIRE",
+      "shortSummary": "Quarterly Australian benchmark estimating annual budgets for a Modest or Comfortable retirement.",
+      "detailedExplanation": "Published by the Association of Superannuation Funds of Australia (ASFA), the Retirement Standard estimates the annual after-tax budget required by single and couple homeowners around age 65 and age 85 to fund either a Modest or Comfortable retirement lifestyle.",
+      "links": [
+        {
+          "label": "ASFA Retirement Standard",
+          "source": "ASFA",
+          "url": "https://www.superannuation.asn.au/resources/retirement-standard/"
+        }
+      ]
+    },
+    {
+      "id": "fire_variations",
+      "term": "FIRE Variations (Lean, Fat, Barista & Coast)",
+      "category": "Cash Flow & FIRE",
+      "shortSummary": "Financial Independence, Retire Early strategies tailored to spending style and part-time work transitions.",
+      "detailedExplanation": "Traditional FIRE targets a portfolio covering standard living costs; Lean FIRE trims expenses to retire earlier; Fat FIRE funds a higher-spending lifestyle; Barista FIRE combines part-time/casual work with partial portfolio drawdowns; and Coast FIRE saves enough early so compounding alone reaches full retirement targets without further contributions.",
+      "links": [
+        {
+          "label": "Planning Your Retirement Income",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/retirement-income/plan-for-your-retirement"
+        }
+      ]
+    },
+    {
+      "id": "aged_care_and_safeguards",
+      "term": "Aged Care, Cognitive Capacity & Elder Safeguards",
+      "category": "Holistic & Decisions",
+      "shortSummary": "Key Australian frameworks for Support at Home, Residential Aged Care (RAD/DAP), EPOA, and preventing elder financial abuse.",
+      "detailedExplanation": "Planning ahead for housing, health screening, Enduring Power of Attorney (EPOA), Advance Care Directives, and financial safeguards protects autonomy across later life stages. Official Australian government portals provide free, authoritative guidance and national helplines.",
+      "links": [
+        {
+          "label": "My Aged Care Portal",
+          "source": "Australian Government — My Aged Care",
+          "url": "https://www.myagedcare.gov.au"
+        },
+        {
+          "label": "Compass — Elder Abuse & Future Planning (1800 ELDERHelp)",
+          "source": "Compass (EAAA)",
+          "url": "https://www.compass.info"
+        },
+        {
+          "label": "Australian Health Screening Programs",
+          "source": "Healthdirect Australia",
+          "url": "https://www.healthdirect.gov.au/health-screening"
+        }
+      ]
+    }
+  ]
+}

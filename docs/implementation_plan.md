@@ -135,12 +135,12 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - Deterministic demo-seed fixture + golden/integration screenshot harness outputting PNGs to `docs/images/`.
 
 #### Sub-Phase 1.1 Success Criteria
-- [ ] `LICENSE` (AGPL-3.0), `AGENTS.md`, `README.md`, `CHANGELOG.md`, and `docs/user_guide.md` exist and pass review.
-- [ ] Official Flutter and Dart skills are verified as installed.
-- [ ] Application builds and launches cleanly on **Windows** and **Web** (using Drift SQLite WASM), with verified platform project configs for Android, iOS, Linux, and macOS.
-- [ ] Drift database enforces foreign keys, runs v1 migration cleanly, and passes round-trip backup/restore tests.
-- [ ] Searchable Glossary and contextual `?` help drawer open cleanly and launch curated HTTPS links via `url_launcher`.
-- [ ] `flutter analyze` passes with 0 issues; foundation test suite achieves **>= 90% coverage**; initial shell screenshot is generated automatically.
+- [x] `LICENSE` (AGPL-3.0), `AGENTS.md`, `README.md`, `CHANGELOG.md`, and `docs/user_guide.md` exist and pass review.
+- [x] Official Flutter and Dart skills are verified as installed.
+- [x] Application builds and launches cleanly on **Windows** and **Web** (using Drift SQLite WASM), with verified platform project configs for Android, iOS, Linux, and macOS.
+- [x] Drift database enforces foreign keys, runs v1 migration cleanly, and passes round-trip backup/restore tests.
+- [x] Searchable Glossary and contextual `?` help drawer open cleanly and launch curated HTTPS links via `url_launcher`.
+- [x] `flutter analyze` passes with 0 issues; foundation test suite achieves **>= 90% coverage**; initial shell screenshot is generated automatically.
 
 ---
 
