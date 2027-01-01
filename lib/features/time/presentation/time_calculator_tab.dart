@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/formatting/au_formatters.dart';
+import '../../../core/widgets/confirm_delete_dialog.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../application/time_providers.dart';
@@ -385,8 +386,22 @@ class TimeCalculatorTab extends ConsumerWidget {
                                       IconButton(
                                         icon: const Icon(Icons.delete_outline),
                                         tooltip: l10n.timeDeleteSnapshot,
-                                        onPressed: () =>
-                                            notifier.deleteSnapshot(snap.id),
+                                        onPressed: () async {
+                                          final confirmed =
+                                              await showConfirmDeleteDialog(
+                                            context,
+                                            title: l10n.commonConfirmDeleteTitle,
+                                            message:
+                                                l10n.commonConfirmDeleteMessage(
+                                              snap.label,
+                                            ),
+                                          );
+                                          if (confirmed) {
+                                            await notifier.deleteSnapshot(
+                                              snap.id,
+                                            );
+                                          }
+                                        },
                                       ),
                                     ],
                                   ),
@@ -423,14 +438,68 @@ class _FactorImpactRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final barColor = yearDelta >= 0 ? scheme.primary : scheme.error;
-    final bar = LinearProgressIndicator(
-      value: (yearDelta.abs() / 7.0).clamp(0.0, 1.0),
-      color: barColor,
-      backgroundColor: scheme.surfaceContainerHighest,
+    final barColor = yearDelta > 0
+        ? scheme.primary
+        : (yearDelta < 0 ? scheme.error : scheme.outline);
+    final fraction = (yearDelta.abs() / 7.0).clamp(0.0, 1.0);
+    // Diverging bar centred at zero so positive and negative impacts are
+    // visually distinct (`TD-42`).
+    final bar = SizedBox(
+      height: 8,
+      child: Row(
+        children: [
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.horizontal(
+                left: Radius.circular(4),
+              ),
+              child: ColoredBox(
+                color: scheme.surfaceContainerHighest,
+                child: yearDelta < 0
+                    ? FractionallySizedBox(
+                        alignment: Alignment.centerRight,
+                        widthFactor: fraction,
+                        heightFactor: 1.0,
+                        child: ColoredBox(
+                          color: scheme.error,
+                          child: const SizedBox.expand(),
+                        ),
+                      )
+                    : const SizedBox.expand(),
+              ),
+            ),
+          ),
+          Container(
+            width: 1.5,
+            height: 8,
+            color: scheme.outlineVariant,
+          ),
+          Expanded(
+            child: ClipRRect(
+              borderRadius: const BorderRadius.horizontal(
+                right: Radius.circular(4),
+              ),
+              child: ColoredBox(
+                color: scheme.surfaceContainerHighest,
+                child: yearDelta > 0
+                    ? FractionallySizedBox(
+                        alignment: Alignment.centerLeft,
+                        widthFactor: fraction,
+                        heightFactor: 1.0,
+                        child: ColoredBox(
+                          color: scheme.primary,
+                          child: const SizedBox.expand(),
+                        ),
+                      )
+                    : const SizedBox.expand(),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
     final deltaWidget = SizedBox(
-      width: 52,
+      width: 56,
       child: Text(
         deltaText,
         textAlign: TextAlign.end,

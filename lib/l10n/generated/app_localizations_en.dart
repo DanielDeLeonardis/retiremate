@@ -487,7 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moduleMoneyDescription =>
-      'Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.';
+      'Superannuation, Shares, Income & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.';
 
   @override
   String get moduleHealthTitle => 'Health';
@@ -531,7 +531,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moneySubShares => 'Share Tracker';
 
   @override
-  String get moneySubRevExp => 'Revenue & Expense Tracker';
+  String get moneySubIncExp => 'Income & Expense Tracker';
 
   @override
   String get moneySubBudget => 'Budget Tracker';
@@ -736,6 +736,929 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get commonRetry => 'Retry';
+
+  @override
+  String get incExpTitle => 'Income & Expense Tracker';
+
+  @override
+  String get incExpTabLedger => 'Transactions';
+
+  @override
+  String get incExpTabImport => 'Import & Review';
+
+  @override
+  String get incExpTabReports => 'Summaries & Tax';
+
+  @override
+  String get incExpTabRules => 'Reference & Rules';
+
+  @override
+  String get incExpAddTransaction => 'Add Transaction';
+
+  @override
+  String get incExpEditTransaction => 'Edit Transaction';
+
+  @override
+  String get incExpDeleteTransaction => 'Delete transaction';
+
+  @override
+  String incExpBulkMoveButton(int count) {
+    return 'Move Selected ($count)';
+  }
+
+  @override
+  String get incExpBulkMoveTitle => 'Move Selected Transactions to Service';
+
+  @override
+  String incExpBulkMoveSuccess(int count, String service) {
+    return 'Moved $count transactions to $service.';
+  }
+
+  @override
+  String get incExpCopyPeriodButton => 'Copy Period';
+
+  @override
+  String get incExpCopyPeriodTitle => 'Copy Transactions to Another Month';
+
+  @override
+  String get incExpCopySourceMonth => 'Source Month (YYYYMM)';
+
+  @override
+  String get incExpCopyTargetYear => 'Target Year';
+
+  @override
+  String get incExpCopyTargetMonth => 'Target Month (1-12)';
+
+  @override
+  String incExpCopySuccess(int count) {
+    return 'Copied $count transactions.';
+  }
+
+  @override
+  String get incExpFilterSearchHint =>
+      'Search supplier, service, account, description...';
+
+  @override
+  String get incExpFilterAllMonths => 'All Months';
+
+  @override
+  String get incExpFilterAllServices => 'All Services';
+
+  @override
+  String get incExpFilterAllAccounts => 'All Accounts';
+
+  @override
+  String get incExpFilterClear => 'Clear Filters';
+
+  @override
+  String get incExpTagCash => 'Cash';
+
+  @override
+  String get incExpTagInvestment => 'Investment';
+
+  @override
+  String get incExpTagTax => 'Tax';
+
+  @override
+  String get incExpTagDiscretionary => 'Discretionary';
+
+  @override
+  String get incExpColDatePaid => 'Date Paid';
+
+  @override
+  String get incExpColDateIssued => 'Date Issued';
+
+  @override
+  String get incExpColDateApplied => 'Date Applied';
+
+  @override
+  String get incExpColYearMonth => 'YYYYMM';
+
+  @override
+  String get incExpColTaxYear => 'Tax Year';
+
+  @override
+  String get incExpColAccount => 'Account';
+
+  @override
+  String get incExpColSupplier => 'Supplier';
+
+  @override
+  String get incExpColProvider => 'Provider';
+
+  @override
+  String get incExpColService => 'Service';
+
+  @override
+  String get incExpColRefNum => 'Ref #';
+
+  @override
+  String get incExpColDescription => 'Description';
+
+  @override
+  String get incExpColAmount => 'Amount';
+
+  @override
+  String get incExpColTags => 'Tags';
+
+  @override
+  String get incExpColActions => 'Actions';
+
+  @override
+  String get incExpNoTransactions =>
+      'No transactions match the current filters. Add a transaction or import a NAB CSV statement or Expenses.xlsx workbook.';
+
+  @override
+  String get incExpKpiIncome => 'Total Income';
+
+  @override
+  String get incExpKpiExpenses => 'Total Expenses';
+
+  @override
+  String get incExpKpiNet => 'Net Cash Flow';
+
+  @override
+  String get incExpFieldDatePaid => 'Date Paid (dd/MM/yyyy)';
+
+  @override
+  String get incExpFieldDateIssued => 'Date Issued (optional, dd/MM/yyyy)';
+
+  @override
+  String get incExpFieldAccount => 'Account';
+
+  @override
+  String get incExpFieldSupplier => 'Supplier';
+
+  @override
+  String get incExpFieldProvider => 'Provider (optional)';
+
+  @override
+  String get incExpFieldService => 'Service';
+
+  @override
+  String get incExpFieldRefNum => 'Reference Number (optional)';
+
+  @override
+  String get incExpFieldDescription => 'Description (optional)';
+
+  @override
+  String get incExpFieldAmount => 'Amount (Income +, Expense -)';
+
+  @override
+  String get incExpValidationAmount => 'Enter a valid non-zero amount.';
+
+  @override
+  String get incExpTransactionSaved => 'Transaction saved.';
+
+  @override
+  String get incExpNoneOption => 'None';
+
+  @override
+  String get incExpImportStatementsTitle =>
+      'Bank Statement Processing (NAB CSV)';
+
+  @override
+  String get incExpImportStatementsSubtitle =>
+      'Import NAB CSV files into a staging review queue, refine rules, re-run idempotently, and commit when verified.';
+
+  @override
+  String get incExpPeriodStart => 'Period Start (dd/MM/yyyy)';
+
+  @override
+  String get incExpPeriodEnd => 'Period End (dd/MM/yyyy)';
+
+  @override
+  String get incExpPickNabCsv => 'Import NAB CSV(s)';
+
+  @override
+  String get incExpRerunPeriod => 'Re-Run Rules';
+
+  @override
+  String get incExpCommitPeriod => 'Commit Period';
+
+  @override
+  String get incExpLegacyImportTitle => 'Historical & Legacy Data Imports';
+
+  @override
+  String get incExpImportExpensesXlsx => 'Import Expenses.xlsx';
+
+  @override
+  String get incExpImportRefDataCsv => 'Import ref_data CSV(s)';
+
+  @override
+  String incExpImportCompleted(int imported, int read, int skipped) {
+    return 'Imported $imported of $read rows ($skipped skipped).';
+  }
+
+  @override
+  String incExpAutoSplitNotice(String services) {
+    return 'Auto-split services created: $services';
+  }
+
+  @override
+  String incExpCommitSuccess(int count) {
+    return 'Committed $count transactions and finalised period.';
+  }
+
+  @override
+  String get incExpRerunSuccess =>
+      'Re-ran processing rules cleanly on staged batch.';
+
+  @override
+  String get incExpReviewFilterAll => 'Staged Final';
+
+  @override
+  String get incExpReviewFilterUnmapped => 'Unmapped';
+
+  @override
+  String get incExpReviewFilterDropped => 'Dropped';
+
+  @override
+  String get incExpStatusUnmapped => 'Unmapped';
+
+  @override
+  String get incExpStatusDropped => 'Dropped';
+
+  @override
+  String get incExpStatusSplit => 'Split';
+
+  @override
+  String get incExpStatusReady => 'Ready';
+
+  @override
+  String get incExpNoStagedPeriod =>
+      'No bank statement period staged yet. Choose a period and import one or more NAB CSV statements above.';
+
+  @override
+  String get incExpPeriodStatusFinalised => 'Finalised';
+
+  @override
+  String get incExpPeriodStatusInReview => 'In Review';
+
+  @override
+  String get incExpReportMonthSummary => 'Month Summary';
+
+  @override
+  String get incExpReportFySummary => 'Financial Year Summary';
+
+  @override
+  String get incExpReportAccountSummary => 'Account Summary';
+
+  @override
+  String get incExpReportTax => 'Tax Report';
+
+  @override
+  String get incExpExportCsv => 'Export CSV';
+
+  @override
+  String get incExpExportPdf => 'Export PDF';
+
+  @override
+  String get incExpExportExcel => 'Export Excel';
+
+  @override
+  String incExpExportSaved(String fileName) {
+    return 'Exported $fileName.';
+  }
+
+  @override
+  String get incExpExportCancelled => 'Report export cancelled.';
+
+  @override
+  String get incExpTotalLabel => 'Total';
+
+  @override
+  String get incExpTaxYearLabel => 'Australian Financial Year';
+
+  @override
+  String get incExpTaxInvestmentSection => 'Investment';
+
+  @override
+  String get incExpTaxNonInvestmentSection => 'Non-Investment';
+
+  @override
+  String incExpTaxServiceCount(int count) {
+    return '$count txns';
+  }
+
+  @override
+  String get incExpTaxNoItems =>
+      'No tax-tagged transactions recorded for this section in the selected financial year.';
+
+  @override
+  String get incExpNoReportData =>
+      'No transactions match the current report filters.';
+
+  @override
+  String get incExpSectionAccounts => 'Accounts';
+
+  @override
+  String get incExpSectionSuppliers => 'Suppliers';
+
+  @override
+  String get incExpSectionProviders => 'Providers';
+
+  @override
+  String get incExpSectionServices => 'Services (Shared with Budget)';
+
+  @override
+  String get incExpSectionDropRules => 'Drop Transaction Rules';
+
+  @override
+  String get incExpSectionMappingRules => 'Transaction Mapping Rules';
+
+  @override
+  String get incExpSectionSplitRules => 'Transaction Split Rules';
+
+  @override
+  String get incExpAddAccount => 'Add Account';
+
+  @override
+  String get incExpAddSupplier => 'Add Supplier';
+
+  @override
+  String get incExpAddProvider => 'Add Provider';
+
+  @override
+  String get incExpAddService => 'Add Service';
+
+  @override
+  String get incExpAddDropRule => 'Add Drop Rule';
+
+  @override
+  String get incExpAddMappingRule => 'Add Mapping Rule';
+
+  @override
+  String get incExpAccountNumber => 'Account Number';
+
+  @override
+  String get incExpAccountName => 'Account Name';
+
+  @override
+  String get incExpInstitution => 'Institution';
+
+  @override
+  String get incExpNameLabel => 'Name';
+
+  @override
+  String get incExpTransactionTypePattern => 'Transaction Type Pattern';
+
+  @override
+  String get incExpCategoryPattern => 'Category Pattern (optional)';
+
+  @override
+  String get incExpMatchModeLabel => 'Match Mode';
+
+  @override
+  String get incExpDetailsPattern => 'Transaction Details Pattern';
+
+  @override
+  String get incExpMerchantPattern => 'Merchant Name Pattern';
+
+  @override
+  String get incExpPriorityLabel => 'Priority (lower runs first)';
+
+  @override
+  String get incExpReferenceInUseError =>
+      'Cannot delete while referenced by existing transactions or rules.';
+
+  @override
+  String get incExpQuickCreateRule => 'Create Rule';
+
+  @override
+  String incExpShowingCount(int shown, int total) {
+    return 'Showing $shown of $total transactions';
+  }
+
+  @override
+  String get incExpDetailsTitle => 'Transaction Details';
+
+  @override
+  String get incExpViewDetails => 'View details';
+
+  @override
+  String get incExpColAccountNumber => 'Account #';
+
+  @override
+  String get incExpSelectMonthsTitle => 'Filter by Months (YYYYMM)';
+
+  @override
+  String incExpMonthsSelectedCount(int count) {
+    return '$count months';
+  }
+
+  @override
+  String get incExpSelectAll => 'Select All';
+
+  @override
+  String get incExpClearSelection => 'Clear';
+
+  @override
+  String get incExpApplyFilter => 'Apply';
+
+  @override
+  String get incExpMonthStartLabel => 'Month Start';
+
+  @override
+  String get incExpMonthEndLabel => 'Month End';
+
+  @override
+  String get incExpPresetCurrentFy => 'Current Financial Year';
+
+  @override
+  String get incExpPresetCurrentCalendar => 'Current Calendar Year';
+
+  @override
+  String get incExpFyFilterLabel => 'Financial Years';
+
+  @override
+  String incExpFySelectedCount(int count) {
+    return '$count financial years';
+  }
+
+  @override
+  String get incExpFyLatestSix => 'Latest 6';
+
+  @override
+  String get commonDone => 'Done';
+
+  @override
+  String get incExpSortButton => 'Sort';
+
+  @override
+  String incExpSortButtonCount(int count) {
+    return 'Sort ($count)';
+  }
+
+  @override
+  String get incExpSortDialogTitle => 'Sort Transactions';
+
+  @override
+  String get incExpSortAddLevel => 'Add Sort Field';
+
+  @override
+  String get incExpSortReset => 'Reset';
+
+  @override
+  String get incExpSortAscending => 'Ascending';
+
+  @override
+  String get incExpSortDescending => 'Descending';
+
+  @override
+  String get incExpSortLevelLabel => 'Sort by';
+
+  @override
+  String get incExpSortThenByLabel => 'Then by';
+
+  @override
+  String get incExpSortMoveUp => 'Move up';
+
+  @override
+  String get incExpSortMoveDown => 'Move down';
+
+  @override
+  String get incExpSortRemoveLevel => 'Remove';
+
+  @override
+  String get incExpEditAccount => 'Edit Account';
+
+  @override
+  String get incExpAccountClosedBadge => 'Closed';
+
+  @override
+  String get incExpAccountClosedLabel => 'Account is closed';
+
+  @override
+  String get incExpAccountClosedSubtitle =>
+      'Exclude from active statement balance checks while retaining historical transactions.';
+
+  @override
+  String get incExpMarkAccountClosed => 'Flag account as closed';
+
+  @override
+  String get incExpReopenAccount => 'Reopen account';
+
+  @override
+  String incExpTransactionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: '0 transactions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incExpCannotDeleteWithTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions are',
+      one: '1 transaction is',
+    );
+    return 'Cannot delete while $_temp0 linked.';
+  }
+
+  @override
+  String get incExpMergeButton => 'Merge';
+
+  @override
+  String incExpMergeTitle(String entity) {
+    return 'Merge $entity';
+  }
+
+  @override
+  String get incExpMergeTargetLabel => 'Keep (Merge Into)';
+
+  @override
+  String get incExpMergeSourcesLabel =>
+      'Select one or more to merge and remove';
+
+  @override
+  String get incExpMergeSearchHint => 'Filter list...';
+
+  @override
+  String incExpMergePreview(int sources, String target, int transactions) {
+    return 'Merge $sources selected into \"$target\" ($transactions transactions will be reassigned).';
+  }
+
+  @override
+  String incExpMergeSuccess(int sources, String target, int transactions) {
+    return 'Merged $sources into \"$target\" ($transactions transactions updated).';
+  }
+
+  @override
+  String get incExpMergeEmptySources => 'No other items available to merge.';
+
+  @override
+  String get incExpAddSplitRule => 'Add Split Rule';
+
+  @override
+  String get incExpEditSplitRule => 'Edit Split Rule';
+
+  @override
+  String get incExpSplitNeedMappingRule =>
+      'Create at least one Transaction Mapping Rule before adding a split rule.';
+
+  @override
+  String get incExpSplitParentRule => 'Parent Mapping Rule';
+
+  @override
+  String get incExpSplitMatchAmount => 'Match Amount (Income +, Expense -)';
+
+  @override
+  String get incExpSplitTolerance => 'Tolerance (AUD)';
+
+  @override
+  String get incExpSplitActiveLabel => 'Rule is active';
+
+  @override
+  String get incExpSplitInactiveBadge => 'Inactive';
+
+  @override
+  String get incExpSplitLinesHeading => 'Split Lines';
+
+  @override
+  String get incExpSplitAddLine => 'Add Split Line';
+
+  @override
+  String incExpSplitLineLabel(int index) {
+    return 'Line $index';
+  }
+
+  @override
+  String get incExpSplitUseRuleDefault => 'Use mapping rule default';
+
+  @override
+  String get incExpSplitLineAmount => 'Split Amount (Income +, Expense -)';
+
+  @override
+  String get incExpSplitLineDescription => 'Description Override (optional)';
+
+  @override
+  String get incExpSplitLineSupplier => 'Supplier Override (optional)';
+
+  @override
+  String incExpSplitLinesSum(String total) {
+    return 'Lines total: $total';
+  }
+
+  @override
+  String get incExpValidationNonNegative => 'Enter a valid number (>= 0).';
+
+  @override
+  String get incExpValidationNumber => 'Enter a valid number.';
+
+  @override
+  String get incExpEditMappingRule => 'Edit Mapping Rule';
+
+  @override
+  String get incExpAccountNumberPattern => 'Account Number Pattern (optional)';
+
+  @override
+  String get incExpFieldAccountOptional => 'Account (optional)';
+
+  @override
+  String get incExpStep1Title => 'Step 1 — Select Period & NAB CSV File(s)';
+
+  @override
+  String get incExpStep1Hint =>
+      'You can select one or more NAB CSV statement files at once (for example, bank and credit card accounts). Only transactions within the start and end dates are staged for review — nothing is added to your Transactions ledger until you commit in Step 3.';
+
+  @override
+  String get incExpStep2Title =>
+      'Step 2 — Review Staged Transactions & Refine Rules';
+
+  @override
+  String get incExpStep2Hint =>
+      'Check unmapped or dropped rows below. Click Create Rule on any unmapped row to map it and automatically re-run rules, or click Re-Run Rules after editing rules in Reference & Rules.';
+
+  @override
+  String get incExpStep3Title => 'Step 3 — Commit to Transactions Ledger';
+
+  @override
+  String incExpStep3ReadyHint(int count, int dropped) {
+    return 'Ready to commit $count staged transactions ($dropped dropped excluded) to your Transactions ledger.';
+  }
+
+  @override
+  String incExpStep3UnmappedWarning(int unmapped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      unmapped,
+      locale: localeName,
+      other: '$unmapped transactions are',
+      one: '1 transaction is',
+    );
+    return '$_temp0 still unmapped and will be assigned to Unknown if committed now.';
+  }
+
+  @override
+  String get incExpStep3FinalisedHint =>
+      'This period is finalised — its transactions have already been committed to your Transactions ledger.';
+
+  @override
+  String get incExpStagedPeriodsLabel => 'Staged Periods';
+
+  @override
+  String get incExpFilterDescAll =>
+      'Showing all non-dropped transactions that will be added to your Transactions ledger when committed.';
+
+  @override
+  String get incExpFilterDescUnmapped =>
+      'Showing transactions with no matching mapping rule. Click Create Rule on a row to map it and re-run.';
+
+  @override
+  String get incExpFilterDescDropped =>
+      'Showing internal transfers or notices matched by a Drop Rule — excluded when committing.';
+
+  @override
+  String incExpNabFilesLoaded(int fileCount, String fileNames, String summary) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fileCount,
+      locale: localeName,
+      other: '$fileCount CSV files',
+      one: '1 CSV file',
+    );
+    return 'Loaded $_temp0 ($fileNames): $summary';
+  }
+
+  @override
+  String get incExpLegacyImportSubtitle =>
+      'One-off migration tools for existing spreadsheets and rule CSVs. Unlike NAB CSV statements, these import directly without staging.';
+
+  @override
+  String get incExpLegacyExpensesHint =>
+      'Select a single Expenses.xlsx workbook (Transactions worksheet). Legacy signs are converted automatically (Income +, Expenses -), blank references map to Unknown, and rows are imported directly into your Transactions ledger.';
+
+  @override
+  String get incExpLegacyRefDataHint =>
+      'Select one or more ref_data CSV files at once (account_mapping.csv, date_processed.csv, drop_transaction_mapping.csv, transaction_mapping.csv, transaction_split_mapping.csv). Files are matched automatically by filename and loaded into Reference & Rules.';
+
+  @override
+  String incExpRefDataRecognised(String files) {
+    return 'Matched files: $files';
+  }
+
+  @override
+  String incExpRefDataUnrecognised(String files) {
+    return 'Skipped unrecognised CSV(s): $files';
+  }
+
+  @override
+  String get incExpNoRowsInFilter =>
+      'No staged transactions match this filter.';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonClearSearch => 'Clear search';
+
+  @override
+  String get incExpShowFilters => 'Show filters';
+
+  @override
+  String get incExpHideFilters => 'Hide filters';
+
+  @override
+  String get timeDecreaseAge => 'Decrease age';
+
+  @override
+  String get timeIncreaseAge => 'Increase age';
+
+  @override
+  String get commonPickDateTooltip => 'Select date';
+
+  @override
+  String get commonConfirmDeleteTitle => 'Confirm Delete';
+
+  @override
+  String commonConfirmDeleteMessage(String item) {
+    return 'Delete \"$item\"? This action cannot be undone.';
+  }
+
+  @override
+  String get commonDuplicateEntryError =>
+      'An entry with this value already exists.';
+
+  @override
+  String incExpFyLabel(int year) {
+    return '30 June $year';
+  }
+
+  @override
+  String get incExpEditDropRule => 'Edit Drop Rule';
+
+  @override
+  String incExpRulePriorityBadge(int priority) {
+    return 'P$priority';
+  }
+
+  @override
+  String incExpRuleAccountPrefix(String value) {
+    return 'Account: $value';
+  }
+
+  @override
+  String incExpRuleAccountNumPrefix(String value) {
+    return 'Account #: $value';
+  }
+
+  @override
+  String incExpRuleDetailsPrefix(String value) {
+    return 'Details: $value';
+  }
+
+  @override
+  String incExpRuleMerchantPrefix(String value) {
+    return 'Merchant: $value';
+  }
+
+  @override
+  String incExpRuleProviderPrefix(String value) {
+    return 'Provider: $value';
+  }
+
+  @override
+  String incExpSplitRuleFallbackLabel(int id) {
+    return 'Rule #$id';
+  }
+
+  @override
+  String get incExpTaxExportSection => 'Section';
+
+  @override
+  String incExpTaxExportSubtotal(String section) {
+    return '$section Subtotal';
+  }
+
+  @override
+  String get incExpTaxExportGrandTotal => 'Grand Total';
+
+  @override
+  String incExpTaxExportSubtitle(String fyLabel) {
+    return 'Australian Financial Year ending $fyLabel';
+  }
+
+  @override
+  String incExpTaxFilteredTotal(String filtered, String total) {
+    return 'Filtered: $filtered of $total';
+  }
+
+  @override
+  String get incExpDiscardPeriodButton => 'Discard Period';
+
+  @override
+  String get incExpDiscardPeriodConfirm =>
+      'Discard this uncommitted staged period and its raw rows? Committed transactions are not affected.';
+
+  @override
+  String get incExpDiscardPeriodSuccess => 'Discarded staged period.';
+
+  @override
+  String get incExpCommitConfirmTitle => 'Commit Staged Period';
+
+  @override
+  String incExpCommitConfirmMessage(int count, int dropped) {
+    return 'Commit $count transactions to your Transactions ledger and finalise this period? ($dropped dropped excluded).';
+  }
+
+  @override
+  String incExpCommitConfirmUnmapped(int unmapped) {
+    return 'Warning: $unmapped unmapped transactions will be assigned to Unknown.';
+  }
+
+  @override
+  String get incExpEditStagedTitle => 'Edit Staged Transaction';
+
+  @override
+  String get incExpEomBalancesHeading => 'End-of-Month Account Balances';
+
+  @override
+  String get incExpRefSearchHint => 'Filter by name or pattern...';
+
+  @override
+  String get incExpRefSortName => 'Name (A–Z)';
+
+  @override
+  String get incExpRefSortMostTxns => 'Most Transactions';
+
+  @override
+  String get incExpRefSortUnused => 'Unused First';
+
+  @override
+  String get incExpShowClosedAccounts => 'Show closed accounts';
+
+  @override
+  String get dashboardCashFlowCardTitle => 'Current Financial Year Cash Flow';
+
+  @override
+  String dashboardCashFlowEmpty(String fyLabel) {
+    return 'No transactions recorded for $fyLabel yet.';
+  }
+
+  @override
+  String dashboardCashFlowTxnCount(int count, String fyLabel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: '0 transactions',
+    );
+    return '$_temp0 in $fyLabel';
+  }
+
+  @override
+  String dashboardSchedulesEffective(int year) {
+    return 'Statutory rates effective through $year';
+  }
+
+  @override
+  String get moneyActiveModulesTitle => 'Available Modules';
+
+  @override
+  String get moneyUpcomingModulesTitle => 'Upcoming Modules';
+
+  @override
+  String moneyIncExpLiveSummary(int count, String net) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'No transactions yet',
+    );
+    return '$_temp0 • Current FY Net: $net';
+  }
+
+  @override
+  String get timeActuarialScalingNote =>
+      'Actuarial mortality scaling differs slightly from a straight factor sum.';
+
+  @override
+  String glossaryResultCount(int shown, int total) {
+    return 'Showing $shown of $total topics';
+  }
+
+  @override
+  String settingsLastBackupLabel(String date) {
+    return 'Last backup exported: $date';
+  }
+
+  @override
+  String get settingsNoBackupYet => 'No JSON backup exported yet.';
+
+  @override
+  String settingsLocalDataSummary(int transactions, int snapshots) {
+    return '$transactions transactions • $snapshots longevity snapshots';
+  }
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -1220,7 +2143,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get moduleMoneyDescription =>
-      'Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.';
+      'Superannuation, Shares, Income & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.';
 
   @override
   String get moduleHealthTitle => 'Health';
@@ -1264,7 +2187,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get moneySubShares => 'Share Tracker';
 
   @override
-  String get moneySubRevExp => 'Revenue & Expense Tracker';
+  String get moneySubIncExp => 'Income & Expense Tracker';
 
   @override
   String get moneySubBudget => 'Budget Tracker';
@@ -1469,4 +2392,927 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String get commonRetry => 'Retry';
+
+  @override
+  String get incExpTitle => 'Income & Expense Tracker';
+
+  @override
+  String get incExpTabLedger => 'Transactions';
+
+  @override
+  String get incExpTabImport => 'Import & Review';
+
+  @override
+  String get incExpTabReports => 'Summaries & Tax';
+
+  @override
+  String get incExpTabRules => 'Reference & Rules';
+
+  @override
+  String get incExpAddTransaction => 'Add Transaction';
+
+  @override
+  String get incExpEditTransaction => 'Edit Transaction';
+
+  @override
+  String get incExpDeleteTransaction => 'Delete transaction';
+
+  @override
+  String incExpBulkMoveButton(int count) {
+    return 'Move Selected ($count)';
+  }
+
+  @override
+  String get incExpBulkMoveTitle => 'Move Selected Transactions to Service';
+
+  @override
+  String incExpBulkMoveSuccess(int count, String service) {
+    return 'Moved $count transactions to $service.';
+  }
+
+  @override
+  String get incExpCopyPeriodButton => 'Copy Period';
+
+  @override
+  String get incExpCopyPeriodTitle => 'Copy Transactions to Another Month';
+
+  @override
+  String get incExpCopySourceMonth => 'Source Month (YYYYMM)';
+
+  @override
+  String get incExpCopyTargetYear => 'Target Year';
+
+  @override
+  String get incExpCopyTargetMonth => 'Target Month (1-12)';
+
+  @override
+  String incExpCopySuccess(int count) {
+    return 'Copied $count transactions.';
+  }
+
+  @override
+  String get incExpFilterSearchHint =>
+      'Search supplier, service, account, description...';
+
+  @override
+  String get incExpFilterAllMonths => 'All Months';
+
+  @override
+  String get incExpFilterAllServices => 'All Services';
+
+  @override
+  String get incExpFilterAllAccounts => 'All Accounts';
+
+  @override
+  String get incExpFilterClear => 'Clear Filters';
+
+  @override
+  String get incExpTagCash => 'Cash';
+
+  @override
+  String get incExpTagInvestment => 'Investment';
+
+  @override
+  String get incExpTagTax => 'Tax';
+
+  @override
+  String get incExpTagDiscretionary => 'Discretionary';
+
+  @override
+  String get incExpColDatePaid => 'Date Paid';
+
+  @override
+  String get incExpColDateIssued => 'Date Issued';
+
+  @override
+  String get incExpColDateApplied => 'Date Applied';
+
+  @override
+  String get incExpColYearMonth => 'YYYYMM';
+
+  @override
+  String get incExpColTaxYear => 'Tax Year';
+
+  @override
+  String get incExpColAccount => 'Account';
+
+  @override
+  String get incExpColSupplier => 'Supplier';
+
+  @override
+  String get incExpColProvider => 'Provider';
+
+  @override
+  String get incExpColService => 'Service';
+
+  @override
+  String get incExpColRefNum => 'Ref #';
+
+  @override
+  String get incExpColDescription => 'Description';
+
+  @override
+  String get incExpColAmount => 'Amount';
+
+  @override
+  String get incExpColTags => 'Tags';
+
+  @override
+  String get incExpColActions => 'Actions';
+
+  @override
+  String get incExpNoTransactions =>
+      'No transactions match the current filters. Add a transaction or import a NAB CSV statement or Expenses.xlsx workbook.';
+
+  @override
+  String get incExpKpiIncome => 'Total Income';
+
+  @override
+  String get incExpKpiExpenses => 'Total Expenses';
+
+  @override
+  String get incExpKpiNet => 'Net Cash Flow';
+
+  @override
+  String get incExpFieldDatePaid => 'Date Paid (dd/MM/yyyy)';
+
+  @override
+  String get incExpFieldDateIssued => 'Date Issued (optional, dd/MM/yyyy)';
+
+  @override
+  String get incExpFieldAccount => 'Account';
+
+  @override
+  String get incExpFieldSupplier => 'Supplier';
+
+  @override
+  String get incExpFieldProvider => 'Provider (optional)';
+
+  @override
+  String get incExpFieldService => 'Service';
+
+  @override
+  String get incExpFieldRefNum => 'Reference Number (optional)';
+
+  @override
+  String get incExpFieldDescription => 'Description (optional)';
+
+  @override
+  String get incExpFieldAmount => 'Amount (Income +, Expense -)';
+
+  @override
+  String get incExpValidationAmount => 'Enter a valid non-zero amount.';
+
+  @override
+  String get incExpTransactionSaved => 'Transaction saved.';
+
+  @override
+  String get incExpNoneOption => 'None';
+
+  @override
+  String get incExpImportStatementsTitle =>
+      'Bank Statement Processing (NAB CSV)';
+
+  @override
+  String get incExpImportStatementsSubtitle =>
+      'Import NAB CSV files into a staging review queue, refine rules, re-run idempotently, and commit when verified.';
+
+  @override
+  String get incExpPeriodStart => 'Period Start (dd/MM/yyyy)';
+
+  @override
+  String get incExpPeriodEnd => 'Period End (dd/MM/yyyy)';
+
+  @override
+  String get incExpPickNabCsv => 'Import NAB CSV(s)';
+
+  @override
+  String get incExpRerunPeriod => 'Re-Run Rules';
+
+  @override
+  String get incExpCommitPeriod => 'Commit Period';
+
+  @override
+  String get incExpLegacyImportTitle => 'Historical & Legacy Data Imports';
+
+  @override
+  String get incExpImportExpensesXlsx => 'Import Expenses.xlsx';
+
+  @override
+  String get incExpImportRefDataCsv => 'Import ref_data CSV(s)';
+
+  @override
+  String incExpImportCompleted(int imported, int read, int skipped) {
+    return 'Imported $imported of $read rows ($skipped skipped).';
+  }
+
+  @override
+  String incExpAutoSplitNotice(String services) {
+    return 'Auto-split services created: $services';
+  }
+
+  @override
+  String incExpCommitSuccess(int count) {
+    return 'Committed $count transactions and finalised period.';
+  }
+
+  @override
+  String get incExpRerunSuccess =>
+      'Re-ran processing rules cleanly on staged batch.';
+
+  @override
+  String get incExpReviewFilterAll => 'Staged Final';
+
+  @override
+  String get incExpReviewFilterUnmapped => 'Unmapped';
+
+  @override
+  String get incExpReviewFilterDropped => 'Dropped';
+
+  @override
+  String get incExpStatusUnmapped => 'Unmapped';
+
+  @override
+  String get incExpStatusDropped => 'Dropped';
+
+  @override
+  String get incExpStatusSplit => 'Split';
+
+  @override
+  String get incExpStatusReady => 'Ready';
+
+  @override
+  String get incExpNoStagedPeriod =>
+      'No bank statement period staged yet. Choose a period and import one or more NAB CSV statements above.';
+
+  @override
+  String get incExpPeriodStatusFinalised => 'Finalised';
+
+  @override
+  String get incExpPeriodStatusInReview => 'In Review';
+
+  @override
+  String get incExpReportMonthSummary => 'Month Summary';
+
+  @override
+  String get incExpReportFySummary => 'Financial Year Summary';
+
+  @override
+  String get incExpReportAccountSummary => 'Account Summary';
+
+  @override
+  String get incExpReportTax => 'Tax Report';
+
+  @override
+  String get incExpExportCsv => 'Export CSV';
+
+  @override
+  String get incExpExportPdf => 'Export PDF';
+
+  @override
+  String get incExpExportExcel => 'Export Excel';
+
+  @override
+  String incExpExportSaved(String fileName) {
+    return 'Exported $fileName.';
+  }
+
+  @override
+  String get incExpExportCancelled => 'Report export cancelled.';
+
+  @override
+  String get incExpTotalLabel => 'Total';
+
+  @override
+  String get incExpTaxYearLabel => 'Australian Financial Year';
+
+  @override
+  String get incExpTaxInvestmentSection => 'Investment';
+
+  @override
+  String get incExpTaxNonInvestmentSection => 'Non-Investment';
+
+  @override
+  String incExpTaxServiceCount(int count) {
+    return '$count txns';
+  }
+
+  @override
+  String get incExpTaxNoItems =>
+      'No tax-tagged transactions recorded for this section in the selected financial year.';
+
+  @override
+  String get incExpNoReportData =>
+      'No transactions match the current report filters.';
+
+  @override
+  String get incExpSectionAccounts => 'Accounts';
+
+  @override
+  String get incExpSectionSuppliers => 'Suppliers';
+
+  @override
+  String get incExpSectionProviders => 'Providers';
+
+  @override
+  String get incExpSectionServices => 'Services (Shared with Budget)';
+
+  @override
+  String get incExpSectionDropRules => 'Drop Transaction Rules';
+
+  @override
+  String get incExpSectionMappingRules => 'Transaction Mapping Rules';
+
+  @override
+  String get incExpSectionSplitRules => 'Transaction Split Rules';
+
+  @override
+  String get incExpAddAccount => 'Add Account';
+
+  @override
+  String get incExpAddSupplier => 'Add Supplier';
+
+  @override
+  String get incExpAddProvider => 'Add Provider';
+
+  @override
+  String get incExpAddService => 'Add Service';
+
+  @override
+  String get incExpAddDropRule => 'Add Drop Rule';
+
+  @override
+  String get incExpAddMappingRule => 'Add Mapping Rule';
+
+  @override
+  String get incExpAccountNumber => 'Account Number';
+
+  @override
+  String get incExpAccountName => 'Account Name';
+
+  @override
+  String get incExpInstitution => 'Institution';
+
+  @override
+  String get incExpNameLabel => 'Name';
+
+  @override
+  String get incExpTransactionTypePattern => 'Transaction Type Pattern';
+
+  @override
+  String get incExpCategoryPattern => 'Category Pattern (optional)';
+
+  @override
+  String get incExpMatchModeLabel => 'Match Mode';
+
+  @override
+  String get incExpDetailsPattern => 'Transaction Details Pattern';
+
+  @override
+  String get incExpMerchantPattern => 'Merchant Name Pattern';
+
+  @override
+  String get incExpPriorityLabel => 'Priority (lower runs first)';
+
+  @override
+  String get incExpReferenceInUseError =>
+      'Cannot delete while referenced by existing transactions or rules.';
+
+  @override
+  String get incExpQuickCreateRule => 'Create Rule';
+
+  @override
+  String incExpShowingCount(int shown, int total) {
+    return 'Showing $shown of $total transactions';
+  }
+
+  @override
+  String get incExpDetailsTitle => 'Transaction Details';
+
+  @override
+  String get incExpViewDetails => 'View details';
+
+  @override
+  String get incExpColAccountNumber => 'Account #';
+
+  @override
+  String get incExpSelectMonthsTitle => 'Filter by Months (YYYYMM)';
+
+  @override
+  String incExpMonthsSelectedCount(int count) {
+    return '$count months';
+  }
+
+  @override
+  String get incExpSelectAll => 'Select All';
+
+  @override
+  String get incExpClearSelection => 'Clear';
+
+  @override
+  String get incExpApplyFilter => 'Apply';
+
+  @override
+  String get incExpMonthStartLabel => 'Month Start';
+
+  @override
+  String get incExpMonthEndLabel => 'Month End';
+
+  @override
+  String get incExpPresetCurrentFy => 'Current Financial Year';
+
+  @override
+  String get incExpPresetCurrentCalendar => 'Current Calendar Year';
+
+  @override
+  String get incExpFyFilterLabel => 'Financial Years';
+
+  @override
+  String incExpFySelectedCount(int count) {
+    return '$count financial years';
+  }
+
+  @override
+  String get incExpFyLatestSix => 'Latest 6';
+
+  @override
+  String get commonDone => 'Done';
+
+  @override
+  String get incExpSortButton => 'Sort';
+
+  @override
+  String incExpSortButtonCount(int count) {
+    return 'Sort ($count)';
+  }
+
+  @override
+  String get incExpSortDialogTitle => 'Sort Transactions';
+
+  @override
+  String get incExpSortAddLevel => 'Add Sort Field';
+
+  @override
+  String get incExpSortReset => 'Reset';
+
+  @override
+  String get incExpSortAscending => 'Ascending';
+
+  @override
+  String get incExpSortDescending => 'Descending';
+
+  @override
+  String get incExpSortLevelLabel => 'Sort by';
+
+  @override
+  String get incExpSortThenByLabel => 'Then by';
+
+  @override
+  String get incExpSortMoveUp => 'Move up';
+
+  @override
+  String get incExpSortMoveDown => 'Move down';
+
+  @override
+  String get incExpSortRemoveLevel => 'Remove';
+
+  @override
+  String get incExpEditAccount => 'Edit Account';
+
+  @override
+  String get incExpAccountClosedBadge => 'Closed';
+
+  @override
+  String get incExpAccountClosedLabel => 'Account is closed';
+
+  @override
+  String get incExpAccountClosedSubtitle =>
+      'Exclude from active statement balance checks while retaining historical transactions.';
+
+  @override
+  String get incExpMarkAccountClosed => 'Flag account as closed';
+
+  @override
+  String get incExpReopenAccount => 'Reopen account';
+
+  @override
+  String incExpTransactionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: '0 transactions',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String incExpCannotDeleteWithTransactions(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions are',
+      one: '1 transaction is',
+    );
+    return 'Cannot delete while $_temp0 linked.';
+  }
+
+  @override
+  String get incExpMergeButton => 'Merge';
+
+  @override
+  String incExpMergeTitle(String entity) {
+    return 'Merge $entity';
+  }
+
+  @override
+  String get incExpMergeTargetLabel => 'Keep (Merge Into)';
+
+  @override
+  String get incExpMergeSourcesLabel =>
+      'Select one or more to merge and remove';
+
+  @override
+  String get incExpMergeSearchHint => 'Filter list...';
+
+  @override
+  String incExpMergePreview(int sources, String target, int transactions) {
+    return 'Merge $sources selected into \"$target\" ($transactions transactions will be reassigned).';
+  }
+
+  @override
+  String incExpMergeSuccess(int sources, String target, int transactions) {
+    return 'Merged $sources into \"$target\" ($transactions transactions updated).';
+  }
+
+  @override
+  String get incExpMergeEmptySources => 'No other items available to merge.';
+
+  @override
+  String get incExpAddSplitRule => 'Add Split Rule';
+
+  @override
+  String get incExpEditSplitRule => 'Edit Split Rule';
+
+  @override
+  String get incExpSplitNeedMappingRule =>
+      'Create at least one Transaction Mapping Rule before adding a split rule.';
+
+  @override
+  String get incExpSplitParentRule => 'Parent Mapping Rule';
+
+  @override
+  String get incExpSplitMatchAmount => 'Match Amount (Income +, Expense -)';
+
+  @override
+  String get incExpSplitTolerance => 'Tolerance (AUD)';
+
+  @override
+  String get incExpSplitActiveLabel => 'Rule is active';
+
+  @override
+  String get incExpSplitInactiveBadge => 'Inactive';
+
+  @override
+  String get incExpSplitLinesHeading => 'Split Lines';
+
+  @override
+  String get incExpSplitAddLine => 'Add Split Line';
+
+  @override
+  String incExpSplitLineLabel(int index) {
+    return 'Line $index';
+  }
+
+  @override
+  String get incExpSplitUseRuleDefault => 'Use mapping rule default';
+
+  @override
+  String get incExpSplitLineAmount => 'Split Amount (Income +, Expense -)';
+
+  @override
+  String get incExpSplitLineDescription => 'Description Override (optional)';
+
+  @override
+  String get incExpSplitLineSupplier => 'Supplier Override (optional)';
+
+  @override
+  String incExpSplitLinesSum(String total) {
+    return 'Lines total: $total';
+  }
+
+  @override
+  String get incExpValidationNonNegative => 'Enter a valid number (>= 0).';
+
+  @override
+  String get incExpValidationNumber => 'Enter a valid number.';
+
+  @override
+  String get incExpEditMappingRule => 'Edit Mapping Rule';
+
+  @override
+  String get incExpAccountNumberPattern => 'Account Number Pattern (optional)';
+
+  @override
+  String get incExpFieldAccountOptional => 'Account (optional)';
+
+  @override
+  String get incExpStep1Title => 'Step 1 — Select Period & NAB CSV File(s)';
+
+  @override
+  String get incExpStep1Hint =>
+      'You can select one or more NAB CSV statement files at once (for example, bank and credit card accounts). Only transactions within the start and end dates are staged for review — nothing is added to your Transactions ledger until you commit in Step 3.';
+
+  @override
+  String get incExpStep2Title =>
+      'Step 2 — Review Staged Transactions & Refine Rules';
+
+  @override
+  String get incExpStep2Hint =>
+      'Check unmapped or dropped rows below. Click Create Rule on any unmapped row to map it and automatically re-run rules, or click Re-Run Rules after editing rules in Reference & Rules.';
+
+  @override
+  String get incExpStep3Title => 'Step 3 — Commit to Transactions Ledger';
+
+  @override
+  String incExpStep3ReadyHint(int count, int dropped) {
+    return 'Ready to commit $count staged transactions ($dropped dropped excluded) to your Transactions ledger.';
+  }
+
+  @override
+  String incExpStep3UnmappedWarning(int unmapped) {
+    String _temp0 = intl.Intl.pluralLogic(
+      unmapped,
+      locale: localeName,
+      other: '$unmapped transactions are',
+      one: '1 transaction is',
+    );
+    return '$_temp0 still unmapped and will be assigned to Unknown if committed now.';
+  }
+
+  @override
+  String get incExpStep3FinalisedHint =>
+      'This period is finalised — its transactions have already been committed to your Transactions ledger.';
+
+  @override
+  String get incExpStagedPeriodsLabel => 'Staged Periods';
+
+  @override
+  String get incExpFilterDescAll =>
+      'Showing all non-dropped transactions that will be added to your Transactions ledger when committed.';
+
+  @override
+  String get incExpFilterDescUnmapped =>
+      'Showing transactions with no matching mapping rule. Click Create Rule on a row to map it and re-run.';
+
+  @override
+  String get incExpFilterDescDropped =>
+      'Showing internal transfers or notices matched by a Drop Rule — excluded when committing.';
+
+  @override
+  String incExpNabFilesLoaded(int fileCount, String fileNames, String summary) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fileCount,
+      locale: localeName,
+      other: '$fileCount CSV files',
+      one: '1 CSV file',
+    );
+    return 'Loaded $_temp0 ($fileNames): $summary';
+  }
+
+  @override
+  String get incExpLegacyImportSubtitle =>
+      'One-off migration tools for existing spreadsheets and rule CSVs. Unlike NAB CSV statements, these import directly without staging.';
+
+  @override
+  String get incExpLegacyExpensesHint =>
+      'Select a single Expenses.xlsx workbook (Transactions worksheet). Legacy signs are converted automatically (Income +, Expenses -), blank references map to Unknown, and rows are imported directly into your Transactions ledger.';
+
+  @override
+  String get incExpLegacyRefDataHint =>
+      'Select one or more ref_data CSV files at once (account_mapping.csv, date_processed.csv, drop_transaction_mapping.csv, transaction_mapping.csv, transaction_split_mapping.csv). Files are matched automatically by filename and loaded into Reference & Rules.';
+
+  @override
+  String incExpRefDataRecognised(String files) {
+    return 'Matched files: $files';
+  }
+
+  @override
+  String incExpRefDataUnrecognised(String files) {
+    return 'Skipped unrecognised CSV(s): $files';
+  }
+
+  @override
+  String get incExpNoRowsInFilter =>
+      'No staged transactions match this filter.';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonClearSearch => 'Clear search';
+
+  @override
+  String get incExpShowFilters => 'Show filters';
+
+  @override
+  String get incExpHideFilters => 'Hide filters';
+
+  @override
+  String get timeDecreaseAge => 'Decrease age';
+
+  @override
+  String get timeIncreaseAge => 'Increase age';
+
+  @override
+  String get commonPickDateTooltip => 'Select date';
+
+  @override
+  String get commonConfirmDeleteTitle => 'Confirm Delete';
+
+  @override
+  String commonConfirmDeleteMessage(String item) {
+    return 'Delete \"$item\"? This action cannot be undone.';
+  }
+
+  @override
+  String get commonDuplicateEntryError =>
+      'An entry with this value already exists.';
+
+  @override
+  String incExpFyLabel(int year) {
+    return '30 June $year';
+  }
+
+  @override
+  String get incExpEditDropRule => 'Edit Drop Rule';
+
+  @override
+  String incExpRulePriorityBadge(int priority) {
+    return 'P$priority';
+  }
+
+  @override
+  String incExpRuleAccountPrefix(String value) {
+    return 'Account: $value';
+  }
+
+  @override
+  String incExpRuleAccountNumPrefix(String value) {
+    return 'Account #: $value';
+  }
+
+  @override
+  String incExpRuleDetailsPrefix(String value) {
+    return 'Details: $value';
+  }
+
+  @override
+  String incExpRuleMerchantPrefix(String value) {
+    return 'Merchant: $value';
+  }
+
+  @override
+  String incExpRuleProviderPrefix(String value) {
+    return 'Provider: $value';
+  }
+
+  @override
+  String incExpSplitRuleFallbackLabel(int id) {
+    return 'Rule #$id';
+  }
+
+  @override
+  String get incExpTaxExportSection => 'Section';
+
+  @override
+  String incExpTaxExportSubtotal(String section) {
+    return '$section Subtotal';
+  }
+
+  @override
+  String get incExpTaxExportGrandTotal => 'Grand Total';
+
+  @override
+  String incExpTaxExportSubtitle(String fyLabel) {
+    return 'Australian Financial Year ending $fyLabel';
+  }
+
+  @override
+  String incExpTaxFilteredTotal(String filtered, String total) {
+    return 'Filtered: $filtered of $total';
+  }
+
+  @override
+  String get incExpDiscardPeriodButton => 'Discard Period';
+
+  @override
+  String get incExpDiscardPeriodConfirm =>
+      'Discard this uncommitted staged period and its raw rows? Committed transactions are not affected.';
+
+  @override
+  String get incExpDiscardPeriodSuccess => 'Discarded staged period.';
+
+  @override
+  String get incExpCommitConfirmTitle => 'Commit Staged Period';
+
+  @override
+  String incExpCommitConfirmMessage(int count, int dropped) {
+    return 'Commit $count transactions to your Transactions ledger and finalise this period? ($dropped dropped excluded).';
+  }
+
+  @override
+  String incExpCommitConfirmUnmapped(int unmapped) {
+    return 'Warning: $unmapped unmapped transactions will be assigned to Unknown.';
+  }
+
+  @override
+  String get incExpEditStagedTitle => 'Edit Staged Transaction';
+
+  @override
+  String get incExpEomBalancesHeading => 'End-of-Month Account Balances';
+
+  @override
+  String get incExpRefSearchHint => 'Filter by name or pattern...';
+
+  @override
+  String get incExpRefSortName => 'Name (A–Z)';
+
+  @override
+  String get incExpRefSortMostTxns => 'Most Transactions';
+
+  @override
+  String get incExpRefSortUnused => 'Unused First';
+
+  @override
+  String get incExpShowClosedAccounts => 'Show closed accounts';
+
+  @override
+  String get dashboardCashFlowCardTitle => 'Current Financial Year Cash Flow';
+
+  @override
+  String dashboardCashFlowEmpty(String fyLabel) {
+    return 'No transactions recorded for $fyLabel yet.';
+  }
+
+  @override
+  String dashboardCashFlowTxnCount(int count, String fyLabel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: '0 transactions',
+    );
+    return '$_temp0 in $fyLabel';
+  }
+
+  @override
+  String dashboardSchedulesEffective(int year) {
+    return 'Statutory rates effective through $year';
+  }
+
+  @override
+  String get moneyActiveModulesTitle => 'Available Modules';
+
+  @override
+  String get moneyUpcomingModulesTitle => 'Upcoming Modules';
+
+  @override
+  String moneyIncExpLiveSummary(int count, String net) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+      zero: 'No transactions yet',
+    );
+    return '$_temp0 • Current FY Net: $net';
+  }
+
+  @override
+  String get timeActuarialScalingNote =>
+      'Actuarial mortality scaling differs slightly from a straight factor sum.';
+
+  @override
+  String glossaryResultCount(int shown, int total) {
+    return 'Showing $shown of $total topics';
+  }
+
+  @override
+  String settingsLastBackupLabel(String date) {
+    return 'Last backup exported: $date';
+  }
+
+  @override
+  String get settingsNoBackupYet => 'No JSON backup exported yet.';
+
+  @override
+  String settingsLocalDataSummary(int transactions, int snapshots) {
+    return '$transactions transactions • $snapshots longevity snapshots';
+  }
 }

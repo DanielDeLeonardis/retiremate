@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/database/database_backup_service.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite;
 
 void main() {
   late AppDatabase db;
@@ -226,6 +227,271 @@ void main() {
       expect(
         const BackupFormatException('msg').toString(),
         'BackupFormatException: msg',
+      );
+    });
+  });
+
+  group('Schema Forward Migrations (TD-28)', () {
+    void createV1Tables(sqlite.Database raw) {
+      raw.execute('''
+        CREATE TABLE household_profiles (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL,
+          household_type TEXT NOT NULL,
+          state_territory TEXT NOT NULL,
+          created_at INTEGER NOT NULL DEFAULT 0,
+          updated_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE members (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          household_id INTEGER NOT NULL REFERENCES household_profiles(id) ON DELETE CASCADE,
+          name TEXT NOT NULL,
+          date_of_birth INTEGER NOT NULL,
+          biological_sex TEXT NOT NULL,
+          created_at INTEGER NOT NULL DEFAULT 0,
+          updated_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE regulatory_rate_tables (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          code TEXT NOT NULL,
+          name TEXT NOT NULL,
+          authority TEXT NOT NULL,
+          source_url TEXT NOT NULL,
+          effective_from INTEGER NOT NULL,
+          effective_to INTEGER NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE regulatory_rate_values (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          rate_table_id INTEGER NOT NULL REFERENCES regulatory_rate_tables(id) ON DELETE CASCADE,
+          metric_key TEXT NOT NULL,
+          metric_value REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE app_settings (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          setting_key TEXT NOT NULL UNIQUE,
+          setting_value TEXT NOT NULL,
+          updated_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+    }
+
+    test('migrates cleanly from v1 -> v4 preserving existing household & settings', () async {
+      final raw = sqlite.sqlite3.openInMemory();
+      raw.execute('PRAGMA user_version = 1;');
+      createV1Tables(raw);
+      raw.execute(
+        'INSERT INTO household_profiles (name, household_type, state_territory) '
+        "VALUES ('V1 Household', 'single', 'VIC');",
+      );
+      raw.execute(
+        'INSERT INTO app_settings (setting_key, setting_value) '
+        "VALUES ('app_theme_mode', 'dark');",
+      );
+
+      final migrated = AppDatabase(NativeDatabase.opened(raw));
+      addTearDown(migrated.close);
+
+      expect(await migrated.isForeignKeysEnabled(), isTrue);
+      final profile = await migrated.getPrimaryHousehold();
+      expect(profile?.name, 'V1 Household');
+      expect(await migrated.watchSetting('app_theme_mode').first, 'dark');
+
+      // v2/v3 tables & columns exist and accept inserts cleanly.
+      final snapId = await migrated.saveLongevityAssessment(
+        label: 'Post-Migration Plan',
+        currentAge: 62,
+        biologicalSex: BiologicalSex.female,
+        tableVersion: 'ALT_2020_22',
+        baselineExpectancyYears: 25.0,
+        totalAdjustmentYears: 1.5,
+        adjustedExpectancyYears: 26.5,
+        selectedPercentile: 90,
+        planningHorizonAge: 98.0,
+        customHorizonAge: 99.0,
+        factors: const [],
+      );
+      expect(snapId, greaterThan(0));
+
+      // v4 tables exist and accept inserts cleanly.
+      final unknown = await migrated.incomeExpenseDao.ensureUnknownReferences();
+      expect(unknown.serviceId, greaterThan(0));
+    });
+
+    test('migrates cleanly from v2 -> v4 adding custom_horizon_age and Income & Expense tables', () async {
+      final raw = sqlite.sqlite3.openInMemory();
+      raw.execute('PRAGMA user_version = 2;');
+      createV1Tables(raw);
+      raw.execute('''
+        CREATE TABLE abs_life_tables (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          table_version TEXT NOT NULL,
+          biological_sex TEXT NOT NULL,
+          age INTEGER NOT NULL,
+          lx REAL NOT NULL,
+          qx REAL NOT NULL,
+          ex REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_assessments (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          member_id INTEGER NULL REFERENCES members(id) ON DELETE SET NULL,
+          label TEXT NOT NULL,
+          current_age INTEGER NOT NULL,
+          biological_sex TEXT NOT NULL,
+          table_version TEXT NOT NULL,
+          baseline_expectancy_years REAL NOT NULL,
+          total_adjustment_years REAL NOT NULL,
+          adjusted_expectancy_years REAL NOT NULL,
+          selected_percentile INTEGER NOT NULL,
+          planning_horizon_age REAL NOT NULL,
+          assessed_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_factor_inputs (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          assessment_id INTEGER NOT NULL REFERENCES longevity_assessments(id) ON DELETE CASCADE,
+          factor_key TEXT NOT NULL,
+          selected_option_key TEXT NOT NULL,
+          year_delta REAL NOT NULL
+        );
+      ''');
+      raw.execute(
+        'INSERT INTO longevity_assessments '
+        '(label, current_age, biological_sex, table_version, baseline_expectancy_years, '
+        'total_adjustment_years, adjusted_expectancy_years, selected_percentile, planning_horizon_age) '
+        "VALUES ('V2 Snapshot', 64, 'male', 'ALT_2020_22', 20.5, 1.0, 21.5, 90, 96.0);",
+      );
+
+      final migrated = AppDatabase(NativeDatabase.opened(raw));
+      addTearDown(migrated.close);
+
+      expect(await migrated.isForeignKeysEnabled(), isTrue);
+      final assessments = await migrated.watchLongevityAssessments().first;
+      expect(assessments, hasLength(1));
+      expect(assessments.single.label, 'V2 Snapshot');
+      expect(assessments.single.customHorizonAge, isNull);
+
+      final unknown = await migrated.incomeExpenseDao.ensureUnknownReferences();
+      expect(unknown.accountId, greaterThan(0));
+    });
+
+    test('migrates cleanly from v4 -> v5 adding services.is_cash defaulting to true', () async {
+      final raw = sqlite.sqlite3.openInMemory();
+      raw.execute('PRAGMA user_version = 4;');
+      createV1Tables(raw);
+      raw.execute('''
+        CREATE TABLE abs_life_tables (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          table_version TEXT NOT NULL,
+          biological_sex TEXT NOT NULL,
+          age INTEGER NOT NULL,
+          lx REAL NOT NULL,
+          qx REAL NOT NULL,
+          ex REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_assessments (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          member_id INTEGER NULL REFERENCES members(id) ON DELETE SET NULL,
+          label TEXT NOT NULL,
+          current_age INTEGER NOT NULL,
+          biological_sex TEXT NOT NULL,
+          table_version TEXT NOT NULL,
+          baseline_expectancy_years REAL NOT NULL,
+          total_adjustment_years REAL NOT NULL,
+          adjusted_expectancy_years REAL NOT NULL,
+          selected_percentile INTEGER NOT NULL,
+          planning_horizon_age REAL NOT NULL,
+          custom_horizon_age REAL NULL,
+          assessed_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_factor_inputs (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          assessment_id INTEGER NOT NULL REFERENCES longevity_assessments(id) ON DELETE CASCADE,
+          factor_key TEXT NOT NULL,
+          selected_option_key TEXT NOT NULL,
+          year_delta REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE services (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL UNIQUE,
+          is_investment INTEGER NOT NULL DEFAULT 0,
+          is_tax INTEGER NOT NULL DEFAULT 0,
+          is_discretionary INTEGER NOT NULL DEFAULT 0,
+          notes TEXT NULL,
+          is_system_unknown INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute(
+        'INSERT INTO services (name, is_investment, is_tax, is_discretionary) '
+        "VALUES ('Legacy Groceries', 0, 0, 0);",
+      );
+
+      final migrated = AppDatabase(NativeDatabase.opened(raw));
+      addTearDown(migrated.close);
+
+      expect(await migrated.isForeignKeysEnabled(), isTrue);
+      final services = await migrated.incomeExpenseDao.getAllServices();
+      expect(services, hasLength(1));
+      expect(services.single.name, 'Legacy Groceries');
+      expect(services.single.isCash, isTrue);
+
+      // New service can explicitly opt out of Cash (e.g. non-cash DRP / franking).
+      final nonCashId = await migrated.incomeExpenseDao.saveService(
+        name: 'DRP Reinvestment',
+        isCash: false,
+        isInvestment: true,
+        isTax: true,
+        isDiscretionary: false,
+      );
+      final updated = await migrated.incomeExpenseDao.getAllServices();
+      final drp = updated.firstWhere((s) => s.id == nonCashId);
+      expect(drp.isCash, isFalse);
+
+      // Verify v5 backup round-trip preserves both isCash=true and isCash=false
+      // on a complete v5 database.
+      final fullDb = AppDatabase(NativeDatabase.memory());
+      addTearDown(fullDb.close);
+      await fullDb.incomeExpenseDao.saveService(
+        name: 'Cash Groceries',
+        isInvestment: false,
+        isTax: false,
+        isDiscretionary: false,
+      );
+      await fullDb.incomeExpenseDao.saveService(
+        name: 'DRP Reinvestment',
+        isCash: false,
+        isInvestment: true,
+        isTax: true,
+        isDiscretionary: false,
+      );
+      final jsonSnap = await DatabaseBackupService(fullDb).exportToJson();
+      final restored = AppDatabase(NativeDatabase.memory());
+      addTearDown(restored.close);
+      await DatabaseBackupService(restored).restoreFromJson(jsonSnap);
+      final restoredServices = await restored.incomeExpenseDao.getAllServices();
+      expect(
+        restoredServices.firstWhere((s) => s.name == 'Cash Groceries').isCash,
+        isTrue,
+      );
+      expect(
+        restoredServices.firstWhere((s) => s.name == 'DRP Reinvestment').isCash,
+        isFalse,
       );
     });
   });

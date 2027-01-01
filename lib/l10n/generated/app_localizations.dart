@@ -928,7 +928,7 @@ abstract class AppLocalizations {
   /// No description provided for @moduleMoneyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.'**
+  /// **'Superannuation, Shares, Income & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.'**
   String get moduleMoneyDescription;
 
   /// No description provided for @moduleHealthTitle.
@@ -1003,11 +1003,11 @@ abstract class AppLocalizations {
   /// **'Share Tracker'**
   String get moneySubShares;
 
-  /// No description provided for @moneySubRevExp.
+  /// No description provided for @moneySubIncExp.
   ///
   /// In en, this message translates to:
-  /// **'Revenue & Expense Tracker'**
-  String get moneySubRevExp;
+  /// **'Income & Expense Tracker'**
+  String get moneySubIncExp;
 
   /// No description provided for @moneySubBudget.
   ///
@@ -1368,6 +1368,1542 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Retry'**
   String get commonRetry;
+
+  /// No description provided for @incExpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income & Expense Tracker'**
+  String get incExpTitle;
+
+  /// No description provided for @incExpTabLedger.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get incExpTabLedger;
+
+  /// No description provided for @incExpTabImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import & Review'**
+  String get incExpTabImport;
+
+  /// No description provided for @incExpTabReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Summaries & Tax'**
+  String get incExpTabReports;
+
+  /// No description provided for @incExpTabRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference & Rules'**
+  String get incExpTabRules;
+
+  /// No description provided for @incExpAddTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Transaction'**
+  String get incExpAddTransaction;
+
+  /// No description provided for @incExpEditTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Transaction'**
+  String get incExpEditTransaction;
+
+  /// No description provided for @incExpDeleteTransaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction'**
+  String get incExpDeleteTransaction;
+
+  /// No description provided for @incExpBulkMoveButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Move Selected ({count})'**
+  String incExpBulkMoveButton(int count);
+
+  /// No description provided for @incExpBulkMoveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Move Selected Transactions to Service'**
+  String get incExpBulkMoveTitle;
+
+  /// No description provided for @incExpBulkMoveSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved {count} transactions to {service}.'**
+  String incExpBulkMoveSuccess(int count, String service);
+
+  /// No description provided for @incExpCopyPeriodButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Period'**
+  String get incExpCopyPeriodButton;
+
+  /// No description provided for @incExpCopyPeriodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy Transactions to Another Month'**
+  String get incExpCopyPeriodTitle;
+
+  /// No description provided for @incExpCopySourceMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Source Month (YYYYMM)'**
+  String get incExpCopySourceMonth;
+
+  /// No description provided for @incExpCopyTargetYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Year'**
+  String get incExpCopyTargetYear;
+
+  /// No description provided for @incExpCopyTargetMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Target Month (1-12)'**
+  String get incExpCopyTargetMonth;
+
+  /// No description provided for @incExpCopySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied {count} transactions.'**
+  String incExpCopySuccess(int count);
+
+  /// No description provided for @incExpFilterSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search supplier, service, account, description...'**
+  String get incExpFilterSearchHint;
+
+  /// No description provided for @incExpFilterAllMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'All Months'**
+  String get incExpFilterAllMonths;
+
+  /// No description provided for @incExpFilterAllServices.
+  ///
+  /// In en, this message translates to:
+  /// **'All Services'**
+  String get incExpFilterAllServices;
+
+  /// No description provided for @incExpFilterAllAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'All Accounts'**
+  String get incExpFilterAllAccounts;
+
+  /// No description provided for @incExpFilterClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Filters'**
+  String get incExpFilterClear;
+
+  /// No description provided for @incExpTagCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash'**
+  String get incExpTagCash;
+
+  /// No description provided for @incExpTagInvestment.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get incExpTagInvestment;
+
+  /// No description provided for @incExpTagTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get incExpTagTax;
+
+  /// No description provided for @incExpTagDiscretionary.
+  ///
+  /// In en, this message translates to:
+  /// **'Discretionary'**
+  String get incExpTagDiscretionary;
+
+  /// No description provided for @incExpColDatePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Paid'**
+  String get incExpColDatePaid;
+
+  /// No description provided for @incExpColDateIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Issued'**
+  String get incExpColDateIssued;
+
+  /// No description provided for @incExpColDateApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Applied'**
+  String get incExpColDateApplied;
+
+  /// No description provided for @incExpColYearMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'YYYYMM'**
+  String get incExpColYearMonth;
+
+  /// No description provided for @incExpColTaxYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Year'**
+  String get incExpColTaxYear;
+
+  /// No description provided for @incExpColAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get incExpColAccount;
+
+  /// No description provided for @incExpColSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get incExpColSupplier;
+
+  /// No description provided for @incExpColProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider'**
+  String get incExpColProvider;
+
+  /// No description provided for @incExpColService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get incExpColService;
+
+  /// No description provided for @incExpColRefNum.
+  ///
+  /// In en, this message translates to:
+  /// **'Ref #'**
+  String get incExpColRefNum;
+
+  /// No description provided for @incExpColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get incExpColDescription;
+
+  /// No description provided for @incExpColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get incExpColAmount;
+
+  /// No description provided for @incExpColTags.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get incExpColTags;
+
+  /// No description provided for @incExpColActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Actions'**
+  String get incExpColActions;
+
+  /// No description provided for @incExpNoTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match the current filters. Add a transaction or import a NAB CSV statement or Expenses.xlsx workbook.'**
+  String get incExpNoTransactions;
+
+  /// No description provided for @incExpKpiIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Income'**
+  String get incExpKpiIncome;
+
+  /// No description provided for @incExpKpiExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Expenses'**
+  String get incExpKpiExpenses;
+
+  /// No description provided for @incExpKpiNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Cash Flow'**
+  String get incExpKpiNet;
+
+  /// No description provided for @incExpFieldDatePaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Paid (dd/MM/yyyy)'**
+  String get incExpFieldDatePaid;
+
+  /// No description provided for @incExpFieldDateIssued.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Issued (optional, dd/MM/yyyy)'**
+  String get incExpFieldDateIssued;
+
+  /// No description provided for @incExpFieldAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get incExpFieldAccount;
+
+  /// No description provided for @incExpFieldSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get incExpFieldSupplier;
+
+  /// No description provided for @incExpFieldProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider (optional)'**
+  String get incExpFieldProvider;
+
+  /// No description provided for @incExpFieldService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get incExpFieldService;
+
+  /// No description provided for @incExpFieldRefNum.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference Number (optional)'**
+  String get incExpFieldRefNum;
+
+  /// No description provided for @incExpFieldDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get incExpFieldDescription;
+
+  /// No description provided for @incExpFieldAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (Income +, Expense -)'**
+  String get incExpFieldAmount;
+
+  /// No description provided for @incExpValidationAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid non-zero amount.'**
+  String get incExpValidationAmount;
+
+  /// No description provided for @incExpTransactionSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved.'**
+  String get incExpTransactionSaved;
+
+  /// No description provided for @incExpNoneOption.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get incExpNoneOption;
+
+  /// No description provided for @incExpImportStatementsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank Statement Processing (NAB CSV)'**
+  String get incExpImportStatementsTitle;
+
+  /// No description provided for @incExpImportStatementsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import NAB CSV files into a staging review queue, refine rules, re-run idempotently, and commit when verified.'**
+  String get incExpImportStatementsSubtitle;
+
+  /// No description provided for @incExpPeriodStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Period Start (dd/MM/yyyy)'**
+  String get incExpPeriodStart;
+
+  /// No description provided for @incExpPeriodEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Period End (dd/MM/yyyy)'**
+  String get incExpPeriodEnd;
+
+  /// No description provided for @incExpPickNabCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import NAB CSV(s)'**
+  String get incExpPickNabCsv;
+
+  /// No description provided for @incExpRerunPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-Run Rules'**
+  String get incExpRerunPeriod;
+
+  /// No description provided for @incExpCommitPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit Period'**
+  String get incExpCommitPeriod;
+
+  /// No description provided for @incExpLegacyImportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical & Legacy Data Imports'**
+  String get incExpLegacyImportTitle;
+
+  /// No description provided for @incExpImportExpensesXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Expenses.xlsx'**
+  String get incExpImportExpensesXlsx;
+
+  /// No description provided for @incExpImportRefDataCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import ref_data CSV(s)'**
+  String get incExpImportRefDataCsv;
+
+  /// No description provided for @incExpImportCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported} of {read} rows ({skipped} skipped).'**
+  String incExpImportCompleted(int imported, int read, int skipped);
+
+  /// No description provided for @incExpAutoSplitNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-split services created: {services}'**
+  String incExpAutoSplitNotice(String services);
+
+  /// No description provided for @incExpCommitSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Committed {count} transactions and finalised period.'**
+  String incExpCommitSuccess(int count);
+
+  /// No description provided for @incExpRerunSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-ran processing rules cleanly on staged batch.'**
+  String get incExpRerunSuccess;
+
+  /// No description provided for @incExpReviewFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Staged Final'**
+  String get incExpReviewFilterAll;
+
+  /// No description provided for @incExpReviewFilterUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmapped'**
+  String get incExpReviewFilterUnmapped;
+
+  /// No description provided for @incExpReviewFilterDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped'**
+  String get incExpReviewFilterDropped;
+
+  /// No description provided for @incExpStatusUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmapped'**
+  String get incExpStatusUnmapped;
+
+  /// No description provided for @incExpStatusDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Dropped'**
+  String get incExpStatusDropped;
+
+  /// No description provided for @incExpStatusSplit.
+  ///
+  /// In en, this message translates to:
+  /// **'Split'**
+  String get incExpStatusSplit;
+
+  /// No description provided for @incExpStatusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get incExpStatusReady;
+
+  /// No description provided for @incExpNoStagedPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'No bank statement period staged yet. Choose a period and import one or more NAB CSV statements above.'**
+  String get incExpNoStagedPeriod;
+
+  /// No description provided for @incExpPeriodStatusFinalised.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalised'**
+  String get incExpPeriodStatusFinalised;
+
+  /// No description provided for @incExpPeriodStatusInReview.
+  ///
+  /// In en, this message translates to:
+  /// **'In Review'**
+  String get incExpPeriodStatusInReview;
+
+  /// No description provided for @incExpReportMonthSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Month Summary'**
+  String get incExpReportMonthSummary;
+
+  /// No description provided for @incExpReportFySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Year Summary'**
+  String get incExpReportFySummary;
+
+  /// No description provided for @incExpReportAccountSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Summary'**
+  String get incExpReportAccountSummary;
+
+  /// No description provided for @incExpReportTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Report'**
+  String get incExpReportTax;
+
+  /// No description provided for @incExpExportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get incExpExportCsv;
+
+  /// No description provided for @incExpExportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get incExpExportPdf;
+
+  /// No description provided for @incExpExportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Export Excel'**
+  String get incExpExportExcel;
+
+  /// No description provided for @incExpExportSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {fileName}.'**
+  String incExpExportSaved(String fileName);
+
+  /// No description provided for @incExpExportCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Report export cancelled.'**
+  String get incExpExportCancelled;
+
+  /// No description provided for @incExpTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get incExpTotalLabel;
+
+  /// No description provided for @incExpTaxYearLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Australian Financial Year'**
+  String get incExpTaxYearLabel;
+
+  /// No description provided for @incExpTaxInvestmentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get incExpTaxInvestmentSection;
+
+  /// No description provided for @incExpTaxNonInvestmentSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Investment'**
+  String get incExpTaxNonInvestmentSection;
+
+  /// No description provided for @incExpTaxServiceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} txns'**
+  String incExpTaxServiceCount(int count);
+
+  /// No description provided for @incExpTaxNoItems.
+  ///
+  /// In en, this message translates to:
+  /// **'No tax-tagged transactions recorded for this section in the selected financial year.'**
+  String get incExpTaxNoItems;
+
+  /// No description provided for @incExpNoReportData.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match the current report filters.'**
+  String get incExpNoReportData;
+
+  /// No description provided for @incExpSectionAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get incExpSectionAccounts;
+
+  /// No description provided for @incExpSectionSuppliers.
+  ///
+  /// In en, this message translates to:
+  /// **'Suppliers'**
+  String get incExpSectionSuppliers;
+
+  /// No description provided for @incExpSectionProviders.
+  ///
+  /// In en, this message translates to:
+  /// **'Providers'**
+  String get incExpSectionProviders;
+
+  /// No description provided for @incExpSectionServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Services (Shared with Budget)'**
+  String get incExpSectionServices;
+
+  /// No description provided for @incExpSectionDropRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop Transaction Rules'**
+  String get incExpSectionDropRules;
+
+  /// No description provided for @incExpSectionMappingRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Mapping Rules'**
+  String get incExpSectionMappingRules;
+
+  /// No description provided for @incExpSectionSplitRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Split Rules'**
+  String get incExpSectionSplitRules;
+
+  /// No description provided for @incExpAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Account'**
+  String get incExpAddAccount;
+
+  /// No description provided for @incExpAddSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Supplier'**
+  String get incExpAddSupplier;
+
+  /// No description provided for @incExpAddProvider.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Provider'**
+  String get incExpAddProvider;
+
+  /// No description provided for @incExpAddService.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Service'**
+  String get incExpAddService;
+
+  /// No description provided for @incExpAddDropRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Drop Rule'**
+  String get incExpAddDropRule;
+
+  /// No description provided for @incExpAddMappingRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Mapping Rule'**
+  String get incExpAddMappingRule;
+
+  /// No description provided for @incExpAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number'**
+  String get incExpAccountNumber;
+
+  /// No description provided for @incExpAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Name'**
+  String get incExpAccountName;
+
+  /// No description provided for @incExpInstitution.
+  ///
+  /// In en, this message translates to:
+  /// **'Institution'**
+  String get incExpInstitution;
+
+  /// No description provided for @incExpNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get incExpNameLabel;
+
+  /// No description provided for @incExpTransactionTypePattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Type Pattern'**
+  String get incExpTransactionTypePattern;
+
+  /// No description provided for @incExpCategoryPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Pattern (optional)'**
+  String get incExpCategoryPattern;
+
+  /// No description provided for @incExpMatchModeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Mode'**
+  String get incExpMatchModeLabel;
+
+  /// No description provided for @incExpDetailsPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Details Pattern'**
+  String get incExpDetailsPattern;
+
+  /// No description provided for @incExpMerchantPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant Name Pattern'**
+  String get incExpMerchantPattern;
+
+  /// No description provided for @incExpPriorityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority (lower runs first)'**
+  String get incExpPriorityLabel;
+
+  /// No description provided for @incExpReferenceInUseError.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete while referenced by existing transactions or rules.'**
+  String get incExpReferenceInUseError;
+
+  /// No description provided for @incExpQuickCreateRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Rule'**
+  String get incExpQuickCreateRule;
+
+  /// No description provided for @incExpShowingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} transactions'**
+  String incExpShowingCount(int shown, int total);
+
+  /// No description provided for @incExpDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Details'**
+  String get incExpDetailsTitle;
+
+  /// No description provided for @incExpViewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get incExpViewDetails;
+
+  /// No description provided for @incExpColAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account #'**
+  String get incExpColAccountNumber;
+
+  /// No description provided for @incExpSelectMonthsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by Months (YYYYMM)'**
+  String get incExpSelectMonthsTitle;
+
+  /// No description provided for @incExpMonthsSelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} months'**
+  String incExpMonthsSelectedCount(int count);
+
+  /// No description provided for @incExpSelectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select All'**
+  String get incExpSelectAll;
+
+  /// No description provided for @incExpClearSelection.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get incExpClearSelection;
+
+  /// No description provided for @incExpApplyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get incExpApplyFilter;
+
+  /// No description provided for @incExpMonthStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Month Start'**
+  String get incExpMonthStartLabel;
+
+  /// No description provided for @incExpMonthEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Month End'**
+  String get incExpMonthEndLabel;
+
+  /// No description provided for @incExpPresetCurrentFy.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Financial Year'**
+  String get incExpPresetCurrentFy;
+
+  /// No description provided for @incExpPresetCurrentCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Calendar Year'**
+  String get incExpPresetCurrentCalendar;
+
+  /// No description provided for @incExpFyFilterLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Years'**
+  String get incExpFyFilterLabel;
+
+  /// No description provided for @incExpFySelectedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} financial years'**
+  String incExpFySelectedCount(int count);
+
+  /// No description provided for @incExpFyLatestSix.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest 6'**
+  String get incExpFyLatestSix;
+
+  /// No description provided for @commonDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get commonDone;
+
+  /// No description provided for @incExpSortButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get incExpSortButton;
+
+  /// No description provided for @incExpSortButtonCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort ({count})'**
+  String incExpSortButtonCount(int count);
+
+  /// No description provided for @incExpSortDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort Transactions'**
+  String get incExpSortDialogTitle;
+
+  /// No description provided for @incExpSortAddLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Sort Field'**
+  String get incExpSortAddLevel;
+
+  /// No description provided for @incExpSortReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get incExpSortReset;
+
+  /// No description provided for @incExpSortAscending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ascending'**
+  String get incExpSortAscending;
+
+  /// No description provided for @incExpSortDescending.
+  ///
+  /// In en, this message translates to:
+  /// **'Descending'**
+  String get incExpSortDescending;
+
+  /// No description provided for @incExpSortLevelLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get incExpSortLevelLabel;
+
+  /// No description provided for @incExpSortThenByLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Then by'**
+  String get incExpSortThenByLabel;
+
+  /// No description provided for @incExpSortMoveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get incExpSortMoveUp;
+
+  /// No description provided for @incExpSortMoveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get incExpSortMoveDown;
+
+  /// No description provided for @incExpSortRemoveLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get incExpSortRemoveLevel;
+
+  /// No description provided for @incExpEditAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Account'**
+  String get incExpEditAccount;
+
+  /// No description provided for @incExpAccountClosedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get incExpAccountClosedBadge;
+
+  /// No description provided for @incExpAccountClosedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account is closed'**
+  String get incExpAccountClosedLabel;
+
+  /// No description provided for @incExpAccountClosedSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exclude from active statement balance checks while retaining historical transactions.'**
+  String get incExpAccountClosedSubtitle;
+
+  /// No description provided for @incExpMarkAccountClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Flag account as closed'**
+  String get incExpMarkAccountClosed;
+
+  /// No description provided for @incExpReopenAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen account'**
+  String get incExpReopenAccount;
+
+  /// No description provided for @incExpTransactionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 transactions} =1{1 transaction} other{{count} transactions}}'**
+  String incExpTransactionCount(int count);
+
+  /// No description provided for @incExpCannotDeleteWithTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot delete while {count, plural, =1{1 transaction is} other{{count} transactions are}} linked.'**
+  String incExpCannotDeleteWithTransactions(int count);
+
+  /// No description provided for @incExpMergeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge'**
+  String get incExpMergeButton;
+
+  /// No description provided for @incExpMergeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {entity}'**
+  String incExpMergeTitle(String entity);
+
+  /// No description provided for @incExpMergeTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep (Merge Into)'**
+  String get incExpMergeTargetLabel;
+
+  /// No description provided for @incExpMergeSourcesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one or more to merge and remove'**
+  String get incExpMergeSourcesLabel;
+
+  /// No description provided for @incExpMergeSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter list...'**
+  String get incExpMergeSearchHint;
+
+  /// No description provided for @incExpMergePreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge {sources} selected into \"{target}\" ({transactions} transactions will be reassigned).'**
+  String incExpMergePreview(int sources, String target, int transactions);
+
+  /// No description provided for @incExpMergeSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged {sources} into \"{target}\" ({transactions} transactions updated).'**
+  String incExpMergeSuccess(int sources, String target, int transactions);
+
+  /// No description provided for @incExpMergeEmptySources.
+  ///
+  /// In en, this message translates to:
+  /// **'No other items available to merge.'**
+  String get incExpMergeEmptySources;
+
+  /// No description provided for @incExpAddSplitRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Split Rule'**
+  String get incExpAddSplitRule;
+
+  /// No description provided for @incExpEditSplitRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Split Rule'**
+  String get incExpEditSplitRule;
+
+  /// No description provided for @incExpSplitNeedMappingRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Create at least one Transaction Mapping Rule before adding a split rule.'**
+  String get incExpSplitNeedMappingRule;
+
+  /// No description provided for @incExpSplitParentRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent Mapping Rule'**
+  String get incExpSplitParentRule;
+
+  /// No description provided for @incExpSplitMatchAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Match Amount (Income +, Expense -)'**
+  String get incExpSplitMatchAmount;
+
+  /// No description provided for @incExpSplitTolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Tolerance (AUD)'**
+  String get incExpSplitTolerance;
+
+  /// No description provided for @incExpSplitActiveLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule is active'**
+  String get incExpSplitActiveLabel;
+
+  /// No description provided for @incExpSplitInactiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get incExpSplitInactiveBadge;
+
+  /// No description provided for @incExpSplitLinesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Split Lines'**
+  String get incExpSplitLinesHeading;
+
+  /// No description provided for @incExpSplitAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Split Line'**
+  String get incExpSplitAddLine;
+
+  /// No description provided for @incExpSplitLineLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Line {index}'**
+  String incExpSplitLineLabel(int index);
+
+  /// No description provided for @incExpSplitUseRuleDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Use mapping rule default'**
+  String get incExpSplitUseRuleDefault;
+
+  /// No description provided for @incExpSplitLineAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Split Amount (Income +, Expense -)'**
+  String get incExpSplitLineAmount;
+
+  /// No description provided for @incExpSplitLineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description Override (optional)'**
+  String get incExpSplitLineDescription;
+
+  /// No description provided for @incExpSplitLineSupplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier Override (optional)'**
+  String get incExpSplitLineSupplier;
+
+  /// No description provided for @incExpSplitLinesSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines total: {total}'**
+  String incExpSplitLinesSum(String total);
+
+  /// No description provided for @incExpValidationNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number (>= 0).'**
+  String get incExpValidationNonNegative;
+
+  /// No description provided for @incExpValidationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get incExpValidationNumber;
+
+  /// No description provided for @incExpEditMappingRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Mapping Rule'**
+  String get incExpEditMappingRule;
+
+  /// No description provided for @incExpAccountNumberPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Number Pattern (optional)'**
+  String get incExpAccountNumberPattern;
+
+  /// No description provided for @incExpFieldAccountOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Account (optional)'**
+  String get incExpFieldAccountOptional;
+
+  /// No description provided for @incExpStep1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 1 — Select Period & NAB CSV File(s)'**
+  String get incExpStep1Title;
+
+  /// No description provided for @incExpStep1Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can select one or more NAB CSV statement files at once (for example, bank and credit card accounts). Only transactions within the start and end dates are staged for review — nothing is added to your Transactions ledger until you commit in Step 3.'**
+  String get incExpStep1Hint;
+
+  /// No description provided for @incExpStep2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 2 — Review Staged Transactions & Refine Rules'**
+  String get incExpStep2Title;
+
+  /// No description provided for @incExpStep2Hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Check unmapped or dropped rows below. Click Create Rule on any unmapped row to map it and automatically re-run rules, or click Re-Run Rules after editing rules in Reference & Rules.'**
+  String get incExpStep2Hint;
+
+  /// No description provided for @incExpStep3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Step 3 — Commit to Transactions Ledger'**
+  String get incExpStep3Title;
+
+  /// No description provided for @incExpStep3ReadyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to commit {count} staged transactions ({dropped} dropped excluded) to your Transactions ledger.'**
+  String incExpStep3ReadyHint(int count, int dropped);
+
+  /// No description provided for @incExpStep3UnmappedWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'{unmapped, plural, =1{1 transaction is} other{{unmapped} transactions are}} still unmapped and will be assigned to Unknown if committed now.'**
+  String incExpStep3UnmappedWarning(int unmapped);
+
+  /// No description provided for @incExpStep3FinalisedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This period is finalised — its transactions have already been committed to your Transactions ledger.'**
+  String get incExpStep3FinalisedHint;
+
+  /// No description provided for @incExpStagedPeriodsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Staged Periods'**
+  String get incExpStagedPeriodsLabel;
+
+  /// No description provided for @incExpFilterDescAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing all non-dropped transactions that will be added to your Transactions ledger when committed.'**
+  String get incExpFilterDescAll;
+
+  /// No description provided for @incExpFilterDescUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing transactions with no matching mapping rule. Click Create Rule on a row to map it and re-run.'**
+  String get incExpFilterDescUnmapped;
+
+  /// No description provided for @incExpFilterDescDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing internal transfers or notices matched by a Drop Rule — excluded when committing.'**
+  String get incExpFilterDescDropped;
+
+  /// No description provided for @incExpNabFilesLoaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded {fileCount, plural, =1{1 CSV file} other{{fileCount} CSV files}} ({fileNames}): {summary}'**
+  String incExpNabFilesLoaded(int fileCount, String fileNames, String summary);
+
+  /// No description provided for @incExpLegacyImportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off migration tools for existing spreadsheets and rule CSVs. Unlike NAB CSV statements, these import directly without staging.'**
+  String get incExpLegacyImportSubtitle;
+
+  /// No description provided for @incExpLegacyExpensesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a single Expenses.xlsx workbook (Transactions worksheet). Legacy signs are converted automatically (Income +, Expenses -), blank references map to Unknown, and rows are imported directly into your Transactions ledger.'**
+  String get incExpLegacyExpensesHint;
+
+  /// No description provided for @incExpLegacyRefDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one or more ref_data CSV files at once (account_mapping.csv, date_processed.csv, drop_transaction_mapping.csv, transaction_mapping.csv, transaction_split_mapping.csv). Files are matched automatically by filename and loaded into Reference & Rules.'**
+  String get incExpLegacyRefDataHint;
+
+  /// No description provided for @incExpRefDataRecognised.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched files: {files}'**
+  String incExpRefDataRecognised(String files);
+
+  /// No description provided for @incExpRefDataUnrecognised.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped unrecognised CSV(s): {files}'**
+  String incExpRefDataUnrecognised(String files);
+
+  /// No description provided for @incExpNoRowsInFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No staged transactions match this filter.'**
+  String get incExpNoRowsInFilter;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonClearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get commonClearSearch;
+
+  /// No description provided for @incExpShowFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Show filters'**
+  String get incExpShowFilters;
+
+  /// No description provided for @incExpHideFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide filters'**
+  String get incExpHideFilters;
+
+  /// No description provided for @timeDecreaseAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Decrease age'**
+  String get timeDecreaseAge;
+
+  /// No description provided for @timeIncreaseAge.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase age'**
+  String get timeIncreaseAge;
+
+  /// No description provided for @commonPickDateTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date'**
+  String get commonPickDateTooltip;
+
+  /// No description provided for @commonConfirmDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Delete'**
+  String get commonConfirmDeleteTitle;
+
+  /// No description provided for @commonConfirmDeleteMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{item}\"? This action cannot be undone.'**
+  String commonConfirmDeleteMessage(String item);
+
+  /// No description provided for @commonDuplicateEntryError.
+  ///
+  /// In en, this message translates to:
+  /// **'An entry with this value already exists.'**
+  String get commonDuplicateEntryError;
+
+  /// No description provided for @incExpFyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'30 June {year}'**
+  String incExpFyLabel(int year);
+
+  /// No description provided for @incExpEditDropRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Drop Rule'**
+  String get incExpEditDropRule;
+
+  /// No description provided for @incExpRulePriorityBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'P{priority}'**
+  String incExpRulePriorityBadge(int priority);
+
+  /// No description provided for @incExpRuleAccountPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Account: {value}'**
+  String incExpRuleAccountPrefix(String value);
+
+  /// No description provided for @incExpRuleAccountNumPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Account #: {value}'**
+  String incExpRuleAccountNumPrefix(String value);
+
+  /// No description provided for @incExpRuleDetailsPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Details: {value}'**
+  String incExpRuleDetailsPrefix(String value);
+
+  /// No description provided for @incExpRuleMerchantPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant: {value}'**
+  String incExpRuleMerchantPrefix(String value);
+
+  /// No description provided for @incExpRuleProviderPrefix.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider: {value}'**
+  String incExpRuleProviderPrefix(String value);
+
+  /// No description provided for @incExpSplitRuleFallbackLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule #{id}'**
+  String incExpSplitRuleFallbackLabel(int id);
+
+  /// No description provided for @incExpTaxExportSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Section'**
+  String get incExpTaxExportSection;
+
+  /// No description provided for @incExpTaxExportSubtotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{section} Subtotal'**
+  String incExpTaxExportSubtotal(String section);
+
+  /// No description provided for @incExpTaxExportGrandTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Grand Total'**
+  String get incExpTaxExportGrandTotal;
+
+  /// No description provided for @incExpTaxExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Australian Financial Year ending {fyLabel}'**
+  String incExpTaxExportSubtitle(String fyLabel);
+
+  /// No description provided for @incExpTaxFilteredTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Filtered: {filtered} of {total}'**
+  String incExpTaxFilteredTotal(String filtered, String total);
+
+  /// No description provided for @incExpDiscardPeriodButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard Period'**
+  String get incExpDiscardPeriodButton;
+
+  /// No description provided for @incExpDiscardPeriodConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this uncommitted staged period and its raw rows? Committed transactions are not affected.'**
+  String get incExpDiscardPeriodConfirm;
+
+  /// No description provided for @incExpDiscardPeriodSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded staged period.'**
+  String get incExpDiscardPeriodSuccess;
+
+  /// No description provided for @incExpCommitConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit Staged Period'**
+  String get incExpCommitConfirmTitle;
+
+  /// No description provided for @incExpCommitConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Commit {count} transactions to your Transactions ledger and finalise this period? ({dropped} dropped excluded).'**
+  String incExpCommitConfirmMessage(int count, int dropped);
+
+  /// No description provided for @incExpCommitConfirmUnmapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning: {unmapped} unmapped transactions will be assigned to Unknown.'**
+  String incExpCommitConfirmUnmapped(int unmapped);
+
+  /// No description provided for @incExpEditStagedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Staged Transaction'**
+  String get incExpEditStagedTitle;
+
+  /// No description provided for @incExpEomBalancesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'End-of-Month Account Balances'**
+  String get incExpEomBalancesHeading;
+
+  /// No description provided for @incExpRefSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by name or pattern...'**
+  String get incExpRefSearchHint;
+
+  /// No description provided for @incExpRefSortName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (A–Z)'**
+  String get incExpRefSortName;
+
+  /// No description provided for @incExpRefSortMostTxns.
+  ///
+  /// In en, this message translates to:
+  /// **'Most Transactions'**
+  String get incExpRefSortMostTxns;
+
+  /// No description provided for @incExpRefSortUnused.
+  ///
+  /// In en, this message translates to:
+  /// **'Unused First'**
+  String get incExpRefSortUnused;
+
+  /// No description provided for @incExpShowClosedAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show closed accounts'**
+  String get incExpShowClosedAccounts;
+
+  /// No description provided for @dashboardCashFlowCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Financial Year Cash Flow'**
+  String get dashboardCashFlowCardTitle;
+
+  /// No description provided for @dashboardCashFlowEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions recorded for {fyLabel} yet.'**
+  String dashboardCashFlowEmpty(String fyLabel);
+
+  /// No description provided for @dashboardCashFlowTxnCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{0 transactions} =1{1 transaction} other{{count} transactions}} in {fyLabel}'**
+  String dashboardCashFlowTxnCount(int count, String fyLabel);
+
+  /// No description provided for @dashboardSchedulesEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Statutory rates effective through {year}'**
+  String dashboardSchedulesEffective(int year);
+
+  /// No description provided for @moneyActiveModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Modules'**
+  String get moneyActiveModulesTitle;
+
+  /// No description provided for @moneyUpcomingModulesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming Modules'**
+  String get moneyUpcomingModulesTitle;
+
+  /// No description provided for @moneyIncExpLiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No transactions yet} =1{1 transaction} other{{count} transactions}} • Current FY Net: {net}'**
+  String moneyIncExpLiveSummary(int count, String net);
+
+  /// No description provided for @timeActuarialScalingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Actuarial mortality scaling differs slightly from a straight factor sum.'**
+  String get timeActuarialScalingNote;
+
+  /// No description provided for @glossaryResultCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing {shown} of {total} topics'**
+  String glossaryResultCount(int shown, int total);
+
+  /// No description provided for @settingsLastBackupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup exported: {date}'**
+  String settingsLastBackupLabel(String date);
+
+  /// No description provided for @settingsNoBackupYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No JSON backup exported yet.'**
+  String get settingsNoBackupYet;
+
+  /// No description provided for @settingsLocalDataSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{transactions} transactions • {snapshots} longevity snapshots'**
+  String settingsLocalDataSummary(int transactions, int snapshots);
 }
 
 class _AppLocalizationsDelegate

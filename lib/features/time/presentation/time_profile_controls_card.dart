@@ -100,6 +100,7 @@ class _PersonAgeSexControl extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
+              tooltip: l10n.timeDecreaseAge,
               icon: const Icon(Icons.remove_circle_outline, size: 20),
               onPressed: age > 18 ? () => onAgeChanged(age - 1) : null,
             ),
@@ -110,6 +111,7 @@ class _PersonAgeSexControl extends StatelessWidget {
                   ),
             ),
             IconButton(
+              tooltip: l10n.timeIncreaseAge,
               icon: const Icon(Icons.add_circle_outline, size: 20),
               onPressed: age < 105 ? () => onAgeChanged(age + 1) : null,
             ),

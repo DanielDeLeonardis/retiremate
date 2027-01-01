@@ -95,6 +95,10 @@ void main() {
       expect(rail.extended, isTrue);
       expect(find.text('RetireMate'), findsOneWidget);
 
+      // Renders live Current Financial Year Cash Flow card (`TD-41`).
+      expect(find.byKey(const Key('dashboard_cash_flow_card')), findsOneWidget);
+      expect(find.textContaining('No transactions recorded'), findsOneWidget);
+
       // Tapping Planning Horizon ActionChip navigates to Time screen.
       final horizonChip = find.byKey(const Key('dashboard_horizon_chip'));
       expect(horizonChip, findsOneWidget);
@@ -157,12 +161,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byKey(const Key('glossary_result_count')), findsOneWidget);
+
       await tester.enterText(find.byType(TextField), 'Franking');
       await tester.pumpAndSettle();
       expect(
         find.text('Franking Credits (Dividend Imputation)'),
         findsOneWidget,
       );
+      expect(find.textContaining('Showing 1 of '), findsOneWidget);
 
       await tester.tap(find.byType(ActionChip).first);
       await tester.pumpAndSettle();
@@ -299,11 +306,17 @@ void main() {
       await tester.pumpAndSettle();
       expect(await db.getSetting('app_theme_mode'), 'dark');
 
-      // Export JSON snapshot through BackupFileGateway.
+      // Export JSON snapshot through BackupFileGateway & verify last backup timestamp (`TD-48`).
+      expect(find.byKey(const Key('settings_local_data_summary')), findsOneWidget);
+      expect(find.text('No JSON backup exported yet.'), findsOneWidget);
       await tester.ensureVisible(find.text('Export JSON Snapshot'));
       await tester.tap(find.text('Export JSON Snapshot'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Exported backup snapshot'), findsOneWidget);
+      expect(
+        find.text('Last backup exported: 01/07/2026'),
+        findsOneWidget,
+      );
       expect(
         fakeGateway.lastSavedFileName,
         'retiremate_backup_20260701.json',
@@ -349,9 +362,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Could not open external link'), findsOneWidget);
 
-      // Delete member.
+      // Delete member (now guarded by confirmation dialog `TD-33`).
       await tester.ensureVisible(find.byIcon(Icons.delete_outline));
       await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm_destructive_button')));
       await tester.pumpAndSettle();
       expect(find.text('No household members added yet.'), findsOneWidget);
 

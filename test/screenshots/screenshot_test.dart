@@ -44,7 +44,7 @@ Future<AppDatabase> _createSeededDemoDatabase() async {
     biologicalSex: BiologicalSex.female,
     tableVersion: 'ALT_2020_22',
     baselineExpectancyYears: 24.67,
-    totalAdjustmentYears: 8.5,
+    totalAdjustmentYears: 9.5,
     adjustedExpectancyYears: 32.8,
     selectedPercentile: 90,
     planningHorizonAge: 105.4,
@@ -60,6 +60,94 @@ Future<AppDatabase> _createSeededDemoDatabase() async {
       (factorKey: 'sleep_stress', optionKey: 'consistent', yearDelta: 1.0),
       (factorKey: 'family_longevity', optionKey: 'average', yearDelta: 0.0),
     ],
+  );
+
+  // Seed anonymised synthetic Income & Expense demo data for living screenshots.
+  final dao = db.incomeExpenseDao;
+  await dao.ensureUnknownReferences();
+  final acctOffset = await dao.getOrCreateAccount(
+    accountNumber: '083004-100001',
+    accountName: 'Everyday Offset',
+  );
+  final acctCard = await dao.getOrCreateAccount(
+    accountNumber: '083004-200002',
+    accountName: 'Rewards Card',
+    accountType: FinancialAccountType.creditCard,
+  );
+  final supEmployer = await dao.getOrCreateSupplier('Southern Cross Engineering');
+  final supGrocer = await dao.getOrCreateSupplier('FreshMart Grocers');
+  final supEnergy = await dao.getOrCreateSupplier('AusGrid Energy');
+  final supBroker = await dao.getOrCreateSupplier('ASX Share Registry');
+  final supTax = await dao.getOrCreateSupplier('Bayside Tax Advisory');
+  final supCafe = await dao.getOrCreateSupplier('Harbourside Bistro');
+
+  final svcSalary = await dao.getOrCreateService(name: 'Salary & Wages', isTax: true);
+  final svcDividends = await dao.getOrCreateService(
+    name: 'ASX Dividends',
+    isInvestment: true,
+    isTax: true,
+  );
+  final svcGroceries = await dao.getOrCreateService(name: 'Groceries');
+  final svcElectricity = await dao.getOrCreateService(name: 'Electricity');
+  final svcTaxAgent = await dao.getOrCreateService(name: 'Accounting Fees', isTax: true);
+  final svcDining = await dao.getOrCreateService(
+    name: 'Dining & Coffee',
+    isDiscretionary: true,
+  );
+
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 7, 15),
+    accountId: acctOffset.id,
+    supplierId: supEmployer.id,
+    serviceId: svcSalary.id,
+    description: 'Fortnightly net salary',
+    amount: 4250.00,
+    now: _demoFixedNow,
+  );
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 7, 22),
+    accountId: acctOffset.id,
+    supplierId: supBroker.id,
+    serviceId: svcDividends.id,
+    description: 'Fully franked interim dividend',
+    amount: 1180.50,
+    now: _demoFixedNow,
+  );
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 7, 18),
+    accountId: acctCard.id,
+    supplierId: supGrocer.id,
+    serviceId: svcGroceries.id,
+    description: 'Weekly groceries',
+    amount: -245.80,
+    now: _demoFixedNow,
+  );
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 7, 12),
+    accountId: acctOffset.id,
+    supplierId: supEnergy.id,
+    serviceId: svcElectricity.id,
+    description: 'Quarterly electricity bill',
+    amount: -392.40,
+    now: _demoFixedNow,
+  );
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 7, 28),
+    accountId: acctCard.id,
+    supplierId: supTax.id,
+    serviceId: svcTaxAgent.id,
+    description: 'Annual FY26 tax return preparation',
+    amount: -385.00,
+    now: _demoFixedNow,
+  );
+  await dao.saveTransaction(
+    datePaid: DateTime(2026, 6, 25),
+    accountId: acctCard.id,
+    supplierId: supCafe.id,
+    serviceId: svcDining.id,
+    description: 'Weekend lunch with family',
+    amount: -112.00,
+    now: _demoFixedNow,
   );
   return db;
 }
@@ -248,6 +336,140 @@ void main() {
     await expectLater(
       find.byType(RetireMateApp),
       matchesGoldenFile('../../docs/images/time_calculator_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Income & Expense Ledger desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.incomeExpense,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/income_expense_ledger_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Income & Expense Tax Report desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.incomeExpense,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Summaries & Tax'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tax Report'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/income_expense_tax_report_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Money Hub desktop screenshot', (tester) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.money,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/money_hub_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Income & Expense Import & Review desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.incomeExpense,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Import & Review'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/income_expense_import_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Income & Expense Reference & Rules desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.incomeExpense,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Reference & Rules'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/income_expense_reference_desktop.png'),
     );
     await disposeRetireMateTestApp(tester, db);
   });

@@ -1,9 +1,12 @@
 import 'package:drift/drift.dart';
 
+import '../../features/income_expense/data/income_expense_dao.dart';
 import 'tables/core_tables.dart';
+import 'tables/income_expense_tables.dart';
 import 'tables/time_tables.dart';
 
 export 'tables/core_tables.dart';
+export 'tables/income_expense_tables.dart';
 export 'tables/time_tables.dart';
 
 part 'app_database.g.dart';
@@ -38,13 +41,26 @@ const List<String> kAustralianStates = [
     AbsLifeTables,
     LongevityAssessments,
     LongevityFactorInputs,
+    Accounts,
+    Suppliers,
+    Providers,
+    Services,
+    ProcessingPeriods,
+    DropTransactionRules,
+    TransactionMappingRules,
+    TransactionSplitRules,
+    TransactionSplitLines,
+    StagedRawTransactions,
+    StagedTransactions,
+    Transactions,
   ],
+  daos: [IncomeExpenseDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -61,6 +77,22 @@ class AppDatabase extends _$AppDatabase {
               longevityAssessments,
               longevityAssessments.customHorizonAge,
             );
+          }
+          if (from < 4) {
+            await m.createTable(accounts);
+            await m.createTable(suppliers);
+            await m.createTable(providers);
+            await m.createTable(services);
+            await m.createTable(processingPeriods);
+            await m.createTable(dropTransactionRules);
+            await m.createTable(transactionMappingRules);
+            await m.createTable(transactionSplitRules);
+            await m.createTable(transactionSplitLines);
+            await m.createTable(stagedRawTransactions);
+            await m.createTable(stagedTransactions);
+            await m.createTable(transactions);
+          } else if (from < 5) {
+            await m.addColumn(services, services.isCash);
           }
         },
         beforeOpen: (details) async {
@@ -208,6 +240,13 @@ class AppDatabase extends _$AppDatabase {
           ..where((t) => t.settingKey.equals(key)))
         .getSingleOrNull();
     return row?.settingValue;
+  }
+
+  /// Watches a setting value by [key], emitting `null` when absent.
+  Stream<String?> watchSetting(String key) {
+    return (select(appSettings)..where((t) => t.settingKey.equals(key)))
+        .watchSingleOrNull()
+        .map((row) => row?.settingValue);
   }
 
   /// Upserts a statutory rate table and replaces its child metric values
