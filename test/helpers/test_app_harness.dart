@@ -9,11 +9,11 @@ import 'package:retiremate/core/help/bundled_help_content_provider.dart';
 import 'package:retiremate/core/help/external_link_launcher.dart';
 import 'package:retiremate/core/help/help_providers.dart';
 import 'package:retiremate/core/interfaces/report_exporter.dart';
+import 'package:retiremate/core/io/tabular_file_gateway.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
 import 'package:retiremate/core/rates/bundled_regulatory_rates_provider.dart';
 import 'package:retiremate/core/rates/regulatory_rates_providers.dart';
 import 'package:retiremate/core/time/clock_provider.dart';
-import 'package:retiremate/features/income_expense/application/income_expense_file_gateway.dart';
 import 'package:retiremate/features/time/application/time_providers.dart';
 import 'package:retiremate/features/time/data/abs_life_table_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -57,10 +57,10 @@ class FakeBackupFileGateway implements BackupFileGateway {
   }
 }
 
-/// Deterministic in-memory [IncomeExpenseFileGateway] for statement CSV,
+/// Deterministic in-memory [TabularFileGateway] for statement CSV,
 /// Expenses.xlsx, and report export widget tests.
-class FakeIncomeExpenseFileGateway implements IncomeExpenseFileGateway {
-  FakeIncomeExpenseFileGateway({
+class FakeTabularFileGateway implements TabularFileGateway {
+  FakeTabularFileGateway({
     this.nextCsvFiles = const [],
     this.nextXlsxFile,
     this.saveExportResult = true,
@@ -101,13 +101,12 @@ Widget buildRetireMateTestApp({
   bool launcherSucceeds = true,
   List<String>? launchedUrls,
   BackupFileGateway? backupGateway,
-  IncomeExpenseFileGateway? incomeExpenseFileGateway,
+  TabularFileGateway? tabularFileGateway,
   DateTime? fixedNow,
 }) {
   final bundle = SyncFileAssetBundle();
   final gateway = backupGateway ?? FakeBackupFileGateway();
-  final incExpGateway =
-      incomeExpenseFileGateway ?? FakeIncomeExpenseFileGateway();
+  final fileGateway = tabularFileGateway ?? FakeTabularFileGateway();
   return ProviderScope(
     overrides: [
       appDatabaseProvider.overrideWithValue(db),
@@ -115,7 +114,7 @@ Widget buildRetireMateTestApp({
         () => fixedNow ?? DateTime(2026, 7, 1),
       ),
       backupFileGatewayProvider.overrideWithValue(gateway),
-      incomeExpenseFileGatewayProvider.overrideWithValue(incExpGateway),
+      tabularFileGatewayProvider.overrideWithValue(fileGateway),
       regulatoryRatesProvider.overrideWithValue(
         BundledRegulatoryRatesProvider(bundle: bundle),
       ),

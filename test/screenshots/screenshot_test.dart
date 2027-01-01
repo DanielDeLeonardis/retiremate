@@ -9,6 +9,7 @@ import 'package:path/path.dart' as p;
 import 'package:retiremate/app.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
+import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
 
 import '../helpers/test_app_harness.dart';
 
@@ -147,6 +148,95 @@ Future<AppDatabase> _createSeededDemoDatabase() async {
     serviceId: svcDining.id,
     description: 'Weekend lunch with family',
     amount: -112.00,
+    now: _demoFixedNow,
+  );
+
+  // Seed anonymised synthetic Electricity bills across FY25, FY26 & FY27
+  // (including a cross-30 June split bill & summer solar credit) for screenshots.
+  final elecDao = db.electricityDao;
+  await elecDao.saveBill(
+    ElectricityBillInput(
+      startDate: DateTime(2024, 7, 1),
+      endDate: DateTime(2024, 9, 30),
+      retailer: 'AusGrid Energy',
+      planName: 'Solar Saver',
+      peakAmount: 435.20,
+      offPeakAmount: 492.80,
+      dailySupplyAmount: 136.16,
+      solarExportAmount: -312.40,
+      billReliefAmount: -75.00,
+      peakKwh: 1020.0,
+      offPeakKwh: 1580.0,
+      solarExportKwh: 1640.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await elecDao.saveBill(
+    ElectricityBillInput(
+      startDate: DateTime(2024, 10, 1),
+      endDate: DateTime(2024, 12, 31),
+      retailer: 'AusGrid Energy',
+      planName: 'Solar Saver',
+      peakAmount: 168.40,
+      offPeakAmount: 245.60,
+      dailySupplyAmount: 136.16,
+      solarExportAmount: -742.50,
+      billReliefAmount: -75.00,
+      peakKwh: 410.0,
+      offPeakKwh: 790.0,
+      solarExportKwh: 3890.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await elecDao.saveBill(
+    ElectricityBillInput(
+      startDate: DateTime(2025, 1, 1),
+      endDate: DateTime(2025, 3, 31),
+      retailer: 'AusGrid Energy',
+      planName: 'Solar Saver',
+      peakAmount: 185.10,
+      offPeakAmount: 262.40,
+      dailySupplyAmount: 133.20,
+      solarExportAmount: -698.30,
+      billReliefAmount: -75.00,
+      peakKwh: 455.0,
+      offPeakKwh: 840.0,
+      solarExportKwh: 3650.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await elecDao.saveBill(
+    ElectricityBillInput(
+      startDate: DateTime(2025, 4, 1),
+      endDate: DateTime(2025, 6, 30),
+      retailer: 'AusGrid Energy',
+      planName: 'Solar Saver',
+      peakAmount: 462.90,
+      offPeakAmount: 428.50,
+      dailySupplyAmount: 134.68,
+      solarExportAmount: -294.10,
+      billReliefAmount: -75.00,
+      peakKwh: 1090.0,
+      offPeakKwh: 1360.0,
+      solarExportKwh: 1520.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await elecDao.saveBill(
+    ElectricityBillInput(
+      startDate: DateTime(2026, 4, 15),
+      endDate: DateTime(2026, 7, 14),
+      retailer: 'AusGrid Energy',
+      planName: 'Solar Saver',
+      peakAmount: 488.40,
+      offPeakAmount: 446.20,
+      dailySupplyAmount: 139.23,
+      solarExportAmount: -268.80,
+      billReliefAmount: -75.00,
+      peakKwh: 1140.0,
+      offPeakKwh: 1410.0,
+      solarExportKwh: 1380.0,
+    ),
     now: _demoFixedNow,
   );
   return db;
@@ -470,6 +560,85 @@ void main() {
     await expectLater(
       find.byType(RetireMateApp),
       matchesGoldenFile('../../docs/images/income_expense_reference_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Electricity Bills desktop screenshot', (tester) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.electricity,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/electricity_bills_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Electricity FY Summary desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.electricity,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('FY Summary'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/electricity_summary_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Electricity Trends & Charts desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 920);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.electricity,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Trends & Charts'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/electricity_charts_desktop.png'),
     );
     await disposeRetireMateTestApp(tester, db);
   });

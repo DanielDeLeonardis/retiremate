@@ -538,6 +538,39 @@
           "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets"
         }
       ]
+    },
+    {
+      "id": "electricity_billing_and_solar",
+      "term": "Electricity Tariffs, Solar Feed-In & Government Bill Relief",
+      "category": "Electricity",
+      "shortSummary": "Separates grid usage (Peak, Off-Peak, Shoulder, Daily Supply) from Solar Export feed-in credits and Australian government Energy Bill Relief rebates.",
+      "detailedExplanation": "Australian electricity plans typically combine a fixed daily supply charge with time-of-use charges (Peak, Off-Peak, and optional Shoulder). Rooftop solar exports earn feed-in credits (entered as negative offsets), and federal/state Energy Bill Relief rebates further reduce the net amount paid. Tracking daily averages lets you compare winter heating peaks against summer solar-credit quarters cleanly.",
+      "links": [
+        {
+          "label": "Energy Made Easy (Compare Electricity Plans)",
+          "source": "Australian Energy Regulator (AER)",
+          "url": "https://www.energymadeeasy.gov.au"
+        },
+        {
+          "label": "Energy Bill Relief & Rebates",
+          "source": "Australian Government — energy.gov.au",
+          "url": "https://www.energy.gov.au/rebates"
+        }
+      ]
+    },
+    {
+      "id": "electricity_cross_fy_split",
+      "term": "Cross-30 June Electricity Bill Pro-Rata Splitting",
+      "category": "Electricity",
+      "shortSummary": "Automatically splits billing periods that cross 30 June / 1 July into two linked Australian Financial Year segments reconciling to exact $0.00 variance.",
+      "detailedExplanation": "Quarterly electricity bills frequently span June and July across two Australian Financial Years. RetireMate automatically divides charges, solar credits, and optional kWh usage proportionally by Segment Days divided by Total Supply Days, applying exact penny-remainder reconciliation on the final segment so annual Electricity Summary totals match your underlying bills to the exact cent.",
+      "links": [
+        {
+          "label": "Understanding Your Electricity Bill",
+          "source": "Australian Energy Regulator (AER)",
+          "url": "https://www.aer.gov.au/consumers/my-energy-bill"
+        }
+      ]
     }
   ]
 }

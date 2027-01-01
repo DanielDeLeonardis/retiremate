@@ -7,12 +7,12 @@
 ## Features & Roadmap
 
 ### Phase 1 — Core Foundation, Time & Money (`v1.0.0`)
-- **Core Foundation (Implemented — Sub-Phase 1.1 + Passes 1–2):** Drift 3NF SQLite database (`schemaVersion = 5` with automated `v1/v2/v3/v4 -> v5` migrations and cross-platform file-picker JSON backup/restore + last-backup tracking), `en_AU` localisation, Light/Dark/System theme persistence, adaptive desktop/tablet/phone navigation, Dashboard with live Current Financial Year cash-flow KPIs, bundled Australian regulatory rate schedules, and a searchable Australian Retirement Glossary with contextual `?` UI help and curated official HTTPS links.
-- **Time Module (Implemented — Sub-Phase 1.2 + Passes 1–2):** Official ABS/AGA Australian Life Tables 2020–22 percentile tables (10th–95th), couple joint-survivor survival curves, personalised 9-factor longevity calculator with independent Primary/Partner adjustments, zero-centred diverging impact bars, inline metric BMI calculator, auto-loaded latest saved snapshot with Unsaved Changes / Revert safeguards, and reactive planning horizon published across modules.
+- **Core Foundation (Implemented — Sub-Phase 1.1 + Passes 1–3):** Drift 3NF SQLite database (`schemaVersion = 6` with automated `v1..v5 -> v6` migrations and modular per-domain `DomainBackupCodec` JSON backup/restore + last-backup tracking), shared `lib/core/` ports (`TabularFileGateway`, `AuTabularParsers`, `reportExportersProvider`, `AppSettingKeys`, `clockProvider`-backed `AuDatePickerField`), Apache-2.0 Roboto TrueType Unicode PDF exports, `en_AU` localisation (with full ICU plurals), Light/Dark/System theme persistence, adaptive desktop/tablet/phone navigation, Dashboard with baseline-aligned summary cards, live Current Financial Year cash-flow KPIs, bundled Australian regulatory rate schedules (`11` tables effective through `2027` with staleness check), and a searchable Australian Retirement Glossary with contextual `?` UI help and curated official HTTPS links.
+- **Time Module (Implemented — Sub-Phase 1.2 + Passes 1–3):** Official ABS/AGA Australian Life Tables 2020–22 percentile tables (10th–95th), couple joint-survivor survival curves, personalised 9-factor longevity calculator with independent Primary/Partner adjustments, zero-centred diverging impact bars, inline metric BMI calculator with `"BMI Applied"` confirmation state, auto-loaded latest saved snapshot with Unsaved Changes / Revert safeguards, and reactive planning horizon published across modules.
 - **Money Module:**
-  - **Income & Expense Tracker & NAB Bank Statement ETL Pipeline (Implemented — Sub-Phase 1.3 + Pass 2):** 12-table 3NF reference/rule/staging/ledger schema, 9-stage Dart bank statement pipeline with multi-file NAB CSV staging, EOM balance strip, one-off staged row editing, idempotent re-run, Discard Period, and confirmed Commit Period (with finalised-period lock); `Expenses.xlsx` (via pure-Dart `OoxmlWorkbookReader`) & `ref_data/*.csv` historical importers with canonical sign normalisation (`Income + / Expenses -`) and automatic mixed-tag service splitting; virtualised ledger with multi-month filter, persisted multi-field sorting, `en_AU` calendar pickers, bulk service reassignment, and Copy Period; frozen-column Month/FY/Account pivot summaries with Month Start/End, FY/Calendar presets, and multi-FY selection; Investment / Non-Investment Tax Report with selectable service filter chips, filtered subtotals, and CSV/PDF/Excel exports; and searchable/sortable Reference & Rules management with live transaction counts, delete protection, closed-account flagging, atomic multi-item Merge, and full CRUD across Drop, Mapping, and Split rules.
-  - Electricity Usage & Expense Tracker *(Sub-Phase 1.4 — Next)*
-  - Superannuation Tracker *(Sub-Phase 1.5)*
+  - **Income & Expense Tracker & NAB Bank Statement ETL Pipeline (Implemented — Sub-Phase 1.3 + Passes 2–3):** 12-table 3NF reference/rule/staging/ledger schema, 9-stage Dart bank statement pipeline with multi-file NAB CSV staging, EOM balance strip, one-off staged row editing, idempotent re-run, Discard Period, and confirmed Commit Period (with finalised-period lock); `Expenses.xlsx` (via pure-Dart `OoxmlWorkbookReader`) & `ref_data/*.csv` historical importers with canonical sign normalisation (`Income + / Expenses -`) and automatic mixed-tag service splitting; virtualised ledger with search + clear button, hover tooltips on truncated cells, multi-month filter, persisted multi-field sorting, `en_AU` calendar pickers, bulk service reassignment, and Copy Period; frozen-column Month/FY/Account pivot summaries with Month Start/End, FY/Calendar presets, and multi-FY selection; Investment / Non-Investment Tax Report with selectable service filter chips, filtered subtotals, and CSV/Unicode PDF/Excel exports; and searchable/sortable Reference & Rules management (with **Cash** [default], **Investment**, **Tax**, and **Discretionary** service tags, live transaction counts, delete protection, closed-account flagging, atomic multi-item Merge, and full CRUD across Drop, Mapping, and Split rules).
+  - **Electricity Usage & Expense Tracker (Implemented — Sub-Phase 1.4 + Pass 3):** 3NF parent bill + per-FY segment tables, automatic cross-30 June pro-rata splitting reconciling to exact `$0.00` variance, non-negative charge/kWh validation, overlapping billing period warnings, optional Peak/Off-Peak/Shoulder/Solar kWh & retailer/plan/notes tracking, atomic `Expenses.xlsx` (`Electricity` tab) & CSV historical importers, frozen-column **Bills** and **FY Summary** grids promoting headline totals (`Total Paid`, `Avg Cost/Day`) upfront with sorting, search, bill-note tooltips, and CSV/Unicode PDF/Excel exports, and interactive proportional chronological daily cost & annual FY trend charts (supporting negative net-credit FYs).
+  - Superannuation Tracker *(Sub-Phase 1.5 — Next)*
   - Share Tracker — ASX Daily Valuation, DRP & Dividends/Franking Credits *(Sub-Phase 1.6)*
   - Budget Tracker — Multi-version, Shared Services, Exact Recurrence, RBA Inflation Projections *(Sub-Phase 1.7)*
   - Assets & Liability Tracker — Point-in-Time Net Worth & Automated Monthly Sync *(Sub-Phase 1.8)*
@@ -43,13 +43,17 @@
 |---|---|
 | ![Income & Expense Import & Review](docs/images/income_expense_import_desktop.png) | ![Income & Expense Tax Report](docs/images/income_expense_tax_report_desktop.png) |
 
-| Income & Expense — Reference & Rules | Australian Retirement Glossary |
+| Income & Expense — Reference & Rules | Electricity — Bills & Cross-FY Split |
 |---|---|
-| ![Income & Expense Reference & Rules](docs/images/income_expense_reference_desktop.png) | ![Glossary](docs/images/glossary_desktop.png) |
+| ![Income & Expense Reference & Rules](docs/images/income_expense_reference_desktop.png) | ![Electricity Bills](docs/images/electricity_bills_desktop.png) |
 
-| Settings & Data Management |
-|---|
-| ![Settings](docs/images/settings_desktop.png) |
+| Electricity — FY Summary | Electricity — Trends & Charts |
+|---|---|
+| ![Electricity Summary](docs/images/electricity_summary_desktop.png) | ![Electricity Charts](docs/images/electricity_charts_desktop.png) |
+
+| Australian Retirement Glossary | Settings & Data Management |
+|---|---|
+| ![Glossary](docs/images/glossary_desktop.png) | ![Settings](docs/images/settings_desktop.png) |
 
 ## Getting Started
 

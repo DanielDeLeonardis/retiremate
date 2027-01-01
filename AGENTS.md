@@ -11,7 +11,7 @@ This file defines the non-negotiable engineering standards, architectural bounda
 - **Framework:** Flutter / Dart (`sdk >= 3.13.1`).
 - **State Management:** Use **Riverpod** (`flutter_riverpod`) for dependency injection, asynchronous state, caching, and cross-module reactivity. Never introduce competing state-management libraries.
 - **Clean Layered Architecture:**
-  - `lib/core/` — Database (Drift), interfaces/ports, theme, l10n helpers, router, regulatory rates, help/glossary registry, adaptive shell, backup/restore.
+  - `lib/core/` — Database (Drift + modular per-domain `DomainBackupCodec` backup codecs & `AppSettingKeys`), interfaces/ports, shared file IO (`TabularFileGateway`), tabular parsers (`AuTabularParsers`), report exporters (`CsvReportExporter`, Unicode Roboto `PdfReportExporter`, pure-Dart `ExcelReportExporter`), `clockProvider`, reusable widgets (`AuDatePickerField`, `ConfirmDeleteDialog`, `HelpInfoButton`), theme, l10n helpers, router, regulatory rates, help/glossary registry, and adaptive shell. Never introduce cross-feature imports between sibling modules under `lib/features/` — promote shared services to `lib/core/`.
   - `lib/features/<module>/` — Organised internally into `data/`, `domain/`, `application/` (Riverpod providers/notifiers), and `presentation/` (widgets/screens).
   - Keep widgets thin: zero financial calculations, SQL queries, or ETL logic inside `Widget.build`.
 - **Target Platforms & Responsive UX:**
@@ -38,7 +38,7 @@ This file defines the non-negotiable engineering standards, architectural bounda
 
 ## 6. In-App Contextual Help & Authoritative Links
 - Every screen and complex domain term must provide inline `?` contextual help explaining terms in plain Australian English.
-- Register all glossary definitions and curated **HTTPS** links to reputable Australian Government and industry websites (ATO, Services Australia, MoneySmart/ASIC, ABS, RBA, ASFA, ASX, My Aged Care, Dept. of Health/Healthdirect, Compass/1800 ELDERHelp) centrally in `HelpContentProvider` — never scatter raw URLs inside widgets.
+- Register all glossary definitions and curated **HTTPS** links to reputable Australian Government and industry websites (ATO, Services Australia, MoneySmart/ASIC, ABS, RBA, ASFA, ASX, AER / energy.gov.au, My Aged Care, Dept. of Health/Healthdirect, Compass/1800 ELDERHelp) centrally in `HelpContentProvider` — never scatter raw URLs inside widgets.
 
 ## 7. Testing, Coverage & Static Analysis
 - **Test Coverage Gate:** Maintain **>= 90% automated line coverage** (`lcov`) across unit, Drift database/migration, Riverpod provider, widget, and integration tests. Run `tool/verify.ps1` (or `flutter analyze` + `flutter test --coverage` + `dart run tool/check_coverage.dart`) before completing any sub-phase.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/database/app_setting_keys.dart';
 import '../../../core/database/backup_file_gateway.dart';
 import '../../../core/database/database_providers.dart';
 import '../../../core/formatting/au_formatters.dart';
@@ -9,9 +10,11 @@ import '../../../core/help/help_providers.dart';
 import '../../../core/rates/regulatory_rates_providers.dart';
 import '../../../core/theme/theme_providers.dart';
 import '../../../core/time/clock_provider.dart';
+import '../../../core/widgets/au_date_picker_field.dart';
 import '../../../core/widgets/confirm_delete_dialog.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../electricity/application/electricity_providers.dart';
 import '../../income_expense/application/income_expense_providers.dart';
 import '../../time/application/time_providers.dart';
 
@@ -19,7 +22,7 @@ import '../../time/application/time_providers.dart';
 final lastBackupAtProvider = StreamProvider<DateTime?>((ref) {
   return ref
       .watch(appDatabaseProvider)
-      .watchSetting(IncomeExpenseSettingKeys.lastBackupAt)
+      .watchSetting(AppSettingKeys.lastBackupAt)
       .map((raw) => raw == null ? null : DateTime.tryParse(raw));
 });
 
@@ -144,7 +147,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     );
     if (saved) {
       await ref.read(appDatabaseProvider).setSetting(
-            IncomeExpenseSettingKeys.lastBackupAt,
+            AppSettingKeys.lastBackupAt,
             now.toIso8601String(),
             now: now,
           );
@@ -236,6 +239,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ref.watch(transactionDetailsProvider).valueOrNull?.length ?? 0;
     final snapshotsCount =
         ref.watch(longevityAssessmentsProvider).valueOrNull?.length ?? 0;
+    final electricityBillsCount =
+        ref.watch(electricityBillsWithPeriodsProvider).valueOrNull?.length ?? 0;
     final themeMode = ref.watch(themeModeProvider);
     final household = householdAsync.valueOrNull;
 
@@ -516,6 +521,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           l10n.settingsLocalDataSummary(
                             transactionsCount,
                             snapshotsCount,
+                            electricityBillsCount,
                           ),
                           key: const Key('settings_local_data_summary'),
                           style: Theme.of(context)
@@ -639,26 +645,11 @@ class _MemberDialogState extends ConsumerState<_MemberDialog> {
     super.dispose();
   }
 
-  Future<void> _pickDob() async {
-    final now = ref.read(clockProvider)();
-    final parsed = AuFormatters.tryParseDate(_dobCtrl.text);
-    final initial = parsed ?? DateTime(now.year - 62, 6, 15);
-    final picked = await showDatePicker(
-      context: context,
-      initialDate: initial.isAfter(now) ? now : initial,
-      firstDate: DateTime(1900),
-      lastDate: now,
-      locale: const Locale('en', 'AU'),
-    );
-    if (picked != null && mounted) {
-      setState(() => _dobCtrl.text = AuFormatters.formatDate(picked));
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isEdit = widget.existing != null;
+    final now = ref.read(clockProvider)();
     return AlertDialog(
       title: Text(isEdit ? l10n.settingsEditMember : l10n.settingsAddMember),
       content: SingleChildScrollView(
@@ -678,18 +669,15 @@ class _MemberDialogState extends ConsumerState<_MemberDialog> {
                     : null,
               ),
               const SizedBox(height: 12),
-              TextFormField(
-                key: const Key('member_dob_field'),
+              AuDatePickerField(
+                fieldKey: const Key('member_dob_field'),
+                pickerButtonKey: const Key('member_dob_picker_button'),
                 controller: _dobCtrl,
-                decoration: InputDecoration(
-                  labelText: l10n.settingsMemberDobLabel,
-                  suffixIcon: IconButton(
-                    key: const Key('member_dob_picker_button'),
-                    icon: const Icon(Icons.calendar_today_outlined),
-                    tooltip: l10n.settingsPickDobTooltip,
-                    onPressed: _pickDob,
-                  ),
-                ),
+                labelText: l10n.settingsMemberDobLabel,
+                initialFallbackDate: DateTime(now.year - 62, 6, 15),
+                firstDate: DateTime(1900),
+                lastDate: now,
+                pickerTooltip: l10n.settingsPickDobTooltip,
                 validator: (v) {
                   if (v == null || v.trim().isEmpty) {
                     return l10n.settingsValidationRequired;

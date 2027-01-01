@@ -7,6 +7,7 @@ import '../../../core/navigation/app_router.dart';
 import '../../../core/widgets/disclaimer_banner.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../electricity/application/electricity_providers.dart';
 import '../../income_expense/application/income_expense_providers.dart';
 
 /// Hub screen listing all 9 Phase 1 Money sub-modules, separating active
@@ -19,9 +20,11 @@ class MoneyHubScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final cashFlowAsync = ref.watch(currentFyCashFlowSummaryProvider);
+    final elecSummaryAsync = ref.watch(electricityHubSummaryProvider);
 
     final activeModules = [
       (
+        key: const Key('money_active_inc_exp_card'),
         icon: Icons.receipt_long_outlined,
         title: l10n.moneySubIncExp,
         helpId: 'sign_convention',
@@ -34,15 +37,23 @@ class MoneyHubScreen extends ConsumerWidget {
           orElse: () => l10n.dashboardOpenModule,
         ),
       ),
+      (
+        key: const Key('money_active_electricity_card'),
+        icon: Icons.bolt_outlined,
+        title: l10n.moneySubElectricity,
+        helpId: 'electricity_billing_and_solar',
+        route: AppRoutes.electricity,
+        liveSubtitle: elecSummaryAsync.maybeWhen(
+          data: (summary) => l10n.moneyElecLiveSummary(
+            summary.billCount,
+            AuFormatters.formatAud(summary.totalNetPaid),
+          ),
+          orElse: () => l10n.dashboardOpenModule,
+        ),
+      ),
     ];
 
     final upcomingModules = [
-      (
-        icon: Icons.bolt_outlined,
-        title: l10n.moneySubElectricity,
-        subPhase: '1.4',
-        helpId: 'sign_convention',
-      ),
       (
         icon: Icons.savings_outlined,
         title: l10n.moneySubSuper,
@@ -119,58 +130,76 @@ class MoneyHubScreen extends ConsumerWidget {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 10),
-                Wrap(
-                  spacing: 16,
-                  runSpacing: 16,
-                  children: [
-                    for (final m in activeModules)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 540),
-                        child: Card(
-                          key: const Key('money_active_inc_exp_card'),
-                          elevation: 1,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            side: BorderSide(
-                              color: scheme.primary.withValues(alpha: 0.4),
-                            ),
-                          ),
-                          child: ListTile(
-                            contentPadding: const EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            onTap: () => context.go(m.route),
-                            leading: CircleAvatar(
-                              backgroundColor: scheme.primaryContainer,
-                              foregroundColor: scheme.onPrimaryContainer,
-                              child: Icon(m.icon),
-                            ),
-                            title: Text(
-                              m.title,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium
-                                  ?.copyWith(fontWeight: FontWeight.w700),
-                            ),
-                            subtitle: Text(m.liveSubtitle),
-                            trailing: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                FilledButton.tonal(
-                                  onPressed: () => context.go(m.route),
-                                  child: Text(l10n.dashboardOpenModule),
-                                ),
-                                HelpInfoButton(
-                                  helpId: m.helpId,
-                                  termLabel: m.title,
-                                ),
-                              ],
-                            ),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    Widget buildActiveCard(int index) {
+                      final m = activeModules[index];
+                      return Card(
+                        key: m.key,
+                        elevation: 1,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          side: BorderSide(
+                            color: scheme.primary.withValues(alpha: 0.4),
                           ),
                         ),
-                      ),
-                  ],
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 8,
+                          ),
+                          onTap: () => context.go(m.route),
+                          leading: CircleAvatar(
+                            backgroundColor: scheme.primaryContainer,
+                            foregroundColor: scheme.onPrimaryContainer,
+                            child: Icon(m.icon),
+                          ),
+                          title: Text(
+                            m.title,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleMedium
+                                ?.copyWith(fontWeight: FontWeight.w700),
+                          ),
+                          subtitle: Text(m.liveSubtitle),
+                          trailing: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              FilledButton.tonal(
+                                onPressed: () => context.go(m.route),
+                                child: Text(l10n.dashboardOpenModule),
+                              ),
+                              HelpInfoButton(
+                                helpId: m.helpId,
+                                termLabel: m.title,
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }
+
+                    if (constraints.maxWidth >= 760) {
+                      return IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: buildActiveCard(0)),
+                            const SizedBox(width: 16),
+                            Expanded(child: buildActiveCard(1)),
+                          ],
+                        ),
+                      );
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        buildActiveCard(0),
+                        const SizedBox(height: 12),
+                        buildActiveCard(1),
+                      ],
+                    );
+                  },
                 ),
                 const SizedBox(height: 24),
                 Text(

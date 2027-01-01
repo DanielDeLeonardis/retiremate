@@ -1038,7 +1038,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String incExpTaxServiceCount(int count) {
-    return '$count txns';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count txns',
+      one: '1 txn',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -1656,8 +1662,397 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNoBackupYet => 'No JSON backup exported yet.';
 
   @override
-  String settingsLocalDataSummary(int transactions, int snapshots) {
-    return '$transactions transactions • $snapshots longevity snapshots';
+  String settingsLocalDataSummary(int transactions, int snapshots, int bills) {
+    String _temp0 = intl.Intl.pluralLogic(
+      transactions,
+      locale: localeName,
+      other: '$transactions transactions',
+      one: '1 transaction',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      snapshots,
+      locale: localeName,
+      other: '$snapshots longevity snapshots',
+      one: '1 longevity snapshot',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      bills,
+      locale: localeName,
+      other: '$bills electricity bills',
+      one: '1 electricity bill',
+    );
+    return '$_temp0 • $_temp1 • $_temp2';
+  }
+
+  @override
+  String moneyElecLiveSummary(int count, String net) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills',
+      one: '1 bill',
+      zero: 'No bills recorded yet',
+    );
+    return '$_temp0 • Net Cost: $net';
+  }
+
+  @override
+  String get elecTabBills => 'Bills';
+
+  @override
+  String get elecTabSummary => 'FY Summary';
+
+  @override
+  String get elecTabCharts => 'Trends & Charts';
+
+  @override
+  String get elecAddBill => 'Add Bill';
+
+  @override
+  String get elecEditBill => 'Edit Bill';
+
+  @override
+  String get elecDeleteBill => 'Delete Bill';
+
+  @override
+  String get elecBillSaved => 'Electricity bill saved.';
+
+  @override
+  String get elecBillDeleted => 'Electricity bill deleted.';
+
+  @override
+  String get elecImportXlsx => 'Import Expenses.xlsx';
+
+  @override
+  String get elecImportCsv => 'Import CSV';
+
+  @override
+  String elecImportResult(int imported, int read, int skipped) {
+    return 'Imported $imported of $read electricity bills ($skipped skipped).';
+  }
+
+  @override
+  String get elecNoBills =>
+      'No electricity bills recorded yet. Add a bill or import the Electricity worksheet from Expenses.xlsx.';
+
+  @override
+  String get elecNoSummaryData =>
+      'Add or import electricity bills to view the Australian Financial Year summary.';
+
+  @override
+  String get elecNoChartData =>
+      'Add or import electricity bills to view seasonal daily cost and solar offset trends.';
+
+  @override
+  String get elecKpiBills => 'Bills';
+
+  @override
+  String get elecKpiTotalDays => 'Total Days';
+
+  @override
+  String get elecKpiTotalCharges => 'Total Charges';
+
+  @override
+  String get elecKpiSolarExport => 'Solar Export';
+
+  @override
+  String get elecKpiNetPaid => 'Total Paid (Net)';
+
+  @override
+  String get elecKpiAvgPerDay => 'Avg Cost / Day';
+
+  @override
+  String get elecFilterAllYears => 'All Financial Years';
+
+  @override
+  String get elecFieldStartDate => 'Start Date (dd/MM/yyyy)';
+
+  @override
+  String get elecFieldEndDate => 'End Date (dd/MM/yyyy)';
+
+  @override
+  String get elecFieldRetailer => 'Retailer (optional)';
+
+  @override
+  String get elecFieldPlanName => 'Plan Name (optional)';
+
+  @override
+  String get elecFieldPeak => 'Peak Charge (\$)';
+
+  @override
+  String get elecFieldOffPeak => 'Off-Peak Charge (\$)';
+
+  @override
+  String get elecFieldShoulder => 'Shoulder Charge (\$, optional)';
+
+  @override
+  String get elecFieldDailySupply => 'Daily Supply Charge (\$)';
+
+  @override
+  String get elecFieldSolarExport => 'Solar Export Credit (-\$)';
+
+  @override
+  String get elecFieldBillRelief => 'Government Bill Relief (-\$)';
+
+  @override
+  String get elecFieldCreditNonBillable => 'Credit Non-Billable Period (-\$)';
+
+  @override
+  String get elecFieldReversedCharge => 'Reversed Charge (-\$)';
+
+  @override
+  String get elecFieldPeakKwh => 'Peak Usage (kWh, optional)';
+
+  @override
+  String get elecFieldOffPeakKwh => 'Off-Peak Usage (kWh, optional)';
+
+  @override
+  String get elecFieldShoulderKwh => 'Shoulder Usage (kWh, optional)';
+
+  @override
+  String get elecFieldSolarKwh => 'Solar Export (kWh, optional)';
+
+  @override
+  String get elecFieldNotes => 'Notes (optional)';
+
+  @override
+  String get elecSectionDatesMeta => 'Billing Period & Plan';
+
+  @override
+  String get elecSectionCharges => 'Charges (positive \$)';
+
+  @override
+  String get elecSectionCredits =>
+      'Solar & Credits (entered as negative or positive credit)';
+
+  @override
+  String get elecSectionUsageKwh => 'Optional Usage (kWh)';
+
+  @override
+  String get elecValidationEndBeforeStart =>
+      'End date must be on or after start date.';
+
+  @override
+  String get elecValidationInvalidNumber => 'Enter a valid number.';
+
+  @override
+  String get elecSplitPreviewTitle => 'Cross-30 June Pro-Rata Split Preview';
+
+  @override
+  String elecSplitPreviewSubtitle(int days, int count) {
+    return 'This $days-day bill spans multiple Australian Financial Years and will automatically split into $count linked segments reconciling to \$0.00 variance.';
+  }
+
+  @override
+  String elecSplitSegmentSummary(
+    String fyLabel,
+    String start,
+    String end,
+    int days,
+    String charges,
+    String net,
+  ) {
+    return '$fyLabel: $start – $end ($days days) • Charges $charges • Net $net';
+  }
+
+  @override
+  String elecSplitBadge(int count) {
+    return 'Split across $count FYs';
+  }
+
+  @override
+  String elecLiveTotalsSummary(
+    int days,
+    String charges,
+    String afterSolar,
+    String net,
+    String perDay,
+  ) {
+    return '$days days • Charges $charges • After Solar $afterSolar • Net $net ($perDay/day)';
+  }
+
+  @override
+  String get elecColStartDate => 'Start Date';
+
+  @override
+  String get elecColEndDate => 'End Date';
+
+  @override
+  String get elecColPlan => 'Retailer / Plan';
+
+  @override
+  String get elecColUsage => 'Usage (kWh)';
+
+  @override
+  String get elecColTaxYear => 'Tax Year';
+
+  @override
+  String get elecColDays => 'Total Days';
+
+  @override
+  String get elecColPeak => 'Peak';
+
+  @override
+  String get elecColOffPeak => 'Off-Peak';
+
+  @override
+  String get elecColShoulder => 'Shoulder';
+
+  @override
+  String get elecColDailySupply => 'Daily Supply';
+
+  @override
+  String get elecColTotalCharges => 'Total Charges';
+
+  @override
+  String get elecColSolarExport => 'Solar Export';
+
+  @override
+  String get elecColAfterSolar => 'After Solar';
+
+  @override
+  String get elecColBillRelief => 'Bill Relief';
+
+  @override
+  String get elecColCreditNonBillable => 'Non-Billable Credit';
+
+  @override
+  String get elecColReversedCharge => 'Reversed Charge';
+
+  @override
+  String get elecColTotalPaid => 'Total Paid';
+
+  @override
+  String get elecColAvgCostPerDay => 'Avg Cost/Day';
+
+  @override
+  String get elecColAvgChargePerDay => 'Avg Charge/Day';
+
+  @override
+  String get elecColAvgAfterSolarPerDay => 'Avg After Solar/Day';
+
+  @override
+  String get elecColAvgSolarPerDay => 'Avg Solar/Day';
+
+  @override
+  String get elecSummaryTitle =>
+      'Electricity Summary by Australian Financial Year';
+
+  @override
+  String get elecSummaryTotalResult => 'Total Result';
+
+  @override
+  String get elecExportSubtitle =>
+      'Grouped by Australian Financial Year (1 July – 30 June)';
+
+  @override
+  String get elecChartDailyTitle =>
+      'Seasonal Daily Charges, Solar Offset & Net Cost (\$/day)';
+
+  @override
+  String get elecChartDailySubtitle =>
+      'Compare daily grid charges, solar export credits, and net daily cost across billing periods.';
+
+  @override
+  String get elecChartFyTitle =>
+      'Annual Electricity Cost Breakdown by Financial Year (\$)';
+
+  @override
+  String get elecChartFySubtitle =>
+      'Total grid charges vs solar export offset and net amount paid per Australian Financial Year.';
+
+  @override
+  String get elecLegendChargesDay => 'Charges / day';
+
+  @override
+  String get elecLegendAfterSolarDay => 'After Solar / day';
+
+  @override
+  String get elecLegendNetDay => 'Net Cost / day';
+
+  @override
+  String get elecLegendSolarDay => 'Solar Export / day';
+
+  @override
+  String get elecLegendTotalCharges => 'Total Charges';
+
+  @override
+  String get elecLegendSolarOffset => 'Solar Offset';
+
+  @override
+  String get elecLegendNetPaid => 'Net Paid';
+
+  @override
+  String elecUsageBadge(String usage, String solar) {
+    return '$usage kWh used • $solar kWh exported';
+  }
+
+  @override
+  String dashboardRatesStaleHint(int year) {
+    return 'Bundled rates may need updating for $year.';
+  }
+
+  @override
+  String get timeBmiApplied => 'BMI Applied';
+
+  @override
+  String get incExpRefSectionServicesChip => 'Services';
+
+  @override
+  String get incExpFilterSearchHintShort => 'Search...';
+
+  @override
+  String get elecValidationNonNegative => 'Enter 0 or a positive number.';
+
+  @override
+  String get elecCreditsHelper =>
+      'Credits may be entered as positive or negative values; RetireMate stores them as negative offsets.';
+
+  @override
+  String get elecOverlapWarningTitle => 'Overlapping billing period detected';
+
+  @override
+  String elecOverlapWarningBody(String start, String end) {
+    return 'Overlaps existing bill $start – $end. Saving will include both periods in FY totals.';
+  }
+
+  @override
+  String elecFyShortLabel(int year) {
+    return 'FY $year';
+  }
+
+  @override
+  String elecChartTooltipPerDay(String series, String amount) {
+    return '$series: $amount/day';
+  }
+
+  @override
+  String get elecSearchHint => 'Search retailer, plan, or notes...';
+
+  @override
+  String get elecSortLabel => 'Sort by';
+
+  @override
+  String get elecSortDateDesc => 'Date (Newest first)';
+
+  @override
+  String get elecSortDateAsc => 'Date (Oldest first)';
+
+  @override
+  String get elecSortPaidDesc => 'Total Paid (Highest)';
+
+  @override
+  String get elecSortPaidAsc => 'Total Paid (Lowest)';
+
+  @override
+  String get elecSortAvgDayDesc => 'Avg Cost / Day (Highest)';
+
+  @override
+  String get elecSortChargesDesc => 'Total Charges (Highest)';
+
+  @override
+  String elecNotesTooltip(String notes) {
+    return 'Bill notes: $notes';
   }
 }
 
@@ -2694,7 +3089,13 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
 
   @override
   String incExpTaxServiceCount(int count) {
-    return '$count txns';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count txns',
+      one: '1 txn',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -3312,7 +3713,396 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settingsNoBackupYet => 'No JSON backup exported yet.';
 
   @override
-  String settingsLocalDataSummary(int transactions, int snapshots) {
-    return '$transactions transactions • $snapshots longevity snapshots';
+  String settingsLocalDataSummary(int transactions, int snapshots, int bills) {
+    String _temp0 = intl.Intl.pluralLogic(
+      transactions,
+      locale: localeName,
+      other: '$transactions transactions',
+      one: '1 transaction',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      snapshots,
+      locale: localeName,
+      other: '$snapshots longevity snapshots',
+      one: '1 longevity snapshot',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      bills,
+      locale: localeName,
+      other: '$bills electricity bills',
+      one: '1 electricity bill',
+    );
+    return '$_temp0 • $_temp1 • $_temp2';
+  }
+
+  @override
+  String moneyElecLiveSummary(int count, String net) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills',
+      one: '1 bill',
+      zero: 'No bills recorded yet',
+    );
+    return '$_temp0 • Net Cost: $net';
+  }
+
+  @override
+  String get elecTabBills => 'Bills';
+
+  @override
+  String get elecTabSummary => 'FY Summary';
+
+  @override
+  String get elecTabCharts => 'Trends & Charts';
+
+  @override
+  String get elecAddBill => 'Add Bill';
+
+  @override
+  String get elecEditBill => 'Edit Bill';
+
+  @override
+  String get elecDeleteBill => 'Delete Bill';
+
+  @override
+  String get elecBillSaved => 'Electricity bill saved.';
+
+  @override
+  String get elecBillDeleted => 'Electricity bill deleted.';
+
+  @override
+  String get elecImportXlsx => 'Import Expenses.xlsx';
+
+  @override
+  String get elecImportCsv => 'Import CSV';
+
+  @override
+  String elecImportResult(int imported, int read, int skipped) {
+    return 'Imported $imported of $read electricity bills ($skipped skipped).';
+  }
+
+  @override
+  String get elecNoBills =>
+      'No electricity bills recorded yet. Add a bill or import the Electricity worksheet from Expenses.xlsx.';
+
+  @override
+  String get elecNoSummaryData =>
+      'Add or import electricity bills to view the Australian Financial Year summary.';
+
+  @override
+  String get elecNoChartData =>
+      'Add or import electricity bills to view seasonal daily cost and solar offset trends.';
+
+  @override
+  String get elecKpiBills => 'Bills';
+
+  @override
+  String get elecKpiTotalDays => 'Total Days';
+
+  @override
+  String get elecKpiTotalCharges => 'Total Charges';
+
+  @override
+  String get elecKpiSolarExport => 'Solar Export';
+
+  @override
+  String get elecKpiNetPaid => 'Total Paid (Net)';
+
+  @override
+  String get elecKpiAvgPerDay => 'Avg Cost / Day';
+
+  @override
+  String get elecFilterAllYears => 'All Financial Years';
+
+  @override
+  String get elecFieldStartDate => 'Start Date (dd/MM/yyyy)';
+
+  @override
+  String get elecFieldEndDate => 'End Date (dd/MM/yyyy)';
+
+  @override
+  String get elecFieldRetailer => 'Retailer (optional)';
+
+  @override
+  String get elecFieldPlanName => 'Plan Name (optional)';
+
+  @override
+  String get elecFieldPeak => 'Peak Charge (\$)';
+
+  @override
+  String get elecFieldOffPeak => 'Off-Peak Charge (\$)';
+
+  @override
+  String get elecFieldShoulder => 'Shoulder Charge (\$, optional)';
+
+  @override
+  String get elecFieldDailySupply => 'Daily Supply Charge (\$)';
+
+  @override
+  String get elecFieldSolarExport => 'Solar Export Credit (-\$)';
+
+  @override
+  String get elecFieldBillRelief => 'Government Bill Relief (-\$)';
+
+  @override
+  String get elecFieldCreditNonBillable => 'Credit Non-Billable Period (-\$)';
+
+  @override
+  String get elecFieldReversedCharge => 'Reversed Charge (-\$)';
+
+  @override
+  String get elecFieldPeakKwh => 'Peak Usage (kWh, optional)';
+
+  @override
+  String get elecFieldOffPeakKwh => 'Off-Peak Usage (kWh, optional)';
+
+  @override
+  String get elecFieldShoulderKwh => 'Shoulder Usage (kWh, optional)';
+
+  @override
+  String get elecFieldSolarKwh => 'Solar Export (kWh, optional)';
+
+  @override
+  String get elecFieldNotes => 'Notes (optional)';
+
+  @override
+  String get elecSectionDatesMeta => 'Billing Period & Plan';
+
+  @override
+  String get elecSectionCharges => 'Charges (positive \$)';
+
+  @override
+  String get elecSectionCredits =>
+      'Solar & Credits (entered as negative or positive credit)';
+
+  @override
+  String get elecSectionUsageKwh => 'Optional Usage (kWh)';
+
+  @override
+  String get elecValidationEndBeforeStart =>
+      'End date must be on or after start date.';
+
+  @override
+  String get elecValidationInvalidNumber => 'Enter a valid number.';
+
+  @override
+  String get elecSplitPreviewTitle => 'Cross-30 June Pro-Rata Split Preview';
+
+  @override
+  String elecSplitPreviewSubtitle(int days, int count) {
+    return 'This $days-day bill spans multiple Australian Financial Years and will automatically split into $count linked segments reconciling to \$0.00 variance.';
+  }
+
+  @override
+  String elecSplitSegmentSummary(
+    String fyLabel,
+    String start,
+    String end,
+    int days,
+    String charges,
+    String net,
+  ) {
+    return '$fyLabel: $start – $end ($days days) • Charges $charges • Net $net';
+  }
+
+  @override
+  String elecSplitBadge(int count) {
+    return 'Split across $count FYs';
+  }
+
+  @override
+  String elecLiveTotalsSummary(
+    int days,
+    String charges,
+    String afterSolar,
+    String net,
+    String perDay,
+  ) {
+    return '$days days • Charges $charges • After Solar $afterSolar • Net $net ($perDay/day)';
+  }
+
+  @override
+  String get elecColStartDate => 'Start Date';
+
+  @override
+  String get elecColEndDate => 'End Date';
+
+  @override
+  String get elecColPlan => 'Retailer / Plan';
+
+  @override
+  String get elecColUsage => 'Usage (kWh)';
+
+  @override
+  String get elecColTaxYear => 'Tax Year';
+
+  @override
+  String get elecColDays => 'Total Days';
+
+  @override
+  String get elecColPeak => 'Peak';
+
+  @override
+  String get elecColOffPeak => 'Off-Peak';
+
+  @override
+  String get elecColShoulder => 'Shoulder';
+
+  @override
+  String get elecColDailySupply => 'Daily Supply';
+
+  @override
+  String get elecColTotalCharges => 'Total Charges';
+
+  @override
+  String get elecColSolarExport => 'Solar Export';
+
+  @override
+  String get elecColAfterSolar => 'After Solar';
+
+  @override
+  String get elecColBillRelief => 'Bill Relief';
+
+  @override
+  String get elecColCreditNonBillable => 'Non-Billable Credit';
+
+  @override
+  String get elecColReversedCharge => 'Reversed Charge';
+
+  @override
+  String get elecColTotalPaid => 'Total Paid';
+
+  @override
+  String get elecColAvgCostPerDay => 'Avg Cost/Day';
+
+  @override
+  String get elecColAvgChargePerDay => 'Avg Charge/Day';
+
+  @override
+  String get elecColAvgAfterSolarPerDay => 'Avg After Solar/Day';
+
+  @override
+  String get elecColAvgSolarPerDay => 'Avg Solar/Day';
+
+  @override
+  String get elecSummaryTitle =>
+      'Electricity Summary by Australian Financial Year';
+
+  @override
+  String get elecSummaryTotalResult => 'Total Result';
+
+  @override
+  String get elecExportSubtitle =>
+      'Grouped by Australian Financial Year (1 July – 30 June)';
+
+  @override
+  String get elecChartDailyTitle =>
+      'Seasonal Daily Charges, Solar Offset & Net Cost (\$/day)';
+
+  @override
+  String get elecChartDailySubtitle =>
+      'Compare daily grid charges, solar export credits, and net daily cost across billing periods.';
+
+  @override
+  String get elecChartFyTitle =>
+      'Annual Electricity Cost Breakdown by Financial Year (\$)';
+
+  @override
+  String get elecChartFySubtitle =>
+      'Total grid charges vs solar export offset and net amount paid per Australian Financial Year.';
+
+  @override
+  String get elecLegendChargesDay => 'Charges / day';
+
+  @override
+  String get elecLegendAfterSolarDay => 'After Solar / day';
+
+  @override
+  String get elecLegendNetDay => 'Net Cost / day';
+
+  @override
+  String get elecLegendSolarDay => 'Solar Export / day';
+
+  @override
+  String get elecLegendTotalCharges => 'Total Charges';
+
+  @override
+  String get elecLegendSolarOffset => 'Solar Offset';
+
+  @override
+  String get elecLegendNetPaid => 'Net Paid';
+
+  @override
+  String elecUsageBadge(String usage, String solar) {
+    return '$usage kWh used • $solar kWh exported';
+  }
+
+  @override
+  String dashboardRatesStaleHint(int year) {
+    return 'Bundled rates may need updating for $year.';
+  }
+
+  @override
+  String get timeBmiApplied => 'BMI Applied';
+
+  @override
+  String get incExpRefSectionServicesChip => 'Services';
+
+  @override
+  String get incExpFilterSearchHintShort => 'Search...';
+
+  @override
+  String get elecValidationNonNegative => 'Enter 0 or a positive number.';
+
+  @override
+  String get elecCreditsHelper =>
+      'Credits may be entered as positive or negative values; RetireMate stores them as negative offsets.';
+
+  @override
+  String get elecOverlapWarningTitle => 'Overlapping billing period detected';
+
+  @override
+  String elecOverlapWarningBody(String start, String end) {
+    return 'Overlaps existing bill $start – $end. Saving will include both periods in FY totals.';
+  }
+
+  @override
+  String elecFyShortLabel(int year) {
+    return 'FY $year';
+  }
+
+  @override
+  String elecChartTooltipPerDay(String series, String amount) {
+    return '$series: $amount/day';
+  }
+
+  @override
+  String get elecSearchHint => 'Search retailer, plan, or notes...';
+
+  @override
+  String get elecSortLabel => 'Sort by';
+
+  @override
+  String get elecSortDateDesc => 'Date (Newest first)';
+
+  @override
+  String get elecSortDateAsc => 'Date (Oldest first)';
+
+  @override
+  String get elecSortPaidDesc => 'Total Paid (Highest)';
+
+  @override
+  String get elecSortPaidAsc => 'Total Paid (Lowest)';
+
+  @override
+  String get elecSortAvgDayDesc => 'Avg Cost / Day (Highest)';
+
+  @override
+  String get elecSortChargesDesc => 'Total Charges (Highest)';
+
+  @override
+  String elecNotesTooltip(String notes) {
+    return 'Bill notes: $notes';
   }
 }

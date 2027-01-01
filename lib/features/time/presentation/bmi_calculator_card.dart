@@ -13,12 +13,14 @@ class BmiCalculatorCard extends StatefulWidget {
     super.key,
     required this.heightCm,
     required this.weightKg,
+    this.appliedOptionKey,
     required this.onMeasurementsChanged,
     required this.onApplyBmiOption,
   });
 
   final double heightCm;
   final double weightKg;
+  final String? appliedOptionKey;
   final void Function({double? heightCm, double? weightKg})
       onMeasurementsChanged;
   final ValueChanged<String> onApplyBmiOption;
@@ -82,6 +84,9 @@ class _BmiCalculatorCardState extends State<BmiCalculatorCard> {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final result = _currentResult();
+    final isApplied = result != null &&
+        widget.appliedOptionKey != null &&
+        result.optionKey == widget.appliedOptionKey;
     final categoryLabel = result == null
         ? null
         : TimeL10nHelpers.optionLabel(l10n, 'bmi', result.optionKey);
@@ -177,8 +182,13 @@ class _BmiCalculatorCardState extends State<BmiCalculatorCard> {
                               ),
                             );
                         },
-                  icon: const Icon(Icons.check, size: 18),
-                  label: Text(l10n.timeBmiApplyButton),
+                  icon: Icon(
+                    isApplied ? Icons.check_circle : Icons.check,
+                    size: 18,
+                  ),
+                  label: Text(
+                    isApplied ? l10n.timeBmiApplied : l10n.timeBmiApplyButton,
+                  ),
                 ),
                 if (result != null)
                   Column(

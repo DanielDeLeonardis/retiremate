@@ -84,7 +84,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 | **1.1** | Governance, Tooling & Core Foundation | **Completed** *(Schema v1)* | `NFR-TECH-*`, `NFR-PLAT-*`, `NFR-DATA-*`, `NFR-API-*`, `NFR-L10N-*`, `NFR-TEST-*`, `NFR-DOC-*`, `NFR-LIC-01`, `NFR-DEV-01`, `NFR-HELP-*` | `SC-12`, `SC-13`, `SC-14`, `SC-15`, `SC-16`, `SC-17` |
 | **1.2** | Time Module | **Completed** *(Schemas v2–v3)* | `FR-TIME-01` – `FR-TIME-03` | `SC-01` |
 | **1.3** | Income & Expense Tracker + Bank ETL | **Completed** *(Schemas v4–v5 + Pass 2)* | `FR-REV-01` – `FR-REV-06` | `SC-04`, `SC-05` |
-| **1.4** | Electricity Usage & Expense Tracker | Planned *(Schema v6)* | `FR-ELC-01` – `FR-ELC-02` | `SC-11` |
+| **1.4** | Electricity Usage & Expense Tracker | **Completed** *(Schema v6 + Pass 3)* | `FR-ELC-01` – `FR-ELC-02` | `SC-11` |
 | **1.5** | Superannuation Tracker | Planned *(Schema v7)* | `FR-SUP-01` – `FR-SUP-03` | `SC-02` |
 | **1.6** | Share Tracker | Planned *(Schema v8)* | `FR-SHR-01` – `FR-SHR-04` | `SC-03` |
 | **1.7** | Budget Tracker | Planned *(Schema v9)* | `FR-BUD-01` – `FR-BUD-04` | `SC-06` |
@@ -92,11 +92,11 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 | **1.9** | Retrenchment & Pension Calculators | Planned *(Schema v11)* | `FR-RET-01`, `FR-PEN-01` – `FR-PEN-02` | `SC-08`, `SC-09` |
 | **1.10** | Cash Flow Simulator (FIRE) | Planned *(Schema v12)* | `FR-CFS-01` – `FR-CFS-04` | `SC-10` |
 | **1.11** | Phase 1 Hardening & Release `v1.0.0` | Planned | All Phase 1 `FR-*` & `NFR-*` | `SC-01` – `SC-17` |
-| **2.1** | Shared Holistic Primitives & Health Module | Planned *(Schema v13)* | `FR-HLT-01` – `FR-HLT-05` | `SC-18` (Health) |
+| **2.1** | Shared Holistic Primitives & Health Module | Planned *(Schema v13)* | `FR-HLT-01` – `FR-HLT-06` | `SC-18` (Health), `SC-19` (Weight) |
 | **2.2** | Happiness & Fulfilment Module | Planned *(Schema v14)* | `FR-HAP-01` – `FR-HAP-03` | `SC-18` (Happiness) |
 | **2.3** | Travel & Home Modules | Planned *(Schema v15)* | `FR-TRV-01` – `FR-TRV-03`, `FR-HOM-01` – `FR-HOM-03` | `SC-18` (Travel & Home) |
 | **2.4** | Other Module (10 Tough Decisions) | Planned *(Schema v16)* | `FR-OTH-01` – `FR-OTH-10` | `SC-18` (Tough Decisions) |
-| **2.5** | Phase 2 Hardening & Release `v2.0.0` | Planned | All Phase 1 + Phase 2 `FR-*` & `NFR-*` | `SC-01` – `SC-18` |
+| **2.5** | Phase 2 Hardening & Release `v2.0.0` | Planned | All Phase 1 + Phase 2 `FR-*` & `NFR-*` | `SC-01` – `SC-19` |
 
 ---
 
@@ -120,10 +120,11 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 3. **Core Database & Backup Engine (Drift):**
    - Unified Drift connection factory (`drift_flutter`): native SQLite on Windows/Linux/macOS/Android/iOS, and **SQLite WASM (`IndexedDB`/`OPFS`)** on Web.
    - Enable `PRAGMA foreign_keys = ON` on open; implement schema version 1 with core tables (`household_profiles`, `members`, `regulatory_rate_tables`, `regulatory_rate_values`, `app_settings`).
-   - Cross-platform local JSON backup & restore service (`DatabaseBackupService` + `BackupFileGateway`).
-4. **Core Interfaces & Regulatory Rates Registry:**
+   - Cross-platform local JSON backup & restore service (`DatabaseBackupService` orchestrated over modular per-domain `DomainBackupCodec` classes + `BackupFileGateway`).
+4. **Core Interfaces, Shared Services & Regulatory Rates Registry:**
    - Abstract interfaces: `BankStatementParser`, `LegacySpreadsheetImporter`, `MarketPriceProvider`, `RegulatoryRatesProvider`, `HelpContentProvider`, `ReportExporter`.
-   - `BundledRegulatoryRatesProvider` loading versioned Australian statutory tables (ABS, ATO, Services Australia, RBA, ASFA) with effective-date lookup.
+   - Shared `lib/core/` services reused across all features: `TabularFileGateway`, `AuTabularParsers`, `reportExportersProvider` (with embedded Apache-2.0 Roboto TrueType Unicode fonts in `PdfReportExporter`), `AppSettingKeys`, `clockProvider`, and `AuDatePickerField`.
+   - `BundledRegulatoryRatesProvider` loading versioned Australian statutory tables (`11` tables across ABS, ATO, Services Australia, RBA, ASFA effective through `2027`) with effective-date lookup and Dashboard staleness check.
 5. **Adaptive Navigation Shell & l10n:**
    - Configure `l10n.yaml` + `lib/l10n/app_en_AU.arb` (`dd/MM/yyyy`, AUD currency helpers).
    - Responsive scaffold (BottomNavigationBar on Compact, NavigationRail on Medium/Expanded) hosting Dashboard (with live Current FY cash flow & horizon cards), Time, Money (Available vs Upcoming sub-modules), Glossary/Help, and Settings (Profile, Members, Appearance Light/Dark/System theme, Backup/Restore, Regulatory Rates).
@@ -197,7 +198,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - **Reference & Rules:** Searchable, sortable CRUD for Services, Accounts (including **Closed** toggle & **Show closed accounts** filter), Suppliers, Providers, Drop Rules (Add/Edit/Delete), Mapping Rules (Add/Edit/Delete), and Split Rules (Add/Edit/Reorder/Delete); live transaction counts, delete protection (`ReferenceInUseException`), inline duplicate validation, and atomic multi-item **Merge**.
    - **Statement Import & Review Workspace:** Clear 3-step NAB workflow separated from one-off Legacy imports, `AuDatePickerField` period pickers, virtualised review table backed by `stagedReviewViewDataProvider`, EOM balances strip, inline staged-row edit, quick rule creation, **Re-Run**, **Discard Period**, and confirmed **Commit Period**.
    - **Transactions Ledger:** Virtualised spreadsheet-style grid (`Date Paid`, `Date Issued`, `Date Applied`, `YYYYMM`, `Tax Year`, `Account`, `Supplier`, `Provider`, `Service` + tag badges, `Ref #`, `Description`, `Amount`), search, multi-month selector, service/account/tag filters, persisted single & multi-field **Sort**, full row detail dialog, `AuDatePickerField` date pickers, confirmed delete, **Bulk Move to Another Service**, and **Copy Transactions from Previous Period**.
-   - **Summaries & Tax:** Frozen-column pivot tables with viewport-pinned horizontal scrollbars for `Month Summary` (`Service × YYYYMM`) and `Account Summary` (`Account × YYYYMM`) with Month Start/End + Current FY/Calendar Year toggle; `Financial Year Summary` (`Service × AU FY`) with multi-FY selector (default latest 6); and **Tax Report** (**Investment** vs **Non-Investment** sections, selectable service summary filter chips with filtered subtotals, `Amount` visible before `Ref #`/`Description`, single & multi-field sort, and WinAnsi-safe CSV/PDF/Excel exports via `ReportExporter`).
+   - **Summaries & Tax:** Frozen-column pivot tables with viewport-pinned horizontal scrollbars for `Month Summary` (`Service × YYYYMM`) and `Account Summary` (`Account × YYYYMM`) with Month Start/End + Current FY/Calendar Year toggle; `Financial Year Summary` (`Service × AU FY`) with multi-FY selector (default latest 6); and **Tax Report** (**Investment** vs **Non-Investment** sections, selectable service summary filter chips with filtered subtotals, `Amount` visible before `Ref #`/`Description`, single & multi-field sort, hover tooltips, and CSV / Unicode Roboto PDF / pure-Dart Excel exports via `ReportExporter`).
    - Contextual `?` help + ATO/MoneySmart links + User Guide & living screenshots.
 
 #### Sub-Phase 1.3 Success Criteria
@@ -221,18 +222,18 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - `electricity_bills` (parent bill totals, optional retailer/plan, optional kWh fields) and `electricity_bill_periods` (single or pro-rata split segments per AU Financial Year).
 2. **Domain & Importer:**
    - Automatic calculation of `Days`, `Tax Year`, `Total Charges`, `Total Charge After Solar Export`, `Total Paid (Net)`, and all 4 daily averages.
-   - Automated **cross-30 June pro-rata splitter** ensuring `sum(split segments) == original bill total` to `$0.00` (with penny-remainder handling on the second segment).
-   - Importer for `Expenses.xlsx` (`Electricity` worksheet).
+   - Automated **cross-30 June pro-rata splitter** ensuring `sum(split segments) == original bill total` to `$0.00` (with penny-remainder handling on the final segment), plus overlapping billing period detection (`datesOverlap` / `findOverlappingBills`).
+   - Atomic batch importer (`LegacyElectricityImporter`) for `Expenses.xlsx` (`Electricity` worksheet, including legacy `"Bill Releif"` spelling) and CSV with idempotent duplicate skipping and overlap issue warnings.
 3. **UI, Charts, Help & Docs:**
-   - Electricity Bills ledger + Add/Edit form with live cross-FY split preview.
-   - `Electricity Summary` table grouped by AU FY + Grand Total row (matching all 11 columns of `Electricity Summary`).
-   - Seasonal daily cost & solar export offset trend charts (`fl_chart`).
-   - Contextual `?` help + Australian energy/solar tariff links + User Guide & screenshots.
+   - Electricity Bills tabular grid with frozen left columns (`Actions`, `Start Date`, `End Date`), promoted headline totals (`Total Paid`, `Avg Cost/Day`), dynamic hiding of all-zero optional credit columns, sorting, retailer/plan/notes search, bill-note tooltips, and Add/Edit dialog with non-negative charge/kWh validation, overlap warning banner, and live cross-FY split preview.
+   - `Electricity Summary` table with frozen `Tax Year` column grouped by AU FY + Grand Total row and full legacy-parity CSV / Unicode PDF / Excel exports.
+   - Seasonal daily cost & solar export offset proportional chronological line chart (with negative AUD Y-axis formatting & single-period guard) and annual FY breakdown bar chart (supporting negative net-credit FYs) (`fl_chart`).
+   - Contextual `?` help + Australian energy/solar tariff links (AER Energy Made Easy & energy.gov.au) + User Guide & living screenshots.
 
 #### Sub-Phase 1.4 Success Criteria
-- [ ] Importing `Expenses.xlsx` (`Electricity` tab) reproduces all per-row totals/averages and `Electricity Summary` FY totals within `<= $0.01`.
-- [ ] Entering a bill spanning 30 June automatically creates two linked FY segments reconciling to exact `$0.00` variance.
-- [ ] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
+- [x] Importing `Expenses.xlsx` (`Electricity` tab) reproduces all per-row totals/averages and `Electricity Summary` FY totals within `<= $0.01`.
+- [x] Entering a bill spanning 30 June automatically creates two linked FY segments reconciling to exact `$0.00` variance.
+- [x] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
 
 ---
 
@@ -458,25 +459,32 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 ### Sub-Phase 2.1: Shared Holistic Primitives & Health Module
 
-**Goal:** Build reusable checklist/action-plan/preference-register primitives for all Phase 2 modules and deliver the complete **Health Module** focused on extending healthspan and minimising late-life frailty.  
+**Goal:** Build reusable checklist/action-plan/preference-register primitives for all Phase 2 modules and deliver the complete **Health Module** focused on extending healthspan, tracking longitudinal weight & biometrics, and minimising late-life frailty.  
 **Dependencies:** Sub-Phase 1.11.  
-**Requirements:** `FR-HLT-01` – `FR-HLT-05`.
+**Requirements:** `FR-HLT-01` – `FR-HLT-06`.
 
 #### Key Deliverables
 1. **Shared Phase 2 Infrastructure & Schema (Migration v13):**
    - Reusable Drift tables & UI widgets for checklists, phased action plans, reminders, and preference/document registers.
-   - Health tables: `health_metrics`, `health_logs`, `medications`, `health_screenings`, `health_policies`.
+   - Health tables: `weight_entries` (`UNIQUE(member_id, recorded_date)`), `health_metrics`, `health_logs`, `medications`, `health_screenings`, `health_policies`.
 2. **Health Features:**
+   - **Weight Tracker (`FR-HLT-06`, based on `Weight 2.xlsx`):**
+     - Virtualised daily **Weight Log** (`3,500+` rows) with Add/Edit/Delete CRUD (`en_AU` date picker), live BMI derivation, optional Target Weight / Healthy BMI band, and idempotent `LegacySpreadsheetImporter` for `Weight 2.xlsx` (`Data` tab) & CSV (skipping blank days cleanly).
+     - **Weight Trend Graph** (`fl_chart`) with toggleable **Linear**, **Logarithmic**, and **Rolling Moving Average** (`7d`/`30d`) trendlines and Healthy BMI band overlay.
+     - **Statistics Summary** computing `Max`, `Min`, `Mean`, `Sample Std Dev`, `Range Difference`, `Median`, `Mode`, `Row Count`, adherence `%`, net change, and Monthly/FY summaries with CSV/PDF/Excel export.
+     - **Weight Frequency Histogram & Count Pivot** (`0.1 kg` exact parity + `0.5 kg` / `1.0 kg` bin selector, `%` & cumulative `%`, Mean/Median/Mode markers) with CSV/PDF/Excel export.
+     - **Date Range Filters** (`en_AU` Start/End pickers + `1M`/`3M`/`6M`/`1Y`/`3Y`/`5Y`/`FYTD`/`All`/`Custom` presets) supplied on **every** Weight screen, dynamically recalculating all tables, statistics, trendlines, and histograms.
    - **Lifestyle Pillars:** Diet, Exercise (strength/cardio/mobility for frailty prevention), Intermittent Fasting logs, Cellular Stress / Hormesis practices.
    - **Medicines & Supplements:** Dosage, schedule, prescriber, renewal reminders, allergies.
    - **Risk Factors Dashboard:** Longitudinal logging & trend charts for blood pressure, cholesterol, weight/BMI, blood glucose/HbA1c, inflammation, microbiome notes, smoking, hearing, hormones, mental health, and sleep.
    - **Australian Screening & Testing Calendar:** Reminders & result logs for blood pressure, blood sugar, bowel cancer (NBCSP), breast/prostate/skin checks, DEXA bone density, vision, dental, hearing, vaccinations.
    - **Private Health Insurance Manager:** Hospital/Extras tiers, excess, Australian Government Rebate tier, Lifetime Health Cover status, extras claim tracker; cost link to Budget Tracker.
-   - **Time Module Sync:** Opt-in sync pushing relevant lifestyle/risk factors to the Time Module's longevity calculator.
+   - **Time Module Sync:** Opt-in sync pushing relevant lifestyle/risk factors (including latest weight/BMI) to the Time Module's longevity calculator.
 3. **Help & Docs:** Contextual `?` help + Dept. of Health / Healthdirect HTTPS links + User Guide & screenshots.
 
 #### Sub-Phase 2.1 Success Criteria
-- [ ] All 5 Health areas persist cleanly in 3NF SQLite and display longitudinal trend charts for risk factors.
+- [ ] All 6 Health areas (`FR-HLT-01` – `FR-HLT-06`) persist cleanly in 3NF SQLite and display longitudinal trend charts for risk factors.
+- [ ] Weight Tracker imports `Weight 2.xlsx` (`Data` tab) idempotently skipping blank rows, matches `Stats` (`Max`, `Min`, `Mean`, `Std Dev`, `Range`, `Median`, `Mode`, `Row Count`) within `<= 0.05 kg` and `Weight Count Pivot` exact counts, plots Linear/Logarithmic/Moving-Average trendlines & Weight Frequency histogram, and dynamically filters all screens by Date Range (`SC-19`).
 - [ ] Screening reminders surface overdue/upcoming Australian tests accurately.
 - [ ] Opt-in sync updates Time Module longevity calculator inputs cleanly; Health Insurance cost links cleanly to Budget.
 - [ ] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
@@ -580,6 +588,6 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - Finalise `docs/user_guide.md`, `README.md`, and `CHANGELOG.md` for **`v2.0.0`**.
 
 #### Sub-Phase 2.5 Success Criteria
-- [ ] All acceptance gates (`SC-01` through `SC-18`) pass and are verified.
+- [ ] All acceptance gates (`SC-01` through `SC-19`) pass and are verified.
 - [ ] Overall test coverage >= 90% (`lcov`), 0 analyzer errors/warnings, and full schema migration v1 → v16 passes.
 - [ ] Complete `docs/user_guide.md`, `README.md`, `CHANGELOG.md`, and up-to-date screenshots reflect the `v2.0.0` release across all modules.

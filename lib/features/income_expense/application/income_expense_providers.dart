@@ -4,10 +4,9 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
+import '../../../core/database/app_setting_keys.dart';
 import '../../../core/database/database_providers.dart';
-import '../../../core/export/report_exporters.dart';
 import '../../../core/interfaces/bank_statement_parser.dart';
-import '../../../core/interfaces/report_exporter.dart';
 import '../../../core/time/clock_provider.dart';
 import '../data/income_expense_dao.dart';
 import '../domain/bank_statement_service.dart';
@@ -44,16 +43,6 @@ final legacyExpensesImporterProvider = Provider<LegacyExpensesXlsxImporter>((
     ref.watch(incomeExpenseDaoProvider),
     nowProvider: ref.watch(clockProvider),
   );
-});
-
-/// Registered tabular report exporters (CSV, PDF, Excel).
-final reportExportersProvider =
-    Provider<Map<ExportFormat, ReportExporter>>((ref) {
-  return const {
-    ExportFormat.csv: CsvReportExporter(),
-    ExportFormat.pdf: PdfReportExporter(),
-    ExportFormat.excel: ExcelReportExporter(),
-  };
 });
 
 // ---------------------------------------------------------------------------
@@ -158,15 +147,8 @@ final ledgerFilterProvider = StateProvider<TransactionFilter>((ref) {
   return const TransactionFilter();
 });
 
-/// App settings keys persisted for Income & Expense user preferences (`TD-40`).
-abstract final class IncomeExpenseSettingKeys {
-  static const String ledgerSortJson = 'inc_exp_ledger_sort_json';
-  static const String reportPreset = 'inc_exp_report_preset';
-  static const String lastBackupAt = 'settings_last_backup_at';
-}
-
 /// Active multi-column sort specification for the Transactions Ledger,
-/// persisted in `app_settings` across restarts (`TD-40`).
+/// persisted in `app_settings` across restarts (`TD-40`, `TD-50`).
 class LedgerSortNotifier extends StateNotifier<List<TransactionSortCriterion>> {
   LedgerSortNotifier(this._db) : super(defaultTransactionSort) {
     unawaited(_hydrate());
@@ -175,7 +157,7 @@ class LedgerSortNotifier extends StateNotifier<List<TransactionSortCriterion>> {
   final AppDatabase _db;
 
   Future<void> _hydrate() async {
-    final raw = await _db.getSetting(IncomeExpenseSettingKeys.ledgerSortJson);
+    final raw = await _db.getSetting(AppSettingKeys.ledgerSortJson);
     if (!mounted || raw == null || raw.isEmpty) return;
     try {
       final decoded = jsonDecode(raw) as List<dynamic>;
@@ -211,7 +193,7 @@ class LedgerSortNotifier extends StateNotifier<List<TransactionSortCriterion>> {
       for (final c in next) {'field': c.field.name, 'ascending': c.ascending},
     ]);
     unawaited(
-      _db.setSetting(IncomeExpenseSettingKeys.ledgerSortJson, encoded),
+      _db.setSetting(AppSettingKeys.ledgerSortJson, encoded),
     );
   }
 }

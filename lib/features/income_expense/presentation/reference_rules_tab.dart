@@ -75,7 +75,10 @@ class _ReferenceRulesTabState extends ConsumerState<ReferenceRulesTab> {
                 runSpacing: 8,
                 children: [
                   for (final entry in [
-                    (_RulesSection.services, l10n.incExpSectionServices),
+                    (
+                      _RulesSection.services,
+                      l10n.incExpRefSectionServicesChip,
+                    ),
                     (_RulesSection.accounts, l10n.incExpSectionAccounts),
                     (_RulesSection.suppliers, l10n.incExpSectionSuppliers),
                     (_RulesSection.providers, l10n.incExpSectionProviders),
@@ -212,7 +215,14 @@ class _DropRulesCard extends ConsumerStatefulWidget {
 }
 
 class _DropRulesCardState extends ConsumerState<_DropRulesCard> {
+  final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -252,13 +262,24 @@ class _DropRulesCardState extends ConsumerState<_DropRulesCard> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              width: 260,
+              width: 280,
               child: TextField(
                 key: const Key('ref_drop_rules_search'),
+                controller: _searchCtrl,
                 decoration: InputDecoration(
                   isDense: true,
                   prefixIcon: const Icon(Icons.search, size: 18),
                   hintText: l10n.incExpRefSearchHint,
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          tooltip: l10n.commonClearSearch,
+                          icon: const Icon(Icons.clear, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() => _query = '');
+                          },
+                        )
+                      : null,
                 ),
                 onChanged: (v) => setState(() => _query = v),
               ),
@@ -347,7 +368,14 @@ class _MappingRulesCard extends ConsumerStatefulWidget {
 }
 
 class _MappingRulesCardState extends ConsumerState<_MappingRulesCard> {
+  final TextEditingController _searchCtrl = TextEditingController();
   String _query = '';
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -402,13 +430,24 @@ class _MappingRulesCardState extends ConsumerState<_MappingRulesCard> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              width: 260,
+              width: 280,
               child: TextField(
                 key: const Key('ref_mapping_rules_search'),
+                controller: _searchCtrl,
                 decoration: InputDecoration(
                   isDense: true,
                   prefixIcon: const Icon(Icons.search, size: 18),
                   hintText: l10n.incExpRefSearchHint,
+                  suffixIcon: _query.isNotEmpty
+                      ? IconButton(
+                          tooltip: l10n.commonClearSearch,
+                          icon: const Icon(Icons.clear, size: 18),
+                          onPressed: () {
+                            _searchCtrl.clear();
+                            setState(() => _query = '');
+                          },
+                        )
+                      : null,
                 ),
                 onChanged: (v) => setState(() => _query = v),
               ),

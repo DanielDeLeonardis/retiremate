@@ -1930,7 +1930,7 @@ abstract class AppLocalizations {
   /// No description provided for @incExpTaxServiceCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} txns'**
+  /// **'{count, plural, =1{1 txn} other{{count} txns}}'**
   String incExpTaxServiceCount(int count);
 
   /// No description provided for @incExpTaxNoItems.
@@ -2902,8 +2902,651 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLocalDataSummary.
   ///
   /// In en, this message translates to:
-  /// **'{transactions} transactions • {snapshots} longevity snapshots'**
-  String settingsLocalDataSummary(int transactions, int snapshots);
+  /// **'{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}}'**
+  String settingsLocalDataSummary(int transactions, int snapshots, int bills);
+
+  /// No description provided for @moneyElecLiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No bills recorded yet} =1{1 bill} other{{count} bills}} • Net Cost: {net}'**
+  String moneyElecLiveSummary(int count, String net);
+
+  /// No description provided for @elecTabBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get elecTabBills;
+
+  /// No description provided for @elecTabSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'FY Summary'**
+  String get elecTabSummary;
+
+  /// No description provided for @elecTabCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Trends & Charts'**
+  String get elecTabCharts;
+
+  /// No description provided for @elecAddBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Bill'**
+  String get elecAddBill;
+
+  /// No description provided for @elecEditBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Bill'**
+  String get elecEditBill;
+
+  /// No description provided for @elecDeleteBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Bill'**
+  String get elecDeleteBill;
+
+  /// No description provided for @elecBillSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity bill saved.'**
+  String get elecBillSaved;
+
+  /// No description provided for @elecBillDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity bill deleted.'**
+  String get elecBillDeleted;
+
+  /// No description provided for @elecImportXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Expenses.xlsx'**
+  String get elecImportXlsx;
+
+  /// No description provided for @elecImportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get elecImportCsv;
+
+  /// No description provided for @elecImportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported} of {read} electricity bills ({skipped} skipped).'**
+  String elecImportResult(int imported, int read, int skipped);
+
+  /// No description provided for @elecNoBills.
+  ///
+  /// In en, this message translates to:
+  /// **'No electricity bills recorded yet. Add a bill or import the Electricity worksheet from Expenses.xlsx.'**
+  String get elecNoBills;
+
+  /// No description provided for @elecNoSummaryData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or import electricity bills to view the Australian Financial Year summary.'**
+  String get elecNoSummaryData;
+
+  /// No description provided for @elecNoChartData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or import electricity bills to view seasonal daily cost and solar offset trends.'**
+  String get elecNoChartData;
+
+  /// No description provided for @elecKpiBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get elecKpiBills;
+
+  /// No description provided for @elecKpiTotalDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Days'**
+  String get elecKpiTotalDays;
+
+  /// No description provided for @elecKpiTotalCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Charges'**
+  String get elecKpiTotalCharges;
+
+  /// No description provided for @elecKpiSolarExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Export'**
+  String get elecKpiSolarExport;
+
+  /// No description provided for @elecKpiNetPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid (Net)'**
+  String get elecKpiNetPaid;
+
+  /// No description provided for @elecKpiAvgPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Cost / Day'**
+  String get elecKpiAvgPerDay;
+
+  /// No description provided for @elecFilterAllYears.
+  ///
+  /// In en, this message translates to:
+  /// **'All Financial Years'**
+  String get elecFilterAllYears;
+
+  /// No description provided for @elecFieldStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date (dd/MM/yyyy)'**
+  String get elecFieldStartDate;
+
+  /// No description provided for @elecFieldEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date (dd/MM/yyyy)'**
+  String get elecFieldEndDate;
+
+  /// No description provided for @elecFieldRetailer.
+  ///
+  /// In en, this message translates to:
+  /// **'Retailer (optional)'**
+  String get elecFieldRetailer;
+
+  /// No description provided for @elecFieldPlanName.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan Name (optional)'**
+  String get elecFieldPlanName;
+
+  /// No description provided for @elecFieldPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Charge (\$)'**
+  String get elecFieldPeak;
+
+  /// No description provided for @elecFieldOffPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-Peak Charge (\$)'**
+  String get elecFieldOffPeak;
+
+  /// No description provided for @elecFieldShoulder.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulder Charge (\$, optional)'**
+  String get elecFieldShoulder;
+
+  /// No description provided for @elecFieldDailySupply.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Supply Charge (\$)'**
+  String get elecFieldDailySupply;
+
+  /// No description provided for @elecFieldSolarExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Export Credit (-\$)'**
+  String get elecFieldSolarExport;
+
+  /// No description provided for @elecFieldBillRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Government Bill Relief (-\$)'**
+  String get elecFieldBillRelief;
+
+  /// No description provided for @elecFieldCreditNonBillable.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit Non-Billable Period (-\$)'**
+  String get elecFieldCreditNonBillable;
+
+  /// No description provided for @elecFieldReversedCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed Charge (-\$)'**
+  String get elecFieldReversedCharge;
+
+  /// No description provided for @elecFieldPeakKwh.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Usage (kWh, optional)'**
+  String get elecFieldPeakKwh;
+
+  /// No description provided for @elecFieldOffPeakKwh.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-Peak Usage (kWh, optional)'**
+  String get elecFieldOffPeakKwh;
+
+  /// No description provided for @elecFieldShoulderKwh.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulder Usage (kWh, optional)'**
+  String get elecFieldShoulderKwh;
+
+  /// No description provided for @elecFieldSolarKwh.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Export (kWh, optional)'**
+  String get elecFieldSolarKwh;
+
+  /// No description provided for @elecFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get elecFieldNotes;
+
+  /// No description provided for @elecSectionDatesMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'Billing Period & Plan'**
+  String get elecSectionDatesMeta;
+
+  /// No description provided for @elecSectionCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges (positive \$)'**
+  String get elecSectionCharges;
+
+  /// No description provided for @elecSectionCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar & Credits (entered as negative or positive credit)'**
+  String get elecSectionCredits;
+
+  /// No description provided for @elecSectionUsageKwh.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Usage (kWh)'**
+  String get elecSectionUsageKwh;
+
+  /// No description provided for @elecValidationEndBeforeStart.
+  ///
+  /// In en, this message translates to:
+  /// **'End date must be on or after start date.'**
+  String get elecValidationEndBeforeStart;
+
+  /// No description provided for @elecValidationInvalidNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid number.'**
+  String get elecValidationInvalidNumber;
+
+  /// No description provided for @elecSplitPreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross-30 June Pro-Rata Split Preview'**
+  String get elecSplitPreviewTitle;
+
+  /// No description provided for @elecSplitPreviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This {days}-day bill spans multiple Australian Financial Years and will automatically split into {count} linked segments reconciling to \$0.00 variance.'**
+  String elecSplitPreviewSubtitle(int days, int count);
+
+  /// No description provided for @elecSplitSegmentSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{fyLabel}: {start} – {end} ({days} days) • Charges {charges} • Net {net}'**
+  String elecSplitSegmentSummary(
+    String fyLabel,
+    String start,
+    String end,
+    int days,
+    String charges,
+    String net,
+  );
+
+  /// No description provided for @elecSplitBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Split across {count} FYs'**
+  String elecSplitBadge(int count);
+
+  /// No description provided for @elecLiveTotalsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days • Charges {charges} • After Solar {afterSolar} • Net {net} ({perDay}/day)'**
+  String elecLiveTotalsSummary(
+    int days,
+    String charges,
+    String afterSolar,
+    String net,
+    String perDay,
+  );
+
+  /// No description provided for @elecColStartDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Date'**
+  String get elecColStartDate;
+
+  /// No description provided for @elecColEndDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End Date'**
+  String get elecColEndDate;
+
+  /// No description provided for @elecColPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Retailer / Plan'**
+  String get elecColPlan;
+
+  /// No description provided for @elecColUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage (kWh)'**
+  String get elecColUsage;
+
+  /// No description provided for @elecColTaxYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Year'**
+  String get elecColTaxYear;
+
+  /// No description provided for @elecColDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Days'**
+  String get elecColDays;
+
+  /// No description provided for @elecColPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak'**
+  String get elecColPeak;
+
+  /// No description provided for @elecColOffPeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-Peak'**
+  String get elecColOffPeak;
+
+  /// No description provided for @elecColShoulder.
+  ///
+  /// In en, this message translates to:
+  /// **'Shoulder'**
+  String get elecColShoulder;
+
+  /// No description provided for @elecColDailySupply.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Supply'**
+  String get elecColDailySupply;
+
+  /// No description provided for @elecColTotalCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Charges'**
+  String get elecColTotalCharges;
+
+  /// No description provided for @elecColSolarExport.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Export'**
+  String get elecColSolarExport;
+
+  /// No description provided for @elecColAfterSolar.
+  ///
+  /// In en, this message translates to:
+  /// **'After Solar'**
+  String get elecColAfterSolar;
+
+  /// No description provided for @elecColBillRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill Relief'**
+  String get elecColBillRelief;
+
+  /// No description provided for @elecColCreditNonBillable.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Billable Credit'**
+  String get elecColCreditNonBillable;
+
+  /// No description provided for @elecColReversedCharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed Charge'**
+  String get elecColReversedCharge;
+
+  /// No description provided for @elecColTotalPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid'**
+  String get elecColTotalPaid;
+
+  /// No description provided for @elecColAvgCostPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Cost/Day'**
+  String get elecColAvgCostPerDay;
+
+  /// No description provided for @elecColAvgChargePerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Charge/Day'**
+  String get elecColAvgChargePerDay;
+
+  /// No description provided for @elecColAvgAfterSolarPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg After Solar/Day'**
+  String get elecColAvgAfterSolarPerDay;
+
+  /// No description provided for @elecColAvgSolarPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Solar/Day'**
+  String get elecColAvgSolarPerDay;
+
+  /// No description provided for @elecSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity Summary by Australian Financial Year'**
+  String get elecSummaryTitle;
+
+  /// No description provided for @elecSummaryTotalResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Result'**
+  String get elecSummaryTotalResult;
+
+  /// No description provided for @elecExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Grouped by Australian Financial Year (1 July – 30 June)'**
+  String get elecExportSubtitle;
+
+  /// No description provided for @elecChartDailyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Seasonal Daily Charges, Solar Offset & Net Cost (\$/day)'**
+  String get elecChartDailyTitle;
+
+  /// No description provided for @elecChartDailySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare daily grid charges, solar export credits, and net daily cost across billing periods.'**
+  String get elecChartDailySubtitle;
+
+  /// No description provided for @elecChartFyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual Electricity Cost Breakdown by Financial Year (\$)'**
+  String get elecChartFyTitle;
+
+  /// No description provided for @elecChartFySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Total grid charges vs solar export offset and net amount paid per Australian Financial Year.'**
+  String get elecChartFySubtitle;
+
+  /// No description provided for @elecLegendChargesDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges / day'**
+  String get elecLegendChargesDay;
+
+  /// No description provided for @elecLegendAfterSolarDay.
+  ///
+  /// In en, this message translates to:
+  /// **'After Solar / day'**
+  String get elecLegendAfterSolarDay;
+
+  /// No description provided for @elecLegendNetDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Cost / day'**
+  String get elecLegendNetDay;
+
+  /// No description provided for @elecLegendSolarDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Export / day'**
+  String get elecLegendSolarDay;
+
+  /// No description provided for @elecLegendTotalCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Charges'**
+  String get elecLegendTotalCharges;
+
+  /// No description provided for @elecLegendSolarOffset.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Offset'**
+  String get elecLegendSolarOffset;
+
+  /// No description provided for @elecLegendNetPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Paid'**
+  String get elecLegendNetPaid;
+
+  /// No description provided for @elecUsageBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'{usage} kWh used • {solar} kWh exported'**
+  String elecUsageBadge(String usage, String solar);
+
+  /// No description provided for @dashboardRatesStaleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bundled rates may need updating for {year}.'**
+  String dashboardRatesStaleHint(int year);
+
+  /// No description provided for @timeBmiApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'BMI Applied'**
+  String get timeBmiApplied;
+
+  /// No description provided for @incExpRefSectionServicesChip.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get incExpRefSectionServicesChip;
+
+  /// No description provided for @incExpFilterSearchHintShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Search...'**
+  String get incExpFilterSearchHintShort;
+
+  /// No description provided for @elecValidationNonNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 or a positive number.'**
+  String get elecValidationNonNegative;
+
+  /// No description provided for @elecCreditsHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Credits may be entered as positive or negative values; RetireMate stores them as negative offsets.'**
+  String get elecCreditsHelper;
+
+  /// No description provided for @elecOverlapWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlapping billing period detected'**
+  String get elecOverlapWarningTitle;
+
+  /// No description provided for @elecOverlapWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlaps existing bill {start} – {end}. Saving will include both periods in FY totals.'**
+  String elecOverlapWarningBody(String start, String end);
+
+  /// No description provided for @elecFyShortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'FY {year}'**
+  String elecFyShortLabel(int year);
+
+  /// No description provided for @elecChartTooltipPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'{series}: {amount}/day'**
+  String elecChartTooltipPerDay(String series, String amount);
+
+  /// No description provided for @elecSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search retailer, plan, or notes...'**
+  String get elecSearchHint;
+
+  /// No description provided for @elecSortLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get elecSortLabel;
+
+  /// No description provided for @elecSortDateDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Date (Newest first)'**
+  String get elecSortDateDesc;
+
+  /// No description provided for @elecSortDateAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Date (Oldest first)'**
+  String get elecSortDateAsc;
+
+  /// No description provided for @elecSortPaidDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid (Highest)'**
+  String get elecSortPaidDesc;
+
+  /// No description provided for @elecSortPaidAsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Paid (Lowest)'**
+  String get elecSortPaidAsc;
+
+  /// No description provided for @elecSortAvgDayDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg Cost / Day (Highest)'**
+  String get elecSortAvgDayDesc;
+
+  /// No description provided for @elecSortChargesDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Charges (Highest)'**
+  String get elecSortChargesDesc;
+
+  /// No description provided for @elecNotesTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Bill notes: {notes}'**
+  String elecNotesTooltip(String notes);
 }
 
 class _AppLocalizationsDelegate

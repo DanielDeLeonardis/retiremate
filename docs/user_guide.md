@@ -38,8 +38,8 @@ You can also browse and search all terms (with category filter chips and a live 
 Open **Settings** to:
 1. **Manage Household Profile & Members:** Set whether you are planning as a **Single** or **Couple**, add, edit, or remove household members (with an `en_AU` calendar date picker or `dd/MM/yyyy` keyboard entry), and choose your Australian state/territory.
 2. **Appearance:** Switch between **System**, **Light**, and **Dark** themes (persisted locally).
-3. **Backup, Restore & Export:** View your last backup date and local record counts (`transactions • longevity snapshots`), export a `.json` snapshot of your local SQLite database to disk/browser downloads, or pick a saved `.json` backup file to validate and restore cleanly.
-4. **View Active Regulatory Rates:** Inspect the bundled effective-dated Australian statutory tables (ABS Life Tables, ATO Genuine Redundancy & Superannuation Caps, Services Australia Age Pension & CSHC thresholds, RBA Inflation Target, ASFA Retirement Standard) and open authoritative source pages.
+3. **Backup, Restore & Export:** View your last backup date and local record counts (`transactions • longevity snapshots • electricity bills`), export a `.json` snapshot of your local SQLite database to disk/browser downloads, or pick a saved `.json` backup file to validate and restore cleanly.
+4. **View Active Regulatory Rates:** Inspect the `11` bundled effective-dated Australian statutory tables (ABS Life Tables, ATO Genuine Redundancy & Superannuation Caps through FY 2026–27, Services Australia Age Pension & CSHC thresholds through September 2026, RBA Inflation Target, ASFA Retirement Standard FY 2026–27) and open authoritative source pages. Dashboard also alerts you automatically if bundled rates lag behind the current calendar year.
 
 ![RetireMate Settings](images/settings_desktop.png)
 
@@ -58,7 +58,7 @@ The **Time Module** helps you estimate how many years your retirement savings an
 
 ### Personalised Longevity Calculator & Snapshots
 - In **Couple** mode, switch between **Primary Person** and **Partner** at the top of the calculator so each partner's independent lifestyle adjustments feed directly into the **Couple Joint-Survivor** curve and planning horizon.
-- Use the inline metric **BMI Calculator** (Height in `cm`, Weight in `kg`, saved automatically across sessions) to compute your Body Mass Index, see the healthy weight range for your height, and apply the resulting category directly to the **Body Weight & BMI** factor with one click.
+- Use the inline metric **BMI Calculator** (Height in `cm`, Weight in `kg`, saved automatically across sessions) to compute your Body Mass Index, see the healthy weight range for your height, and apply the resulting category directly to the **Body Weight & BMI** factor with one click (showing a **BMI Applied** confirmation state once synced).
 - Adjust nine evidence-informed lifestyle and health factors (exercise, companionship, diet, smoking, alcohol, BMI, blood pressure/chronic conditions, sleep/stress, and family longevity) to view a transparent factor-by-factor impact breakdown with zero-centred diverging positive/negative bars (plus a note on the Personalised Expectancy card explaining why actuarial mortality scaling differs slightly from a straight factor sum). Click the **`?`** icon on any factor card for a plain-English explanation and clickable links to authoritative Australian health guidelines (Dept. of Health & Aged Care, Healthdirect, NHMRC, Heart Foundation, Eat For Health, Quit, Sleep Health Foundation, Ending Loneliness Together).
 - Save timestamped **Longevity Snapshots** (including custom target ages if set) to track how health improvements shift your projected outlook over time (with confirmation before deleting any saved snapshot). Whenever saved snapshots exist, RetireMate automatically loads and displays the **latest saved snapshot**; if you make exploratory edits afterwards, the banner highlights **Unsaved changes** with a one-click **Revert** button.
 
@@ -68,14 +68,14 @@ The **Time Module** helps you estimate how many years your retirement savings an
 
 ## 5. Income & Expense Tracker & Bank Statement Processing
 
-Open **Money** to jump into active trackers (showing live transaction counts and Current Financial Year net cash flow) or preview upcoming modules:
+Open **Money** to jump into active trackers side-by-side (**Income & Expense Tracker** with live transaction count and Current Financial Year net cash flow, and **Electricity Usage & Expense Tracker** with live bill count and net cost) or preview upcoming modules:
 
 ![Money Hub](images/money_hub_desktop.png)
 
 Open **Money → Income & Expense Tracker** to manage bank statement imports, categorised transactions, reference rules, and Australian Financial Year summaries. All figures follow RetireMate's canonical sign convention: **Income is positive (`+`), Expenses are negative (`-`)**.
 
 ### Transactions Ledger
-- View and filter all finalised transactions by search query, one or more Months (`YYYYMM`), Service, Account, or Service tags (**Cash** — default on all services, **Investment**, **Tax**, **Discretionary**), or click any row (or its info icon) to view full transaction details.
+- View and filter all finalised transactions by search query (with one-click clear `×`), one or more Months (`YYYYMM`), Service, Account, or Service tags (**Cash** — default on all services, **Investment**, **Tax**, **Discretionary**), hover truncated Supplier/Description cells for full tooltips, or click any row (or its info icon) to view full transaction details.
 - Click any column header to sort ascending or descending, or click **Sort** to configure multi-field sorting (e.g. Service ascending, then Amount descending, then Date Applied descending) with drag-free priority reordering — your chosen sort order is remembered automatically across restarts.
 - Add, edit (with `en_AU` calendar date pickers for Date Paid and Date Issued), or delete transactions (with confirmation safeguards); select multiple rows and click **Move Selected** to reassign them to another Service (immediately updating Tax and Investment reporting); or click **Copy Period** to duplicate recurring entries into another month.
 
@@ -94,7 +94,7 @@ Open **Money → Income & Expense Tracker** to manage bank statement imports, ca
 - On both **Month Summary** and **Account Summary**, filter the displayed months using the **Month Start** and **Month End** dropdowns (defaulting to the **Current Financial Year** `1 July – 30 June`, with a one-click toggle to switch between **Current Financial Year** and **Current Calendar Year** `1 Jan – 31 Dec`; picking a custom range automatically clears the preset highlight).
 - On **Financial Year Summary**, use the **Financial Years** multi-select dropdown to select one or more Australian Financial Years (defaulting to the **latest 6 available years**, with quick **Latest 6** and **Select All** actions).
 - On **Tax Report**, select any service summary chip within **Investment** or **Non-Investment** to filter that section's transactions to just that service and display the filtered subtotal alongside the section total (click again to show all), and click column headers or **Sort** to sort by one or more fields in ascending or descending order.
-- Export any report cleanly to **CSV**, **PDF**, or **Excel (`.xlsx`)**.
+- Export any report cleanly to **CSV**, **PDF** (with embedded Unicode Roboto fonts), or **Excel (`.xlsx`)**.
 
 ![Income & Expense Tracker — Australian Tax Report](images/income_expense_tax_report_desktop.png)
 
@@ -106,6 +106,31 @@ Open **Money → Income & Expense Tracker** to manage bank statement imports, ca
 
 ---
 
-## 6. Upcoming Module Guides
-- **Remaining Money Sub-Modules** *(Sub-Phases 1.4 – 1.10)*
+## 6. Electricity Usage & Expense Tracker
+
+Open **Money → Electricity Usage & Expense Tracker** to capture electricity billing periods, track solar export credits and Australian government Energy Bill Relief rebates, monitor optional kWh usage, and compare seasonal daily costs across Australian Financial Years.
+
+### Bills & Automatic Cross-30 June Splitting
+- Click **Add Bill** to enter billing dates (with `en_AU` calendar pickers), Retailer / Plan Name, non-negative charges (**Peak**, **Off-Peak**, optional **Shoulder**, **Daily Supply**), credits (**Solar Export**, **Government Bill Relief**, **Credit Non-Billable Period**, **Reversed Charge** — stored automatically as negative offsets), optional kWh usage, and notes. RetireMate automatically alerts you if a date range overlaps an existing bill.
+- Whenever a billing period spans **30 June / 1 July**, RetireMate displays a live **Cross-30 June Pro-Rata Split Preview** and automatically stores linked per-FY segments reconciling to exact `$0.00` variance.
+- The **Bills** grid freezes **Actions**, **Start Date**, and **End Date** on the left while keeping **Total Charges**, **Solar Export**, **Total Paid**, and **Avg Cost/Day** immediately visible, with Tax Year filtering, multi-option sorting, retailer/plan/notes search, and inline bill-note tooltips.
+- Click **Import Expenses.xlsx** (reading the `Electricity` worksheet, including legacy `"Bill Releif"` headers) or **Import CSV** to load historical bills atomically and idempotently.
+
+![Electricity Usage & Expense Tracker — Bills](images/electricity_bills_desktop.png)
+
+### Australian Financial Year Summary & Exports
+- View the **FY Summary** tab with a frozen **Tax Year (`30 June YYYY`)** column and bold **Total Result** row surfacing Total Days, Total Charges, Solar Export, Bill Relief, Total Paid, Avg Cost/Day, and tariff breakdowns.
+- Export the complete legacy-parity summary cleanly to **CSV**, **PDF** (with embedded Unicode Roboto fonts), or **Excel (`.xlsx`)**.
+
+![Electricity Usage & Expense Tracker — FY Summary](images/electricity_summary_desktop.png)
+
+### Seasonal & Annual Trend Charts
+- Switch to **Trends & Charts** to compare daily grid charges, after-solar daily charges, net daily cost, and solar export credits across billing periods on a proportional chronological timeline (filterable by Financial Year), plus a year-over-year Financial Year bar chart comparing Total Charges, Solar Offset, and Net Paid (including negative bars for solar-heavy net-credit years).
+
+![Electricity Usage & Expense Tracker — Trends & Charts](images/electricity_charts_desktop.png)
+
+---
+
+## 7. Upcoming Module Guides
+- **Remaining Money Sub-Modules** *(Sub-Phases 1.5 – 1.10)*
 - **Phase 2 Holistic Modules** *(Sub-Phases 2.1 – 2.4)*
