@@ -144,19 +144,23 @@ class _TaxSectionCardState extends State<_TaxSectionCard> {
     double width, {
     TextStyle? style,
     Alignment alignment = Alignment.centerLeft,
+    bool showTooltip = false,
   }) {
+    final child = Text(
+      text,
+      style: style,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
     return SizedBox(
       width: width,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Align(
           alignment: alignment,
-          child: Text(
-            text,
-            style: style,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-          ),
+          child: showTooltip && text.trim().isNotEmpty
+              ? Tooltip(message: text, child: child)
+              : child,
         ),
       ),
     );
@@ -457,6 +461,7 @@ class _TaxSectionCardState extends State<_TaxSectionCard> {
                                                   _cell(
                                                     d.supplier.name,
                                                     _colSupplier,
+                                                    showTooltip: true,
                                                   ),
                                                   _cell(
                                                     d.service.name,
@@ -492,6 +497,7 @@ class _TaxSectionCardState extends State<_TaxSectionCard> {
                                                     d.transaction.description ??
                                                         '',
                                                     _colDesc,
+                                                    showTooltip: true,
                                                   ),
                                                 ],
                                               ),

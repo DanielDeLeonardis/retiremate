@@ -185,6 +185,7 @@ class TimeCalculatorTab extends ConsumerWidget {
               BmiCalculatorCard(
                 heightCm: calcState.bmiHeightCm,
                 weightKg: calcState.bmiWeightKg,
+                appliedOptionKey: activeFactors['bmi'],
                 onMeasurementsChanged: ({heightCm, weightKg}) {
                   notifier.setBmiMeasurements(
                     heightCm: heightCm,

@@ -287,7 +287,7 @@ Convert all legacy CSV mapping files into normalised database tables with full *
 
 ##### FR-REV-04: Transaction Ledger, Bulk Reassignment & Copy
 1. Provide a spreadsheet-style tabular ledger matching the structure of `Expenses.xlsx` (`Transactions` tab):
-   - `Date Paid`, `Date Issued` (optional), `Date Applied` (computed: `Date Issued ?? Date Paid`), `Year Month` (`YYYYMM` derived from `Date Applied`), `Tax Year` (derived AU FY ending 30 June from `Date Applied`), `Account Number`, `Account Name`, `Supplier`, `Provider` (optional), `Service` (displaying inherited `Investment`, `Tax`, `Discretionary` badges), `Reference Number` (optional), `Description` (optional), `Amount` (canonical sign convention: **Income `+`, Expenses `-`**).
+   - `Date Paid`, `Date Issued` (optional), `Date Applied` (computed: `Date Issued ?? Date Paid`), `Year Month` (`YYYYMM` derived from `Date Applied`), `Tax Year` (derived AU FY ending 30 June from `Date Applied`), `Account Number`, `Account Name`, `Supplier`, `Provider` (optional), `Service` (displaying inherited `Cash`, `Investment`, `Tax`, `Discretionary` badges), `Reference Number` (optional), `Description` (optional), `Amount` (canonical sign convention: **Income `+`, Expenses `-`**).
 2. Provide multi-criteria filtering (search, multi-select `YYYYMM`, Service, Account, and Service tags) and persisted single- or multi-column ascending/descending sorting, plus `en_AU` calendar date pickers and destructive delete confirmations.
 3. **Bulk Service Reassignment:** Allow selecting one or more existing transactions and **moving them to a different Service** in one action (updating their effective Investment/Tax/Discretionary classification cleanly).
 4. **Copy from Previous Period:** Allow copying selected transactions (or an entire previous month's manual/recurring transactions) into a target period with shifted dates and editable amounts.
@@ -485,7 +485,8 @@ Allow each service budget line to be initialised using any of the following sche
    - Derived Tax Year (Australian FY ending 30 June)
    - Charges: Peak Amount (`$`), Off-Peak Amount (`$`), Shoulder Amount (`$` — optional enhancement), Daily Supply Charge (`$`)
    - Credits & Adjustments: Solar Export / Feed-in Credit (negative `$`), Government Bill Relief (negative `$`), Credit Non-Billable Period (negative `$`), Reversed Charge (negative `$`)
-   - Optional Usage & Plan Metadata (enhancement): Peak kWh, Off-Peak kWh, Shoulder kWh, Solar Export kWh, Retailer & Plan Name.
+   - Optional Usage & Plan Metadata (enhancement): Peak kWh, Off-Peak kWh, Shoulder kWh, Solar Export kWh, Retailer, Plan Name, and Notes.
+  - Validation & Safeguards: Enforce non-negative charges and kWh usage, automatically normalise credits to negative offsets, and warn on overlapping billing date ranges to prevent double-counting FY days.
 2. **Automated Cross-FY Pro-Rata Split:** When a bill spans 30 June / 1 July, automatically split it into two linked financial-year segments proportional to `Segment Days / Total Supply Days`, verifying that the sum of split segments equals the original bill total (replacing manual spreadsheet `Supply Days` and `Total Check` formulas).
 3. Compute derived per-period metrics:
    - `Total Charges = Peak + Off-Peak (+ Shoulder) + Daily Supply`
@@ -515,9 +516,43 @@ Phase 2 modules focus on structured checklists, action plans, personal preferenc
   - **Intermittent Fasting** (protocol, fasting windows, adherence log)
   - **Cellular Stress / Hormesis** (e.g., heat/sauna, cold exposure, HIIT/recovery tracking)
 - **FR-HLT-02 (Medicines & Supplements):** Maintain a personal register of medications and supplements (name, dosage, schedule, prescriber, start/review date, script renewal reminders, allergy notes).
-- **FR-HLT-03 (Risk Factors & Biomarkers):** Track longitudinal measurements, target ranges, and trends for key ageing risk factors: blood pressure, cholesterol/lipids, weight & BMI/waist-to-height, blood glucose/HbA1c, inflammation markers (e.g., hs-CRP), microbiome/gut health notes, smoking status, hearing assessments, hormone health, mental health/mood check-ins, and sleep duration/quality.
+- **FR-HLT-03 (Risk Factors & Biomarkers):** Track longitudinal measurements, target ranges, and trends for key ageing risk factors: blood pressure, cholesterol/lipids, weight & BMI/waist-to-height *(with dedicated longitudinal weight tracking detailed in `FR-HLT-06`)*, blood glucose/HbA1c, inflammation markers (e.g., hs-CRP), microbiome/gut health notes, smoking status, hearing assessments, hormone health, mental health/mood check-ins, and sleep duration/quality.
 - **FR-HLT-04 (Preventive Testing & Australian Screening Schedule):** Checklist and reminder calendar for regular tests and Australian screening programs (blood pressure, blood sugar, bowel cancer NBCSP, breast/prostate/skin checks, DEXA bone density, dental, vision, hearing, vaccinations) with historical results log.
 - **FR-HLT-05 (Private Health Insurance):** Record policy details (insurer, hospital/extras tier, excess, rebate tier, Lifetime Health Cover status, annual extras benefit usage vs limits) and link premiums to Budget / Expense tracking.
+- **FR-HLT-06 (Weight Tracking, Statistics, Distribution Charts & Historical Import):**
+  - **Baseline Reference:** `Weight 2.xlsx` (`Data`, `Graph`, `Weight Frequency`, `Stats`, and `Weight Count Pivot` worksheets), enhanced with per-member multi-year tracking, BMI overlays, moving averages, configurable histogram binning, and universal date-range filtering.
+  - **1. Weight Log Capture & Management (replaces `Data` worksheet):**
+    - Record daily or ad-hoc body weight entries per household member (`recorded_date`, `weight_kg` to `0.1 kg` precision, optional `notes`) with `en_AU` calendar date pickers (`dd/MM/yyyy`), unique constraint on `(member_id, recorded_date)` (update-in-place or clear duplicate validation), and confirmed delete.
+    - Support high-volume datasets (`3,500+` daily readings over 10+ years) using a virtualised tabular grid displaying Date, Weight (`kg`), derived BMI (using member height from Settings / Time BMI Calculator), day-on-day delta, and notes.
+    - Allow configuring an optional **Target Weight** or **Healthy Weight Range** (derived from `BMI 18.5–24.9` for the member's height) and provide opt-in one-click sync of the latest weight to the **Time Module** BMI Calculator.
+  - **2. Consistent Date Range Filtering Across Every Screen:**
+    - Every Weight Tracker screen/tab (**Weight Log**, **Weight Trend Graph**, **Statistics Summary**, and **Weight Frequency & Count Pivot**) must provide a **Date Range Filter** with `en_AU` Start Date and End Date pickers plus quick period presets (`1M`, `3M`, `6M`, `1Y`, `3Y`, `5Y`, `FYTD`, `Calendar Year`, `All`, `Custom`).
+    - Changing the date range dynamically recalculates all displayed rows, trendlines, descriptive statistics, frequency bins, and pivot counts strictly within `[startDate, endDate]`.
+  - **3. Weight Trend Graph & Trendlines (replaces `Graph` worksheet):**
+    - Interactive time-series line chart of **Weight (`kg`)** over time with dynamic Y-axis scaling and formatted hover/touch tooltips (`dd/MM/yyyy` + `kg` + BMI).
+    - Provide toggleable trendline overlays computed over the active date range:
+      - **Linear Trendline** (ordinary least-squares regression, matching Excel `Linear (Weight)`).
+      - **Logarithmic Trendline** (least-squares log-time fit, matching Excel `Logarithmic (Weight)`).
+      - **Rolling Moving Average** (configurable `7-day` / `30-day` smoothing to separate underlying trajectory from daily hydration fluctuations).
+      - Optional **Target Weight / Healthy BMI Band** reference lines.
+  - **4. Descriptive Statistics Summary (replaces `Stats` worksheet):**
+    - Dynamically compute over the active date range (removing fixed spreadsheet row limits):
+      - **Max Weight (`kg`)** (with date achieved)
+      - **Min Weight (`kg`)** (with date achieved)
+      - **Mean (`kg`)** (arithmetic average)
+      - **Standard Deviation (`kg`)** (sample standard deviation `STDEV.S`, matching Excel `STDEV`)
+      - **Range Difference (`kg`)** (`Max - Min`)
+      - **Median (`kg`)**
+      - **Mode (`kg`)** (most frequent `0.1 kg` reading, handling ties / no-mode cleanly)
+      - **Row Count** (total recorded weigh-ins in range, plus logging adherence `%` of calendar days)
+      - **Enhancements:** Latest Weight, Period Net Change (`kg` and `%`), Latest & Period-Average BMI, and selectable Monthly / Australian Financial Year / Calendar Year summary breakdown, exportable to CSV / PDF / Excel (`ReportExporter`).
+  - **5. Weight Frequency Histogram & Count Pivot (replaces `Weight Frequency` & `Weight Count Pivot` worksheets):**
+    - Interactive bar/column **Weight Frequency** histogram plotting count of recorded days against Weight (`kg`) within the active date range, highlighting Mean, Median, and Mode markers.
+    - Support exact `0.1 kg` buckets (matching `Weight Count Pivot` 1:1) plus selectable grouped bin widths (`0.5 kg`, `1.0 kg`) for readable overviews across wide weight ranges.
+    - Companion **Weight Count Pivot** sortable table showing `Weight (kg)` (or bin), `Count of Weight`, `% of Total`, and `Cumulative %`, dynamically filtered by the active date range and exportable to CSV / PDF / Excel.
+  - **6. Historical Spreadsheet & CSV Import (`LegacySpreadsheetImporter`):**
+    - Import historical daily readings from `Weight 2.xlsx` (`Data` worksheet: `Date`, `Weight`) or CSV via pure-Dart `OoxmlWorkbookReader` / CSV parser.
+    - Parse Excel serial dates and Australian/US text dates, validate numeric weights (`25.0–300.0 kg`), cleanly skip blank/unrecorded days without failing, deduplicate idempotently on `(member_id, recorded_date)`, and present a clear `ImportSummary` (rows read, imported, skipped, issues).
 
 ### 4.2 Happiness & Fulfilment Module (Lifestyle Planner)
 **Goal:** Help retirees build identity, joy, purpose, and social vitality beyond full-time employment.
@@ -573,7 +608,7 @@ All tables use integer surrogate primary keys (`id`) with `created_at` / `update
 | **Assets & Liabilities** | `asset_categories`, `asset_liability_items`, `asset_valuations` | Append-only `asset_valuations` keyed by `(item_id, valuation_date)` with source tracker link (`manual`, `super`, `shares`, `bank_eom`). |
 | **Calculators & Simulator** | `retrenchment_versions`, `pension_assessments`, `cashflow_scenarios`, `cashflow_events`, `cashflow_assumptions` | Scenario toggles and life events stored as child rows enabling instant on/off simulation and side-by-side comparison. |
 | **Electricity** | `electricity_bills`, `electricity_bill_periods` | Parent bill links to pro-rata FY-split periods ensuring exact reconciliation across 30 June boundaries. |
-| **Phase 2 Holistic** | `health_metrics`, `health_logs`, `medications`, `health_screenings`, `health_policies`, `purpose_canvases`, `pursuits`, `relationships`, `travel_plans`, `housing_plans`, `decision_checklists`, `decision_items` | Unified checklist/action-plan primitives reused across Home, Travel, Health, and Tough Decisions. |
+| **Phase 2 Holistic** | `weight_entries`, `health_metrics`, `health_logs`, `medications`, `health_screenings`, `health_policies`, `purpose_canvases`, `pursuits`, `relationships`, `travel_plans`, `housing_plans`, `decision_checklists`, `decision_items` | Dedicated `weight_entries` (`UNIQUE(member_id, recorded_date)`) supports high-volume daily weight logs, stats, and histograms; unified checklist/action-plan primitives reused across Home, Travel, Health, and Tough Decisions. |
 
 ---
 
@@ -582,7 +617,7 @@ All tables use integer surrogate primary keys (`id`) with `created_at` / `update
 | Interface | Purpose | Initial Implementations |
 |---|---|---|
 | `BankStatementParser` | Parse raw bank exports into canonical `RawBankTransaction` records | `NabCsvStatementParser` *(implemented)*; extensible to CommBank, ANZ, Westpac, OFX/QIF |
-| `LegacySpreadsheetImporter` | Extract, validate, transform, and load historical Excel/CSV workbooks | `LegacyRefDataCsvImporter`, `LegacyExpensesXlsxImporter` *(implemented via pure-Dart `OoxmlWorkbookReader`)*; upcoming importers for `Superannuation Statement Summary.xlsx`, `Expenses.xlsx` (Electricity, Shares), and `Redundancy Calculation.xlsx` |
+| `LegacySpreadsheetImporter` | Extract, validate, transform, and load historical Excel/CSV workbooks | `LegacyRefDataCsvImporter`, `LegacyExpensesXlsxImporter`, `LegacyElectricityImporter` *(implemented via pure-Dart `OoxmlWorkbookReader`)*; upcoming importers for `Superannuation Statement Summary.xlsx`, `Expenses.xlsx` (Shares), `Redundancy Calculation.xlsx`, and `Weight 2.xlsx` (`Data` tab) |
 | `MarketPriceProvider` | Fetch historical daily closing prices from last synced date to today | `YahooFinanceAsxPriceProvider` + `CsvManualPriceProvider` *(Sub-Phase 1.6)* |
 | `RegulatoryRatesProvider` | Load and update versioned Australian statutory tables (ATO, Services Australia, ABS, RBA, ASFA) | `BundledRegulatoryRatesProvider` *(implemented)* + future external JSON update adapter |
 | `HelpContentProvider` | Serve localised contextual UI explanations, glossary entries, and curated authoritative Australian HTTPS links | `BundledHelpContentProvider` *(implemented)* |
@@ -617,6 +652,12 @@ RetireMate Phase 1 is considered complete and accepted when **all** of the follo
 
 ### 7.3 Phase 2 Acceptance Criteria
 - **SC-18 (Holistic Modules):** Health, Happiness & Fulfilment, Travel, Home, and all 10 Tough Decisions workspaces are implemented with full persistence, checklists/action plans/preferences, contextual help & authoritative Australian links (e.g., My Aged Care, Healthdirect, Compass), cross-links to Time and Money modules, >= 90% test coverage, l10n, and updated User Guide screenshots.
+- **SC-19 (Health — Weight Tracker Parity, Analytics & Date-Range Filtering):**
+  - Importing historical `Weight 2.xlsx` (`Data` worksheet) or CSV ingests all valid daily weight rows (`3,300+` rows) with zero lost valid entries, cleanly skips blank/unrecorded days, and is idempotent on re-import.
+  - Descriptive statistics (`Max Weight`, `Min Weight`, `Mean`, `Sample Standard Deviation`, `Range Difference`, `Median`, `Mode`, and `Row Count`) match the `Stats` worksheet within `<= 0.05 kg` (exact at `0.1 kg` display precision), and the **Weight Count Pivot** matches exact integer day counts per `0.1 kg` weight bucket.
+  - Interactive **Weight Trend Graph** renders daily readings smoothly alongside toggleable **Linear**, **Logarithmic**, and **Rolling Moving Average** trendlines (plus optional Target Weight / Healthy BMI band), and **Weight Frequency** renders the distribution histogram with configurable bin width (`0.1 kg` / `0.5 kg` / `1.0 kg`).
+  - Every Weight Tracker screen (**Weight Log**, **Weight Trend Graph**, **Statistics Summary**, and **Weight Frequency & Count Pivot**) exposes working **Date Range Filters** (`en_AU` Start/End pickers + quick presets) that dynamically recompute all rows, statistics, trendlines, and frequency distributions strictly for the selected range.
+  - Virtualised rendering handles `3,500+` daily rows smoothly without UI jank, exports Statistics & Pivot tables cleanly to CSV/PDF/Excel, supports opt-in sync to the Time Module BMI Calculator, and meets all Universal DoD gates (`>= 90%` coverage, `0` analyzer issues, `en_AU` l10n, contextual `?` help + Healthdirect/Dept. of Health links, and living screenshots).
 
 ---
 

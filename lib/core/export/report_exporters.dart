@@ -3,10 +3,26 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:csv/csv.dart';
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
 import '../interfaces/report_exporter.dart';
+import 'pdf_font_loader_stub.dart'
+    if (dart.library.io) 'pdf_font_loader_io.dart';
+
+/// Shared Riverpod provider registering CSV, PDF, and Excel tabular report
+/// exporters across all RetireMate modules (`TD-50`).
+final reportExportersProvider =
+    Provider<Map<ExportFormat, ReportExporter>>((ref) {
+  return const {
+    ExportFormat.csv: CsvReportExporter(),
+    ExportFormat.pdf: PdfReportExporter(),
+    ExportFormat.excel: ExcelReportExporter(),
+  };
+});
 
 /// Sanitises [title] into a portable lowercase filename stem.
 String _safeStem(String title) {
@@ -25,9 +41,9 @@ String _formatCell(Object? value) {
 
 /// Normalises common non-ASCII Unicode punctuation and diacritics (`–`, `—`,
 /// smart quotes, bullets, ellipses, non-breaking spaces) to crisp ASCII
-/// equivalents so built-in PDF Helvetica renders cleanly with zero font-encoding
-/// warnings (`TD-29`).
-String _toPdfSafeText(String input) {
+/// equivalents when falling back to built-in Type1 Helvetica.
+@visibleForTesting
+String toPdfAsciiFallback(String input) {
   final normalised = input
       .replaceAll('\u2013', '-')
       .replaceAll('\u2014', '-')
@@ -63,6 +79,10 @@ String _toPdfSafeText(String input) {
   return buf.toString();
 }
 
+/// Loads the bundled Apache-2.0 Roboto Regular & Bold TrueType fonts (`TD-52`)
+/// so exported PDFs render native Unicode cleanly without `Helvetica` warnings.
+typedef PdfFontPairLoader = Future<({pw.Font base, pw.Font bold})?> Function();
+
 /// Exports tabular reports as UTF-8 CSV (`ExportFormat.csv`).
 class CsvReportExporter implements ReportExporter {
   const CsvReportExporter();
@@ -85,23 +105,68 @@ class CsvReportExporter implements ReportExporter {
   }
 }
 
-/// Exports tabular reports as landscape A4 PDF documents (`ExportFormat.pdf`).
+/// Exports tabular reports as landscape A4 PDF documents (`ExportFormat.pdf`)
+/// embedded with Unicode-capable Roboto TrueType fonts (`TD-52`).
 class PdfReportExporter implements ReportExporter {
-  const PdfReportExporter();
+  const PdfReportExporter({this.fontLoader});
+
+  final PdfFontPairLoader? fontLoader;
+
+  static const String _regularAssetPath = 'assets/fonts/Roboto-Regular.ttf';
+  static const String _boldAssetPath = 'assets/fonts/Roboto-Bold.ttf';
+
+  static ({pw.Font base, pw.Font bold})? _cachedFonts;
 
   @override
   ExportFormat get format => ExportFormat.pdf;
 
+  static Future<ByteData?> _loadFontBytes(String assetPath) async {
+    try {
+      return await rootBundle.load(assetPath);
+    } on Object {
+      final bytes = await readLocalAssetBytes(assetPath);
+      if (bytes == null) return null;
+      return ByteData.sublistView(bytes);
+    }
+  }
+
+  static Future<({pw.Font base, pw.Font bold})?> _defaultFontLoader() async {
+    final cached = _cachedFonts;
+    if (cached != null) return cached;
+    final regularData = await _loadFontBytes(_regularAssetPath);
+    final boldData = await _loadFontBytes(_boldAssetPath);
+    if (regularData == null || boldData == null) {
+      return null;
+    }
+    final pair = (
+      base: pw.Font.ttf(regularData),
+      bold: pw.Font.ttf(boldData),
+    );
+    _cachedFonts = pair;
+    return pair;
+  }
+
   @override
   Future<ExportPayload> export(ReportExportRequest request) async {
-    final doc = pw.Document();
+    final fonts = fontLoader != null
+        ? await fontLoader!()
+        : await _defaultFontLoader();
+    final hasUnicodeFont = fonts != null;
+    String renderText(String input) =>
+        hasUnicodeFont ? input : toPdfAsciiFallback(input);
+
+    final doc = pw.Document(
+      theme: fonts != null
+          ? pw.ThemeData.withFont(base: fonts.base, bold: fonts.bold)
+          : null,
+    );
     doc.addPage(
       pw.MultiPage(
         pageFormat: PdfPageFormat.a4.landscape,
         margin: const pw.EdgeInsets.all(24),
         build: (context) => [
           pw.Text(
-            _toPdfSafeText(request.title),
+            renderText(request.title),
             style: const pw.TextStyle(
               fontSize: 16,
               fontWeight: pw.FontWeight.bold,
@@ -110,16 +175,16 @@ class PdfReportExporter implements ReportExporter {
           if (request.subtitle != null && request.subtitle!.isNotEmpty) ...[
             pw.SizedBox(height: 4),
             pw.Text(
-              _toPdfSafeText(request.subtitle!),
+              renderText(request.subtitle!),
               style: const pw.TextStyle(fontSize: 10, color: PdfColors.grey700),
             ),
           ],
           pw.SizedBox(height: 12),
           pw.TableHelper.fromTextArray(
-            headers: [for (final h in request.headers) _toPdfSafeText(h)],
+            headers: [for (final h in request.headers) renderText(h)],
             data: [
               for (final row in request.rows)
-                [for (final cell in row) _toPdfSafeText(_formatCell(cell))],
+                [for (final cell in row) renderText(_formatCell(cell))],
             ],
             headerStyle: const pw.TextStyle(
               fontSize: 8,
@@ -205,7 +270,7 @@ class ExcelReportExporter implements ReportExporter {
 
     const rootRelsXml = '''
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
 </Relationships>''';
 
@@ -219,7 +284,7 @@ class ExcelReportExporter implements ReportExporter {
 
     const workbookRelsXml = '''
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationships xmlns="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
   <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
 </Relationships>''';
 

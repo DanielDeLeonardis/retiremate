@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/dashboard/presentation/dashboard_screen.dart';
+import '../../features/electricity/presentation/electricity_screen.dart';
 import '../../features/glossary/presentation/glossary_screen.dart';
 import '../../features/income_expense/presentation/income_expense_screen.dart';
 import '../../features/money/presentation/money_hub_screen.dart';
@@ -15,6 +16,7 @@ abstract final class AppRoutes {
   static const String time = '/time';
   static const String money = '/money';
   static const String incomeExpense = '/money/income-expense';
+  static const String electricity = '/money/electricity';
   static const String glossary = '/glossary';
   static const String settings = '/settings';
 }
@@ -62,6 +64,10 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.dashboard}) {
                   GoRoute(
                     path: 'income-expense',
                     builder: (context, state) => const IncomeExpenseScreen(),
+                  ),
+                  GoRoute(
+                    path: 'electricity',
+                    builder: (context, state) => const ElectricityScreen(),
                   ),
                 ],
               ),

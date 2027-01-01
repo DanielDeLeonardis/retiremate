@@ -12,8 +12,8 @@ import 'merge_reference_dialog.dart';
 enum _RefSortOrder { nameAsc, mostTransactions, unusedFirst }
 
 /// Shared search + sort filter bar used by Reference & Rules entity cards
-/// (`TD-36`, `TD-47`).
-class _RefListFilterBar extends StatelessWidget {
+/// (`TD-36`, `TD-47`, `TD-65`).
+class _RefListFilterBar extends StatefulWidget {
   const _RefListFilterBar({
     required this.searchKey,
     required this.searchQuery,
@@ -31,6 +31,33 @@ class _RefListFilterBar extends StatelessWidget {
   final Widget? extraWidget;
 
   @override
+  State<_RefListFilterBar> createState() => _RefListFilterBarState();
+}
+
+class _RefListFilterBarState extends State<_RefListFilterBar> {
+  late final TextEditingController _ctrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _ctrl = TextEditingController(text: widget.searchQuery);
+  }
+
+  @override
+  void didUpdateWidget(covariant _RefListFilterBar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.searchQuery != _ctrl.text) {
+      _ctrl.text = widget.searchQuery;
+    }
+  }
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Wrap(
@@ -39,15 +66,26 @@ class _RefListFilterBar extends StatelessWidget {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         SizedBox(
-          width: 240,
+          width: 280,
           child: TextField(
-            key: searchKey,
+            key: widget.searchKey,
+            controller: _ctrl,
             decoration: InputDecoration(
               isDense: true,
               prefixIcon: const Icon(Icons.search, size: 18),
               hintText: l10n.incExpRefSearchHint,
+              suffixIcon: widget.searchQuery.isNotEmpty
+                  ? IconButton(
+                      tooltip: l10n.commonClearSearch,
+                      icon: const Icon(Icons.clear, size: 18),
+                      onPressed: () {
+                        _ctrl.clear();
+                        widget.onSearchChanged('');
+                      },
+                    )
+                  : null,
             ),
-            onChanged: onSearchChanged,
+            onChanged: widget.onSearchChanged,
           ),
         ),
         SizedBox(
@@ -59,7 +97,7 @@ class _RefListFilterBar extends StatelessWidget {
             ),
             child: DropdownButtonHideUnderline(
               child: DropdownButton<_RefSortOrder>(
-                value: sortOrder,
+                value: widget.sortOrder,
                 isDense: true,
                 isExpanded: true,
                 items: [
@@ -77,13 +115,13 @@ class _RefListFilterBar extends StatelessWidget {
                   ),
                 ],
                 onChanged: (v) {
-                  if (v != null) onSortChanged(v);
+                  if (v != null) widget.onSortChanged(v);
                 },
               ),
             ),
           ),
         ),
-        ?extraWidget,
+        if (widget.extraWidget != null) widget.extraWidget!,
       ],
     );
   }

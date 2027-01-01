@@ -10889,6 +10889,2246 @@ class TransactionsCompanion extends UpdateCompanion<TransactionRow> {
   }
 }
 
+class $ElectricityBillsTable extends ElectricityBills
+    with TableInfo<$ElectricityBillsTable, ElectricityBillRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ElectricityBillsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
+    'end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _retailerMeta = const VerificationMeta(
+    'retailer',
+  );
+  @override
+  late final GeneratedColumn<String> retailer = GeneratedColumn<String>(
+    'retailer',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _planNameMeta = const VerificationMeta(
+    'planName',
+  );
+  @override
+  late final GeneratedColumn<String> planName = GeneratedColumn<String>(
+    'plan_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _peakAmountMeta = const VerificationMeta(
+    'peakAmount',
+  );
+  @override
+  late final GeneratedColumn<double> peakAmount = GeneratedColumn<double>(
+    'peak_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _offPeakAmountMeta = const VerificationMeta(
+    'offPeakAmount',
+  );
+  @override
+  late final GeneratedColumn<double> offPeakAmount = GeneratedColumn<double>(
+    'off_peak_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _shoulderAmountMeta = const VerificationMeta(
+    'shoulderAmount',
+  );
+  @override
+  late final GeneratedColumn<double> shoulderAmount = GeneratedColumn<double>(
+    'shoulder_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _dailySupplyAmountMeta = const VerificationMeta(
+    'dailySupplyAmount',
+  );
+  @override
+  late final GeneratedColumn<double> dailySupplyAmount =
+      GeneratedColumn<double>(
+        'daily_supply_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _solarExportAmountMeta = const VerificationMeta(
+    'solarExportAmount',
+  );
+  @override
+  late final GeneratedColumn<double> solarExportAmount =
+      GeneratedColumn<double>(
+        'solar_export_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _billReliefAmountMeta = const VerificationMeta(
+    'billReliefAmount',
+  );
+  @override
+  late final GeneratedColumn<double> billReliefAmount = GeneratedColumn<double>(
+    'bill_relief_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _creditNonBillableAmountMeta =
+      const VerificationMeta('creditNonBillableAmount');
+  @override
+  late final GeneratedColumn<double> creditNonBillableAmount =
+      GeneratedColumn<double>(
+        'credit_non_billable_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _reversedChargeAmountMeta =
+      const VerificationMeta('reversedChargeAmount');
+  @override
+  late final GeneratedColumn<double> reversedChargeAmount =
+      GeneratedColumn<double>(
+        'reversed_charge_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _peakKwhMeta = const VerificationMeta(
+    'peakKwh',
+  );
+  @override
+  late final GeneratedColumn<double> peakKwh = GeneratedColumn<double>(
+    'peak_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _offPeakKwhMeta = const VerificationMeta(
+    'offPeakKwh',
+  );
+  @override
+  late final GeneratedColumn<double> offPeakKwh = GeneratedColumn<double>(
+    'off_peak_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _shoulderKwhMeta = const VerificationMeta(
+    'shoulderKwh',
+  );
+  @override
+  late final GeneratedColumn<double> shoulderKwh = GeneratedColumn<double>(
+    'shoulder_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _solarExportKwhMeta = const VerificationMeta(
+    'solarExportKwh',
+  );
+  @override
+  late final GeneratedColumn<double> solarExportKwh = GeneratedColumn<double>(
+    'solar_export_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    startDate,
+    endDate,
+    retailer,
+    planName,
+    peakAmount,
+    offPeakAmount,
+    shoulderAmount,
+    dailySupplyAmount,
+    solarExportAmount,
+    billReliefAmount,
+    creditNonBillableAmount,
+    reversedChargeAmount,
+    peakKwh,
+    offPeakKwh,
+    shoulderKwh,
+    solarExportKwh,
+    notes,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'electricity_bills';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ElectricityBillRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDateMeta);
+    }
+    if (data.containsKey('retailer')) {
+      context.handle(
+        _retailerMeta,
+        retailer.isAcceptableOrUnknown(data['retailer']!, _retailerMeta),
+      );
+    }
+    if (data.containsKey('plan_name')) {
+      context.handle(
+        _planNameMeta,
+        planName.isAcceptableOrUnknown(data['plan_name']!, _planNameMeta),
+      );
+    }
+    if (data.containsKey('peak_amount')) {
+      context.handle(
+        _peakAmountMeta,
+        peakAmount.isAcceptableOrUnknown(data['peak_amount']!, _peakAmountMeta),
+      );
+    }
+    if (data.containsKey('off_peak_amount')) {
+      context.handle(
+        _offPeakAmountMeta,
+        offPeakAmount.isAcceptableOrUnknown(
+          data['off_peak_amount']!,
+          _offPeakAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shoulder_amount')) {
+      context.handle(
+        _shoulderAmountMeta,
+        shoulderAmount.isAcceptableOrUnknown(
+          data['shoulder_amount']!,
+          _shoulderAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('daily_supply_amount')) {
+      context.handle(
+        _dailySupplyAmountMeta,
+        dailySupplyAmount.isAcceptableOrUnknown(
+          data['daily_supply_amount']!,
+          _dailySupplyAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('solar_export_amount')) {
+      context.handle(
+        _solarExportAmountMeta,
+        solarExportAmount.isAcceptableOrUnknown(
+          data['solar_export_amount']!,
+          _solarExportAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bill_relief_amount')) {
+      context.handle(
+        _billReliefAmountMeta,
+        billReliefAmount.isAcceptableOrUnknown(
+          data['bill_relief_amount']!,
+          _billReliefAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('credit_non_billable_amount')) {
+      context.handle(
+        _creditNonBillableAmountMeta,
+        creditNonBillableAmount.isAcceptableOrUnknown(
+          data['credit_non_billable_amount']!,
+          _creditNonBillableAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reversed_charge_amount')) {
+      context.handle(
+        _reversedChargeAmountMeta,
+        reversedChargeAmount.isAcceptableOrUnknown(
+          data['reversed_charge_amount']!,
+          _reversedChargeAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('peak_kwh')) {
+      context.handle(
+        _peakKwhMeta,
+        peakKwh.isAcceptableOrUnknown(data['peak_kwh']!, _peakKwhMeta),
+      );
+    }
+    if (data.containsKey('off_peak_kwh')) {
+      context.handle(
+        _offPeakKwhMeta,
+        offPeakKwh.isAcceptableOrUnknown(
+          data['off_peak_kwh']!,
+          _offPeakKwhMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shoulder_kwh')) {
+      context.handle(
+        _shoulderKwhMeta,
+        shoulderKwh.isAcceptableOrUnknown(
+          data['shoulder_kwh']!,
+          _shoulderKwhMeta,
+        ),
+      );
+    }
+    if (data.containsKey('solar_export_kwh')) {
+      context.handle(
+        _solarExportKwhMeta,
+        solarExportKwh.isAcceptableOrUnknown(
+          data['solar_export_kwh']!,
+          _solarExportKwhMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ElectricityBillRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ElectricityBillRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_date'],
+      )!,
+      retailer: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}retailer'],
+      ),
+      planName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}plan_name'],
+      ),
+      peakAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peak_amount'],
+      )!,
+      offPeakAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}off_peak_amount'],
+      )!,
+      shoulderAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}shoulder_amount'],
+      )!,
+      dailySupplyAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}daily_supply_amount'],
+      )!,
+      solarExportAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}solar_export_amount'],
+      )!,
+      billReliefAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}bill_relief_amount'],
+      )!,
+      creditNonBillableAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}credit_non_billable_amount'],
+      )!,
+      reversedChargeAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}reversed_charge_amount'],
+      )!,
+      peakKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peak_kwh'],
+      ),
+      offPeakKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}off_peak_kwh'],
+      ),
+      shoulderKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}shoulder_kwh'],
+      ),
+      solarExportKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}solar_export_kwh'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ElectricityBillsTable createAlias(String alias) {
+    return $ElectricityBillsTable(attachedDatabase, alias);
+  }
+}
+
+class ElectricityBillRow extends DataClass
+    implements Insertable<ElectricityBillRow> {
+  final int id;
+  final DateTime startDate;
+  final DateTime endDate;
+  final String? retailer;
+  final String? planName;
+  final double peakAmount;
+  final double offPeakAmount;
+  final double shoulderAmount;
+  final double dailySupplyAmount;
+  final double solarExportAmount;
+  final double billReliefAmount;
+  final double creditNonBillableAmount;
+  final double reversedChargeAmount;
+  final double? peakKwh;
+  final double? offPeakKwh;
+  final double? shoulderKwh;
+  final double? solarExportKwh;
+  final String? notes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const ElectricityBillRow({
+    required this.id,
+    required this.startDate,
+    required this.endDate,
+    this.retailer,
+    this.planName,
+    required this.peakAmount,
+    required this.offPeakAmount,
+    required this.shoulderAmount,
+    required this.dailySupplyAmount,
+    required this.solarExportAmount,
+    required this.billReliefAmount,
+    required this.creditNonBillableAmount,
+    required this.reversedChargeAmount,
+    this.peakKwh,
+    this.offPeakKwh,
+    this.shoulderKwh,
+    this.solarExportKwh,
+    this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['end_date'] = Variable<DateTime>(endDate);
+    if (!nullToAbsent || retailer != null) {
+      map['retailer'] = Variable<String>(retailer);
+    }
+    if (!nullToAbsent || planName != null) {
+      map['plan_name'] = Variable<String>(planName);
+    }
+    map['peak_amount'] = Variable<double>(peakAmount);
+    map['off_peak_amount'] = Variable<double>(offPeakAmount);
+    map['shoulder_amount'] = Variable<double>(shoulderAmount);
+    map['daily_supply_amount'] = Variable<double>(dailySupplyAmount);
+    map['solar_export_amount'] = Variable<double>(solarExportAmount);
+    map['bill_relief_amount'] = Variable<double>(billReliefAmount);
+    map['credit_non_billable_amount'] = Variable<double>(
+      creditNonBillableAmount,
+    );
+    map['reversed_charge_amount'] = Variable<double>(reversedChargeAmount);
+    if (!nullToAbsent || peakKwh != null) {
+      map['peak_kwh'] = Variable<double>(peakKwh);
+    }
+    if (!nullToAbsent || offPeakKwh != null) {
+      map['off_peak_kwh'] = Variable<double>(offPeakKwh);
+    }
+    if (!nullToAbsent || shoulderKwh != null) {
+      map['shoulder_kwh'] = Variable<double>(shoulderKwh);
+    }
+    if (!nullToAbsent || solarExportKwh != null) {
+      map['solar_export_kwh'] = Variable<double>(solarExportKwh);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ElectricityBillsCompanion toCompanion(bool nullToAbsent) {
+    return ElectricityBillsCompanion(
+      id: Value(id),
+      startDate: Value(startDate),
+      endDate: Value(endDate),
+      retailer: retailer == null && nullToAbsent
+          ? const Value.absent()
+          : Value(retailer),
+      planName: planName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(planName),
+      peakAmount: Value(peakAmount),
+      offPeakAmount: Value(offPeakAmount),
+      shoulderAmount: Value(shoulderAmount),
+      dailySupplyAmount: Value(dailySupplyAmount),
+      solarExportAmount: Value(solarExportAmount),
+      billReliefAmount: Value(billReliefAmount),
+      creditNonBillableAmount: Value(creditNonBillableAmount),
+      reversedChargeAmount: Value(reversedChargeAmount),
+      peakKwh: peakKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(peakKwh),
+      offPeakKwh: offPeakKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(offPeakKwh),
+      shoulderKwh: shoulderKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shoulderKwh),
+      solarExportKwh: solarExportKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(solarExportKwh),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ElectricityBillRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ElectricityBillRow(
+      id: serializer.fromJson<int>(json['id']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      endDate: serializer.fromJson<DateTime>(json['endDate']),
+      retailer: serializer.fromJson<String?>(json['retailer']),
+      planName: serializer.fromJson<String?>(json['planName']),
+      peakAmount: serializer.fromJson<double>(json['peakAmount']),
+      offPeakAmount: serializer.fromJson<double>(json['offPeakAmount']),
+      shoulderAmount: serializer.fromJson<double>(json['shoulderAmount']),
+      dailySupplyAmount: serializer.fromJson<double>(json['dailySupplyAmount']),
+      solarExportAmount: serializer.fromJson<double>(json['solarExportAmount']),
+      billReliefAmount: serializer.fromJson<double>(json['billReliefAmount']),
+      creditNonBillableAmount: serializer.fromJson<double>(
+        json['creditNonBillableAmount'],
+      ),
+      reversedChargeAmount: serializer.fromJson<double>(
+        json['reversedChargeAmount'],
+      ),
+      peakKwh: serializer.fromJson<double?>(json['peakKwh']),
+      offPeakKwh: serializer.fromJson<double?>(json['offPeakKwh']),
+      shoulderKwh: serializer.fromJson<double?>(json['shoulderKwh']),
+      solarExportKwh: serializer.fromJson<double?>(json['solarExportKwh']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'endDate': serializer.toJson<DateTime>(endDate),
+      'retailer': serializer.toJson<String?>(retailer),
+      'planName': serializer.toJson<String?>(planName),
+      'peakAmount': serializer.toJson<double>(peakAmount),
+      'offPeakAmount': serializer.toJson<double>(offPeakAmount),
+      'shoulderAmount': serializer.toJson<double>(shoulderAmount),
+      'dailySupplyAmount': serializer.toJson<double>(dailySupplyAmount),
+      'solarExportAmount': serializer.toJson<double>(solarExportAmount),
+      'billReliefAmount': serializer.toJson<double>(billReliefAmount),
+      'creditNonBillableAmount': serializer.toJson<double>(
+        creditNonBillableAmount,
+      ),
+      'reversedChargeAmount': serializer.toJson<double>(reversedChargeAmount),
+      'peakKwh': serializer.toJson<double?>(peakKwh),
+      'offPeakKwh': serializer.toJson<double?>(offPeakKwh),
+      'shoulderKwh': serializer.toJson<double?>(shoulderKwh),
+      'solarExportKwh': serializer.toJson<double?>(solarExportKwh),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ElectricityBillRow copyWith({
+    int? id,
+    DateTime? startDate,
+    DateTime? endDate,
+    Value<String?> retailer = const Value.absent(),
+    Value<String?> planName = const Value.absent(),
+    double? peakAmount,
+    double? offPeakAmount,
+    double? shoulderAmount,
+    double? dailySupplyAmount,
+    double? solarExportAmount,
+    double? billReliefAmount,
+    double? creditNonBillableAmount,
+    double? reversedChargeAmount,
+    Value<double?> peakKwh = const Value.absent(),
+    Value<double?> offPeakKwh = const Value.absent(),
+    Value<double?> shoulderKwh = const Value.absent(),
+    Value<double?> solarExportKwh = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => ElectricityBillRow(
+    id: id ?? this.id,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    retailer: retailer.present ? retailer.value : this.retailer,
+    planName: planName.present ? planName.value : this.planName,
+    peakAmount: peakAmount ?? this.peakAmount,
+    offPeakAmount: offPeakAmount ?? this.offPeakAmount,
+    shoulderAmount: shoulderAmount ?? this.shoulderAmount,
+    dailySupplyAmount: dailySupplyAmount ?? this.dailySupplyAmount,
+    solarExportAmount: solarExportAmount ?? this.solarExportAmount,
+    billReliefAmount: billReliefAmount ?? this.billReliefAmount,
+    creditNonBillableAmount:
+        creditNonBillableAmount ?? this.creditNonBillableAmount,
+    reversedChargeAmount: reversedChargeAmount ?? this.reversedChargeAmount,
+    peakKwh: peakKwh.present ? peakKwh.value : this.peakKwh,
+    offPeakKwh: offPeakKwh.present ? offPeakKwh.value : this.offPeakKwh,
+    shoulderKwh: shoulderKwh.present ? shoulderKwh.value : this.shoulderKwh,
+    solarExportKwh: solarExportKwh.present
+        ? solarExportKwh.value
+        : this.solarExportKwh,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ElectricityBillRow copyWithCompanion(ElectricityBillsCompanion data) {
+    return ElectricityBillRow(
+      id: data.id.present ? data.id.value : this.id,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      retailer: data.retailer.present ? data.retailer.value : this.retailer,
+      planName: data.planName.present ? data.planName.value : this.planName,
+      peakAmount: data.peakAmount.present
+          ? data.peakAmount.value
+          : this.peakAmount,
+      offPeakAmount: data.offPeakAmount.present
+          ? data.offPeakAmount.value
+          : this.offPeakAmount,
+      shoulderAmount: data.shoulderAmount.present
+          ? data.shoulderAmount.value
+          : this.shoulderAmount,
+      dailySupplyAmount: data.dailySupplyAmount.present
+          ? data.dailySupplyAmount.value
+          : this.dailySupplyAmount,
+      solarExportAmount: data.solarExportAmount.present
+          ? data.solarExportAmount.value
+          : this.solarExportAmount,
+      billReliefAmount: data.billReliefAmount.present
+          ? data.billReliefAmount.value
+          : this.billReliefAmount,
+      creditNonBillableAmount: data.creditNonBillableAmount.present
+          ? data.creditNonBillableAmount.value
+          : this.creditNonBillableAmount,
+      reversedChargeAmount: data.reversedChargeAmount.present
+          ? data.reversedChargeAmount.value
+          : this.reversedChargeAmount,
+      peakKwh: data.peakKwh.present ? data.peakKwh.value : this.peakKwh,
+      offPeakKwh: data.offPeakKwh.present
+          ? data.offPeakKwh.value
+          : this.offPeakKwh,
+      shoulderKwh: data.shoulderKwh.present
+          ? data.shoulderKwh.value
+          : this.shoulderKwh,
+      solarExportKwh: data.solarExportKwh.present
+          ? data.solarExportKwh.value
+          : this.solarExportKwh,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ElectricityBillRow(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('retailer: $retailer, ')
+          ..write('planName: $planName, ')
+          ..write('peakAmount: $peakAmount, ')
+          ..write('offPeakAmount: $offPeakAmount, ')
+          ..write('shoulderAmount: $shoulderAmount, ')
+          ..write('dailySupplyAmount: $dailySupplyAmount, ')
+          ..write('solarExportAmount: $solarExportAmount, ')
+          ..write('billReliefAmount: $billReliefAmount, ')
+          ..write('creditNonBillableAmount: $creditNonBillableAmount, ')
+          ..write('reversedChargeAmount: $reversedChargeAmount, ')
+          ..write('peakKwh: $peakKwh, ')
+          ..write('offPeakKwh: $offPeakKwh, ')
+          ..write('shoulderKwh: $shoulderKwh, ')
+          ..write('solarExportKwh: $solarExportKwh, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    startDate,
+    endDate,
+    retailer,
+    planName,
+    peakAmount,
+    offPeakAmount,
+    shoulderAmount,
+    dailySupplyAmount,
+    solarExportAmount,
+    billReliefAmount,
+    creditNonBillableAmount,
+    reversedChargeAmount,
+    peakKwh,
+    offPeakKwh,
+    shoulderKwh,
+    solarExportKwh,
+    notes,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ElectricityBillRow &&
+          other.id == this.id &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.retailer == this.retailer &&
+          other.planName == this.planName &&
+          other.peakAmount == this.peakAmount &&
+          other.offPeakAmount == this.offPeakAmount &&
+          other.shoulderAmount == this.shoulderAmount &&
+          other.dailySupplyAmount == this.dailySupplyAmount &&
+          other.solarExportAmount == this.solarExportAmount &&
+          other.billReliefAmount == this.billReliefAmount &&
+          other.creditNonBillableAmount == this.creditNonBillableAmount &&
+          other.reversedChargeAmount == this.reversedChargeAmount &&
+          other.peakKwh == this.peakKwh &&
+          other.offPeakKwh == this.offPeakKwh &&
+          other.shoulderKwh == this.shoulderKwh &&
+          other.solarExportKwh == this.solarExportKwh &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ElectricityBillsCompanion extends UpdateCompanion<ElectricityBillRow> {
+  final Value<int> id;
+  final Value<DateTime> startDate;
+  final Value<DateTime> endDate;
+  final Value<String?> retailer;
+  final Value<String?> planName;
+  final Value<double> peakAmount;
+  final Value<double> offPeakAmount;
+  final Value<double> shoulderAmount;
+  final Value<double> dailySupplyAmount;
+  final Value<double> solarExportAmount;
+  final Value<double> billReliefAmount;
+  final Value<double> creditNonBillableAmount;
+  final Value<double> reversedChargeAmount;
+  final Value<double?> peakKwh;
+  final Value<double?> offPeakKwh;
+  final Value<double?> shoulderKwh;
+  final Value<double?> solarExportKwh;
+  final Value<String?> notes;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const ElectricityBillsCompanion({
+    this.id = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.retailer = const Value.absent(),
+    this.planName = const Value.absent(),
+    this.peakAmount = const Value.absent(),
+    this.offPeakAmount = const Value.absent(),
+    this.shoulderAmount = const Value.absent(),
+    this.dailySupplyAmount = const Value.absent(),
+    this.solarExportAmount = const Value.absent(),
+    this.billReliefAmount = const Value.absent(),
+    this.creditNonBillableAmount = const Value.absent(),
+    this.reversedChargeAmount = const Value.absent(),
+    this.peakKwh = const Value.absent(),
+    this.offPeakKwh = const Value.absent(),
+    this.shoulderKwh = const Value.absent(),
+    this.solarExportKwh = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  ElectricityBillsCompanion.insert({
+    this.id = const Value.absent(),
+    required DateTime startDate,
+    required DateTime endDate,
+    this.retailer = const Value.absent(),
+    this.planName = const Value.absent(),
+    this.peakAmount = const Value.absent(),
+    this.offPeakAmount = const Value.absent(),
+    this.shoulderAmount = const Value.absent(),
+    this.dailySupplyAmount = const Value.absent(),
+    this.solarExportAmount = const Value.absent(),
+    this.billReliefAmount = const Value.absent(),
+    this.creditNonBillableAmount = const Value.absent(),
+    this.reversedChargeAmount = const Value.absent(),
+    this.peakKwh = const Value.absent(),
+    this.offPeakKwh = const Value.absent(),
+    this.shoulderKwh = const Value.absent(),
+    this.solarExportKwh = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : startDate = Value(startDate),
+       endDate = Value(endDate);
+  static Insertable<ElectricityBillRow> custom({
+    Expression<int>? id,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? endDate,
+    Expression<String>? retailer,
+    Expression<String>? planName,
+    Expression<double>? peakAmount,
+    Expression<double>? offPeakAmount,
+    Expression<double>? shoulderAmount,
+    Expression<double>? dailySupplyAmount,
+    Expression<double>? solarExportAmount,
+    Expression<double>? billReliefAmount,
+    Expression<double>? creditNonBillableAmount,
+    Expression<double>? reversedChargeAmount,
+    Expression<double>? peakKwh,
+    Expression<double>? offPeakKwh,
+    Expression<double>? shoulderKwh,
+    Expression<double>? solarExportKwh,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (retailer != null) 'retailer': retailer,
+      if (planName != null) 'plan_name': planName,
+      if (peakAmount != null) 'peak_amount': peakAmount,
+      if (offPeakAmount != null) 'off_peak_amount': offPeakAmount,
+      if (shoulderAmount != null) 'shoulder_amount': shoulderAmount,
+      if (dailySupplyAmount != null) 'daily_supply_amount': dailySupplyAmount,
+      if (solarExportAmount != null) 'solar_export_amount': solarExportAmount,
+      if (billReliefAmount != null) 'bill_relief_amount': billReliefAmount,
+      if (creditNonBillableAmount != null)
+        'credit_non_billable_amount': creditNonBillableAmount,
+      if (reversedChargeAmount != null)
+        'reversed_charge_amount': reversedChargeAmount,
+      if (peakKwh != null) 'peak_kwh': peakKwh,
+      if (offPeakKwh != null) 'off_peak_kwh': offPeakKwh,
+      if (shoulderKwh != null) 'shoulder_kwh': shoulderKwh,
+      if (solarExportKwh != null) 'solar_export_kwh': solarExportKwh,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  ElectricityBillsCompanion copyWith({
+    Value<int>? id,
+    Value<DateTime>? startDate,
+    Value<DateTime>? endDate,
+    Value<String?>? retailer,
+    Value<String?>? planName,
+    Value<double>? peakAmount,
+    Value<double>? offPeakAmount,
+    Value<double>? shoulderAmount,
+    Value<double>? dailySupplyAmount,
+    Value<double>? solarExportAmount,
+    Value<double>? billReliefAmount,
+    Value<double>? creditNonBillableAmount,
+    Value<double>? reversedChargeAmount,
+    Value<double?>? peakKwh,
+    Value<double?>? offPeakKwh,
+    Value<double?>? shoulderKwh,
+    Value<double?>? solarExportKwh,
+    Value<String?>? notes,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return ElectricityBillsCompanion(
+      id: id ?? this.id,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      retailer: retailer ?? this.retailer,
+      planName: planName ?? this.planName,
+      peakAmount: peakAmount ?? this.peakAmount,
+      offPeakAmount: offPeakAmount ?? this.offPeakAmount,
+      shoulderAmount: shoulderAmount ?? this.shoulderAmount,
+      dailySupplyAmount: dailySupplyAmount ?? this.dailySupplyAmount,
+      solarExportAmount: solarExportAmount ?? this.solarExportAmount,
+      billReliefAmount: billReliefAmount ?? this.billReliefAmount,
+      creditNonBillableAmount:
+          creditNonBillableAmount ?? this.creditNonBillableAmount,
+      reversedChargeAmount: reversedChargeAmount ?? this.reversedChargeAmount,
+      peakKwh: peakKwh ?? this.peakKwh,
+      offPeakKwh: offPeakKwh ?? this.offPeakKwh,
+      shoulderKwh: shoulderKwh ?? this.shoulderKwh,
+      solarExportKwh: solarExportKwh ?? this.solarExportKwh,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<DateTime>(endDate.value);
+    }
+    if (retailer.present) {
+      map['retailer'] = Variable<String>(retailer.value);
+    }
+    if (planName.present) {
+      map['plan_name'] = Variable<String>(planName.value);
+    }
+    if (peakAmount.present) {
+      map['peak_amount'] = Variable<double>(peakAmount.value);
+    }
+    if (offPeakAmount.present) {
+      map['off_peak_amount'] = Variable<double>(offPeakAmount.value);
+    }
+    if (shoulderAmount.present) {
+      map['shoulder_amount'] = Variable<double>(shoulderAmount.value);
+    }
+    if (dailySupplyAmount.present) {
+      map['daily_supply_amount'] = Variable<double>(dailySupplyAmount.value);
+    }
+    if (solarExportAmount.present) {
+      map['solar_export_amount'] = Variable<double>(solarExportAmount.value);
+    }
+    if (billReliefAmount.present) {
+      map['bill_relief_amount'] = Variable<double>(billReliefAmount.value);
+    }
+    if (creditNonBillableAmount.present) {
+      map['credit_non_billable_amount'] = Variable<double>(
+        creditNonBillableAmount.value,
+      );
+    }
+    if (reversedChargeAmount.present) {
+      map['reversed_charge_amount'] = Variable<double>(
+        reversedChargeAmount.value,
+      );
+    }
+    if (peakKwh.present) {
+      map['peak_kwh'] = Variable<double>(peakKwh.value);
+    }
+    if (offPeakKwh.present) {
+      map['off_peak_kwh'] = Variable<double>(offPeakKwh.value);
+    }
+    if (shoulderKwh.present) {
+      map['shoulder_kwh'] = Variable<double>(shoulderKwh.value);
+    }
+    if (solarExportKwh.present) {
+      map['solar_export_kwh'] = Variable<double>(solarExportKwh.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ElectricityBillsCompanion(')
+          ..write('id: $id, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('retailer: $retailer, ')
+          ..write('planName: $planName, ')
+          ..write('peakAmount: $peakAmount, ')
+          ..write('offPeakAmount: $offPeakAmount, ')
+          ..write('shoulderAmount: $shoulderAmount, ')
+          ..write('dailySupplyAmount: $dailySupplyAmount, ')
+          ..write('solarExportAmount: $solarExportAmount, ')
+          ..write('billReliefAmount: $billReliefAmount, ')
+          ..write('creditNonBillableAmount: $creditNonBillableAmount, ')
+          ..write('reversedChargeAmount: $reversedChargeAmount, ')
+          ..write('peakKwh: $peakKwh, ')
+          ..write('offPeakKwh: $offPeakKwh, ')
+          ..write('shoulderKwh: $shoulderKwh, ')
+          ..write('solarExportKwh: $solarExportKwh, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ElectricityBillPeriodsTable extends ElectricityBillPeriods
+    with TableInfo<$ElectricityBillPeriodsTable, ElectricityBillPeriodRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ElectricityBillPeriodsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _billIdMeta = const VerificationMeta('billId');
+  @override
+  late final GeneratedColumn<int> billId = GeneratedColumn<int>(
+    'bill_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES electricity_bills (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _segmentIndexMeta = const VerificationMeta(
+    'segmentIndex',
+  );
+  @override
+  late final GeneratedColumn<int> segmentIndex = GeneratedColumn<int>(
+    'segment_index',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _startDateMeta = const VerificationMeta(
+    'startDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> startDate = GeneratedColumn<DateTime>(
+    'start_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _endDateMeta = const VerificationMeta(
+    'endDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> endDate = GeneratedColumn<DateTime>(
+    'end_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taxYearEndMeta = const VerificationMeta(
+    'taxYearEnd',
+  );
+  @override
+  late final GeneratedColumn<int> taxYearEnd = GeneratedColumn<int>(
+    'tax_year_end',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _daysMeta = const VerificationMeta('days');
+  @override
+  late final GeneratedColumn<int> days = GeneratedColumn<int>(
+    'days',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _peakAmountMeta = const VerificationMeta(
+    'peakAmount',
+  );
+  @override
+  late final GeneratedColumn<double> peakAmount = GeneratedColumn<double>(
+    'peak_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _offPeakAmountMeta = const VerificationMeta(
+    'offPeakAmount',
+  );
+  @override
+  late final GeneratedColumn<double> offPeakAmount = GeneratedColumn<double>(
+    'off_peak_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _shoulderAmountMeta = const VerificationMeta(
+    'shoulderAmount',
+  );
+  @override
+  late final GeneratedColumn<double> shoulderAmount = GeneratedColumn<double>(
+    'shoulder_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _dailySupplyAmountMeta = const VerificationMeta(
+    'dailySupplyAmount',
+  );
+  @override
+  late final GeneratedColumn<double> dailySupplyAmount =
+      GeneratedColumn<double>(
+        'daily_supply_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _solarExportAmountMeta = const VerificationMeta(
+    'solarExportAmount',
+  );
+  @override
+  late final GeneratedColumn<double> solarExportAmount =
+      GeneratedColumn<double>(
+        'solar_export_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _billReliefAmountMeta = const VerificationMeta(
+    'billReliefAmount',
+  );
+  @override
+  late final GeneratedColumn<double> billReliefAmount = GeneratedColumn<double>(
+    'bill_relief_amount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _creditNonBillableAmountMeta =
+      const VerificationMeta('creditNonBillableAmount');
+  @override
+  late final GeneratedColumn<double> creditNonBillableAmount =
+      GeneratedColumn<double>(
+        'credit_non_billable_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _reversedChargeAmountMeta =
+      const VerificationMeta('reversedChargeAmount');
+  @override
+  late final GeneratedColumn<double> reversedChargeAmount =
+      GeneratedColumn<double>(
+        'reversed_charge_amount',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _peakKwhMeta = const VerificationMeta(
+    'peakKwh',
+  );
+  @override
+  late final GeneratedColumn<double> peakKwh = GeneratedColumn<double>(
+    'peak_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _offPeakKwhMeta = const VerificationMeta(
+    'offPeakKwh',
+  );
+  @override
+  late final GeneratedColumn<double> offPeakKwh = GeneratedColumn<double>(
+    'off_peak_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _shoulderKwhMeta = const VerificationMeta(
+    'shoulderKwh',
+  );
+  @override
+  late final GeneratedColumn<double> shoulderKwh = GeneratedColumn<double>(
+    'shoulder_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _solarExportKwhMeta = const VerificationMeta(
+    'solarExportKwh',
+  );
+  @override
+  late final GeneratedColumn<double> solarExportKwh = GeneratedColumn<double>(
+    'solar_export_kwh',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    billId,
+    segmentIndex,
+    startDate,
+    endDate,
+    taxYearEnd,
+    days,
+    peakAmount,
+    offPeakAmount,
+    shoulderAmount,
+    dailySupplyAmount,
+    solarExportAmount,
+    billReliefAmount,
+    creditNonBillableAmount,
+    reversedChargeAmount,
+    peakKwh,
+    offPeakKwh,
+    shoulderKwh,
+    solarExportKwh,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'electricity_bill_periods';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ElectricityBillPeriodRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bill_id')) {
+      context.handle(
+        _billIdMeta,
+        billId.isAcceptableOrUnknown(data['bill_id']!, _billIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_billIdMeta);
+    }
+    if (data.containsKey('segment_index')) {
+      context.handle(
+        _segmentIndexMeta,
+        segmentIndex.isAcceptableOrUnknown(
+          data['segment_index']!,
+          _segmentIndexMeta,
+        ),
+      );
+    }
+    if (data.containsKey('start_date')) {
+      context.handle(
+        _startDateMeta,
+        startDate.isAcceptableOrUnknown(data['start_date']!, _startDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_startDateMeta);
+    }
+    if (data.containsKey('end_date')) {
+      context.handle(
+        _endDateMeta,
+        endDate.isAcceptableOrUnknown(data['end_date']!, _endDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_endDateMeta);
+    }
+    if (data.containsKey('tax_year_end')) {
+      context.handle(
+        _taxYearEndMeta,
+        taxYearEnd.isAcceptableOrUnknown(
+          data['tax_year_end']!,
+          _taxYearEndMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_taxYearEndMeta);
+    }
+    if (data.containsKey('days')) {
+      context.handle(
+        _daysMeta,
+        days.isAcceptableOrUnknown(data['days']!, _daysMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_daysMeta);
+    }
+    if (data.containsKey('peak_amount')) {
+      context.handle(
+        _peakAmountMeta,
+        peakAmount.isAcceptableOrUnknown(data['peak_amount']!, _peakAmountMeta),
+      );
+    }
+    if (data.containsKey('off_peak_amount')) {
+      context.handle(
+        _offPeakAmountMeta,
+        offPeakAmount.isAcceptableOrUnknown(
+          data['off_peak_amount']!,
+          _offPeakAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shoulder_amount')) {
+      context.handle(
+        _shoulderAmountMeta,
+        shoulderAmount.isAcceptableOrUnknown(
+          data['shoulder_amount']!,
+          _shoulderAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('daily_supply_amount')) {
+      context.handle(
+        _dailySupplyAmountMeta,
+        dailySupplyAmount.isAcceptableOrUnknown(
+          data['daily_supply_amount']!,
+          _dailySupplyAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('solar_export_amount')) {
+      context.handle(
+        _solarExportAmountMeta,
+        solarExportAmount.isAcceptableOrUnknown(
+          data['solar_export_amount']!,
+          _solarExportAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('bill_relief_amount')) {
+      context.handle(
+        _billReliefAmountMeta,
+        billReliefAmount.isAcceptableOrUnknown(
+          data['bill_relief_amount']!,
+          _billReliefAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('credit_non_billable_amount')) {
+      context.handle(
+        _creditNonBillableAmountMeta,
+        creditNonBillableAmount.isAcceptableOrUnknown(
+          data['credit_non_billable_amount']!,
+          _creditNonBillableAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('reversed_charge_amount')) {
+      context.handle(
+        _reversedChargeAmountMeta,
+        reversedChargeAmount.isAcceptableOrUnknown(
+          data['reversed_charge_amount']!,
+          _reversedChargeAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('peak_kwh')) {
+      context.handle(
+        _peakKwhMeta,
+        peakKwh.isAcceptableOrUnknown(data['peak_kwh']!, _peakKwhMeta),
+      );
+    }
+    if (data.containsKey('off_peak_kwh')) {
+      context.handle(
+        _offPeakKwhMeta,
+        offPeakKwh.isAcceptableOrUnknown(
+          data['off_peak_kwh']!,
+          _offPeakKwhMeta,
+        ),
+      );
+    }
+    if (data.containsKey('shoulder_kwh')) {
+      context.handle(
+        _shoulderKwhMeta,
+        shoulderKwh.isAcceptableOrUnknown(
+          data['shoulder_kwh']!,
+          _shoulderKwhMeta,
+        ),
+      );
+    }
+    if (data.containsKey('solar_export_kwh')) {
+      context.handle(
+        _solarExportKwhMeta,
+        solarExportKwh.isAcceptableOrUnknown(
+          data['solar_export_kwh']!,
+          _solarExportKwhMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ElectricityBillPeriodRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ElectricityBillPeriodRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      billId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bill_id'],
+      )!,
+      segmentIndex: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}segment_index'],
+      )!,
+      startDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}start_date'],
+      )!,
+      endDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}end_date'],
+      )!,
+      taxYearEnd: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}tax_year_end'],
+      )!,
+      days: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}days'],
+      )!,
+      peakAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peak_amount'],
+      )!,
+      offPeakAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}off_peak_amount'],
+      )!,
+      shoulderAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}shoulder_amount'],
+      )!,
+      dailySupplyAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}daily_supply_amount'],
+      )!,
+      solarExportAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}solar_export_amount'],
+      )!,
+      billReliefAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}bill_relief_amount'],
+      )!,
+      creditNonBillableAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}credit_non_billable_amount'],
+      )!,
+      reversedChargeAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}reversed_charge_amount'],
+      )!,
+      peakKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}peak_kwh'],
+      ),
+      offPeakKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}off_peak_kwh'],
+      ),
+      shoulderKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}shoulder_kwh'],
+      ),
+      solarExportKwh: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}solar_export_kwh'],
+      ),
+    );
+  }
+
+  @override
+  $ElectricityBillPeriodsTable createAlias(String alias) {
+    return $ElectricityBillPeriodsTable(attachedDatabase, alias);
+  }
+}
+
+class ElectricityBillPeriodRow extends DataClass
+    implements Insertable<ElectricityBillPeriodRow> {
+  final int id;
+  final int billId;
+  final int segmentIndex;
+  final DateTime startDate;
+  final DateTime endDate;
+  final int taxYearEnd;
+  final int days;
+  final double peakAmount;
+  final double offPeakAmount;
+  final double shoulderAmount;
+  final double dailySupplyAmount;
+  final double solarExportAmount;
+  final double billReliefAmount;
+  final double creditNonBillableAmount;
+  final double reversedChargeAmount;
+  final double? peakKwh;
+  final double? offPeakKwh;
+  final double? shoulderKwh;
+  final double? solarExportKwh;
+  const ElectricityBillPeriodRow({
+    required this.id,
+    required this.billId,
+    required this.segmentIndex,
+    required this.startDate,
+    required this.endDate,
+    required this.taxYearEnd,
+    required this.days,
+    required this.peakAmount,
+    required this.offPeakAmount,
+    required this.shoulderAmount,
+    required this.dailySupplyAmount,
+    required this.solarExportAmount,
+    required this.billReliefAmount,
+    required this.creditNonBillableAmount,
+    required this.reversedChargeAmount,
+    this.peakKwh,
+    this.offPeakKwh,
+    this.shoulderKwh,
+    this.solarExportKwh,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['bill_id'] = Variable<int>(billId);
+    map['segment_index'] = Variable<int>(segmentIndex);
+    map['start_date'] = Variable<DateTime>(startDate);
+    map['end_date'] = Variable<DateTime>(endDate);
+    map['tax_year_end'] = Variable<int>(taxYearEnd);
+    map['days'] = Variable<int>(days);
+    map['peak_amount'] = Variable<double>(peakAmount);
+    map['off_peak_amount'] = Variable<double>(offPeakAmount);
+    map['shoulder_amount'] = Variable<double>(shoulderAmount);
+    map['daily_supply_amount'] = Variable<double>(dailySupplyAmount);
+    map['solar_export_amount'] = Variable<double>(solarExportAmount);
+    map['bill_relief_amount'] = Variable<double>(billReliefAmount);
+    map['credit_non_billable_amount'] = Variable<double>(
+      creditNonBillableAmount,
+    );
+    map['reversed_charge_amount'] = Variable<double>(reversedChargeAmount);
+    if (!nullToAbsent || peakKwh != null) {
+      map['peak_kwh'] = Variable<double>(peakKwh);
+    }
+    if (!nullToAbsent || offPeakKwh != null) {
+      map['off_peak_kwh'] = Variable<double>(offPeakKwh);
+    }
+    if (!nullToAbsent || shoulderKwh != null) {
+      map['shoulder_kwh'] = Variable<double>(shoulderKwh);
+    }
+    if (!nullToAbsent || solarExportKwh != null) {
+      map['solar_export_kwh'] = Variable<double>(solarExportKwh);
+    }
+    return map;
+  }
+
+  ElectricityBillPeriodsCompanion toCompanion(bool nullToAbsent) {
+    return ElectricityBillPeriodsCompanion(
+      id: Value(id),
+      billId: Value(billId),
+      segmentIndex: Value(segmentIndex),
+      startDate: Value(startDate),
+      endDate: Value(endDate),
+      taxYearEnd: Value(taxYearEnd),
+      days: Value(days),
+      peakAmount: Value(peakAmount),
+      offPeakAmount: Value(offPeakAmount),
+      shoulderAmount: Value(shoulderAmount),
+      dailySupplyAmount: Value(dailySupplyAmount),
+      solarExportAmount: Value(solarExportAmount),
+      billReliefAmount: Value(billReliefAmount),
+      creditNonBillableAmount: Value(creditNonBillableAmount),
+      reversedChargeAmount: Value(reversedChargeAmount),
+      peakKwh: peakKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(peakKwh),
+      offPeakKwh: offPeakKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(offPeakKwh),
+      shoulderKwh: shoulderKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(shoulderKwh),
+      solarExportKwh: solarExportKwh == null && nullToAbsent
+          ? const Value.absent()
+          : Value(solarExportKwh),
+    );
+  }
+
+  factory ElectricityBillPeriodRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ElectricityBillPeriodRow(
+      id: serializer.fromJson<int>(json['id']),
+      billId: serializer.fromJson<int>(json['billId']),
+      segmentIndex: serializer.fromJson<int>(json['segmentIndex']),
+      startDate: serializer.fromJson<DateTime>(json['startDate']),
+      endDate: serializer.fromJson<DateTime>(json['endDate']),
+      taxYearEnd: serializer.fromJson<int>(json['taxYearEnd']),
+      days: serializer.fromJson<int>(json['days']),
+      peakAmount: serializer.fromJson<double>(json['peakAmount']),
+      offPeakAmount: serializer.fromJson<double>(json['offPeakAmount']),
+      shoulderAmount: serializer.fromJson<double>(json['shoulderAmount']),
+      dailySupplyAmount: serializer.fromJson<double>(json['dailySupplyAmount']),
+      solarExportAmount: serializer.fromJson<double>(json['solarExportAmount']),
+      billReliefAmount: serializer.fromJson<double>(json['billReliefAmount']),
+      creditNonBillableAmount: serializer.fromJson<double>(
+        json['creditNonBillableAmount'],
+      ),
+      reversedChargeAmount: serializer.fromJson<double>(
+        json['reversedChargeAmount'],
+      ),
+      peakKwh: serializer.fromJson<double?>(json['peakKwh']),
+      offPeakKwh: serializer.fromJson<double?>(json['offPeakKwh']),
+      shoulderKwh: serializer.fromJson<double?>(json['shoulderKwh']),
+      solarExportKwh: serializer.fromJson<double?>(json['solarExportKwh']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'billId': serializer.toJson<int>(billId),
+      'segmentIndex': serializer.toJson<int>(segmentIndex),
+      'startDate': serializer.toJson<DateTime>(startDate),
+      'endDate': serializer.toJson<DateTime>(endDate),
+      'taxYearEnd': serializer.toJson<int>(taxYearEnd),
+      'days': serializer.toJson<int>(days),
+      'peakAmount': serializer.toJson<double>(peakAmount),
+      'offPeakAmount': serializer.toJson<double>(offPeakAmount),
+      'shoulderAmount': serializer.toJson<double>(shoulderAmount),
+      'dailySupplyAmount': serializer.toJson<double>(dailySupplyAmount),
+      'solarExportAmount': serializer.toJson<double>(solarExportAmount),
+      'billReliefAmount': serializer.toJson<double>(billReliefAmount),
+      'creditNonBillableAmount': serializer.toJson<double>(
+        creditNonBillableAmount,
+      ),
+      'reversedChargeAmount': serializer.toJson<double>(reversedChargeAmount),
+      'peakKwh': serializer.toJson<double?>(peakKwh),
+      'offPeakKwh': serializer.toJson<double?>(offPeakKwh),
+      'shoulderKwh': serializer.toJson<double?>(shoulderKwh),
+      'solarExportKwh': serializer.toJson<double?>(solarExportKwh),
+    };
+  }
+
+  ElectricityBillPeriodRow copyWith({
+    int? id,
+    int? billId,
+    int? segmentIndex,
+    DateTime? startDate,
+    DateTime? endDate,
+    int? taxYearEnd,
+    int? days,
+    double? peakAmount,
+    double? offPeakAmount,
+    double? shoulderAmount,
+    double? dailySupplyAmount,
+    double? solarExportAmount,
+    double? billReliefAmount,
+    double? creditNonBillableAmount,
+    double? reversedChargeAmount,
+    Value<double?> peakKwh = const Value.absent(),
+    Value<double?> offPeakKwh = const Value.absent(),
+    Value<double?> shoulderKwh = const Value.absent(),
+    Value<double?> solarExportKwh = const Value.absent(),
+  }) => ElectricityBillPeriodRow(
+    id: id ?? this.id,
+    billId: billId ?? this.billId,
+    segmentIndex: segmentIndex ?? this.segmentIndex,
+    startDate: startDate ?? this.startDate,
+    endDate: endDate ?? this.endDate,
+    taxYearEnd: taxYearEnd ?? this.taxYearEnd,
+    days: days ?? this.days,
+    peakAmount: peakAmount ?? this.peakAmount,
+    offPeakAmount: offPeakAmount ?? this.offPeakAmount,
+    shoulderAmount: shoulderAmount ?? this.shoulderAmount,
+    dailySupplyAmount: dailySupplyAmount ?? this.dailySupplyAmount,
+    solarExportAmount: solarExportAmount ?? this.solarExportAmount,
+    billReliefAmount: billReliefAmount ?? this.billReliefAmount,
+    creditNonBillableAmount:
+        creditNonBillableAmount ?? this.creditNonBillableAmount,
+    reversedChargeAmount: reversedChargeAmount ?? this.reversedChargeAmount,
+    peakKwh: peakKwh.present ? peakKwh.value : this.peakKwh,
+    offPeakKwh: offPeakKwh.present ? offPeakKwh.value : this.offPeakKwh,
+    shoulderKwh: shoulderKwh.present ? shoulderKwh.value : this.shoulderKwh,
+    solarExportKwh: solarExportKwh.present
+        ? solarExportKwh.value
+        : this.solarExportKwh,
+  );
+  ElectricityBillPeriodRow copyWithCompanion(
+    ElectricityBillPeriodsCompanion data,
+  ) {
+    return ElectricityBillPeriodRow(
+      id: data.id.present ? data.id.value : this.id,
+      billId: data.billId.present ? data.billId.value : this.billId,
+      segmentIndex: data.segmentIndex.present
+          ? data.segmentIndex.value
+          : this.segmentIndex,
+      startDate: data.startDate.present ? data.startDate.value : this.startDate,
+      endDate: data.endDate.present ? data.endDate.value : this.endDate,
+      taxYearEnd: data.taxYearEnd.present
+          ? data.taxYearEnd.value
+          : this.taxYearEnd,
+      days: data.days.present ? data.days.value : this.days,
+      peakAmount: data.peakAmount.present
+          ? data.peakAmount.value
+          : this.peakAmount,
+      offPeakAmount: data.offPeakAmount.present
+          ? data.offPeakAmount.value
+          : this.offPeakAmount,
+      shoulderAmount: data.shoulderAmount.present
+          ? data.shoulderAmount.value
+          : this.shoulderAmount,
+      dailySupplyAmount: data.dailySupplyAmount.present
+          ? data.dailySupplyAmount.value
+          : this.dailySupplyAmount,
+      solarExportAmount: data.solarExportAmount.present
+          ? data.solarExportAmount.value
+          : this.solarExportAmount,
+      billReliefAmount: data.billReliefAmount.present
+          ? data.billReliefAmount.value
+          : this.billReliefAmount,
+      creditNonBillableAmount: data.creditNonBillableAmount.present
+          ? data.creditNonBillableAmount.value
+          : this.creditNonBillableAmount,
+      reversedChargeAmount: data.reversedChargeAmount.present
+          ? data.reversedChargeAmount.value
+          : this.reversedChargeAmount,
+      peakKwh: data.peakKwh.present ? data.peakKwh.value : this.peakKwh,
+      offPeakKwh: data.offPeakKwh.present
+          ? data.offPeakKwh.value
+          : this.offPeakKwh,
+      shoulderKwh: data.shoulderKwh.present
+          ? data.shoulderKwh.value
+          : this.shoulderKwh,
+      solarExportKwh: data.solarExportKwh.present
+          ? data.solarExportKwh.value
+          : this.solarExportKwh,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ElectricityBillPeriodRow(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('segmentIndex: $segmentIndex, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('taxYearEnd: $taxYearEnd, ')
+          ..write('days: $days, ')
+          ..write('peakAmount: $peakAmount, ')
+          ..write('offPeakAmount: $offPeakAmount, ')
+          ..write('shoulderAmount: $shoulderAmount, ')
+          ..write('dailySupplyAmount: $dailySupplyAmount, ')
+          ..write('solarExportAmount: $solarExportAmount, ')
+          ..write('billReliefAmount: $billReliefAmount, ')
+          ..write('creditNonBillableAmount: $creditNonBillableAmount, ')
+          ..write('reversedChargeAmount: $reversedChargeAmount, ')
+          ..write('peakKwh: $peakKwh, ')
+          ..write('offPeakKwh: $offPeakKwh, ')
+          ..write('shoulderKwh: $shoulderKwh, ')
+          ..write('solarExportKwh: $solarExportKwh')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    billId,
+    segmentIndex,
+    startDate,
+    endDate,
+    taxYearEnd,
+    days,
+    peakAmount,
+    offPeakAmount,
+    shoulderAmount,
+    dailySupplyAmount,
+    solarExportAmount,
+    billReliefAmount,
+    creditNonBillableAmount,
+    reversedChargeAmount,
+    peakKwh,
+    offPeakKwh,
+    shoulderKwh,
+    solarExportKwh,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ElectricityBillPeriodRow &&
+          other.id == this.id &&
+          other.billId == this.billId &&
+          other.segmentIndex == this.segmentIndex &&
+          other.startDate == this.startDate &&
+          other.endDate == this.endDate &&
+          other.taxYearEnd == this.taxYearEnd &&
+          other.days == this.days &&
+          other.peakAmount == this.peakAmount &&
+          other.offPeakAmount == this.offPeakAmount &&
+          other.shoulderAmount == this.shoulderAmount &&
+          other.dailySupplyAmount == this.dailySupplyAmount &&
+          other.solarExportAmount == this.solarExportAmount &&
+          other.billReliefAmount == this.billReliefAmount &&
+          other.creditNonBillableAmount == this.creditNonBillableAmount &&
+          other.reversedChargeAmount == this.reversedChargeAmount &&
+          other.peakKwh == this.peakKwh &&
+          other.offPeakKwh == this.offPeakKwh &&
+          other.shoulderKwh == this.shoulderKwh &&
+          other.solarExportKwh == this.solarExportKwh);
+}
+
+class ElectricityBillPeriodsCompanion
+    extends UpdateCompanion<ElectricityBillPeriodRow> {
+  final Value<int> id;
+  final Value<int> billId;
+  final Value<int> segmentIndex;
+  final Value<DateTime> startDate;
+  final Value<DateTime> endDate;
+  final Value<int> taxYearEnd;
+  final Value<int> days;
+  final Value<double> peakAmount;
+  final Value<double> offPeakAmount;
+  final Value<double> shoulderAmount;
+  final Value<double> dailySupplyAmount;
+  final Value<double> solarExportAmount;
+  final Value<double> billReliefAmount;
+  final Value<double> creditNonBillableAmount;
+  final Value<double> reversedChargeAmount;
+  final Value<double?> peakKwh;
+  final Value<double?> offPeakKwh;
+  final Value<double?> shoulderKwh;
+  final Value<double?> solarExportKwh;
+  const ElectricityBillPeriodsCompanion({
+    this.id = const Value.absent(),
+    this.billId = const Value.absent(),
+    this.segmentIndex = const Value.absent(),
+    this.startDate = const Value.absent(),
+    this.endDate = const Value.absent(),
+    this.taxYearEnd = const Value.absent(),
+    this.days = const Value.absent(),
+    this.peakAmount = const Value.absent(),
+    this.offPeakAmount = const Value.absent(),
+    this.shoulderAmount = const Value.absent(),
+    this.dailySupplyAmount = const Value.absent(),
+    this.solarExportAmount = const Value.absent(),
+    this.billReliefAmount = const Value.absent(),
+    this.creditNonBillableAmount = const Value.absent(),
+    this.reversedChargeAmount = const Value.absent(),
+    this.peakKwh = const Value.absent(),
+    this.offPeakKwh = const Value.absent(),
+    this.shoulderKwh = const Value.absent(),
+    this.solarExportKwh = const Value.absent(),
+  });
+  ElectricityBillPeriodsCompanion.insert({
+    this.id = const Value.absent(),
+    required int billId,
+    this.segmentIndex = const Value.absent(),
+    required DateTime startDate,
+    required DateTime endDate,
+    required int taxYearEnd,
+    required int days,
+    this.peakAmount = const Value.absent(),
+    this.offPeakAmount = const Value.absent(),
+    this.shoulderAmount = const Value.absent(),
+    this.dailySupplyAmount = const Value.absent(),
+    this.solarExportAmount = const Value.absent(),
+    this.billReliefAmount = const Value.absent(),
+    this.creditNonBillableAmount = const Value.absent(),
+    this.reversedChargeAmount = const Value.absent(),
+    this.peakKwh = const Value.absent(),
+    this.offPeakKwh = const Value.absent(),
+    this.shoulderKwh = const Value.absent(),
+    this.solarExportKwh = const Value.absent(),
+  }) : billId = Value(billId),
+       startDate = Value(startDate),
+       endDate = Value(endDate),
+       taxYearEnd = Value(taxYearEnd),
+       days = Value(days);
+  static Insertable<ElectricityBillPeriodRow> custom({
+    Expression<int>? id,
+    Expression<int>? billId,
+    Expression<int>? segmentIndex,
+    Expression<DateTime>? startDate,
+    Expression<DateTime>? endDate,
+    Expression<int>? taxYearEnd,
+    Expression<int>? days,
+    Expression<double>? peakAmount,
+    Expression<double>? offPeakAmount,
+    Expression<double>? shoulderAmount,
+    Expression<double>? dailySupplyAmount,
+    Expression<double>? solarExportAmount,
+    Expression<double>? billReliefAmount,
+    Expression<double>? creditNonBillableAmount,
+    Expression<double>? reversedChargeAmount,
+    Expression<double>? peakKwh,
+    Expression<double>? offPeakKwh,
+    Expression<double>? shoulderKwh,
+    Expression<double>? solarExportKwh,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (billId != null) 'bill_id': billId,
+      if (segmentIndex != null) 'segment_index': segmentIndex,
+      if (startDate != null) 'start_date': startDate,
+      if (endDate != null) 'end_date': endDate,
+      if (taxYearEnd != null) 'tax_year_end': taxYearEnd,
+      if (days != null) 'days': days,
+      if (peakAmount != null) 'peak_amount': peakAmount,
+      if (offPeakAmount != null) 'off_peak_amount': offPeakAmount,
+      if (shoulderAmount != null) 'shoulder_amount': shoulderAmount,
+      if (dailySupplyAmount != null) 'daily_supply_amount': dailySupplyAmount,
+      if (solarExportAmount != null) 'solar_export_amount': solarExportAmount,
+      if (billReliefAmount != null) 'bill_relief_amount': billReliefAmount,
+      if (creditNonBillableAmount != null)
+        'credit_non_billable_amount': creditNonBillableAmount,
+      if (reversedChargeAmount != null)
+        'reversed_charge_amount': reversedChargeAmount,
+      if (peakKwh != null) 'peak_kwh': peakKwh,
+      if (offPeakKwh != null) 'off_peak_kwh': offPeakKwh,
+      if (shoulderKwh != null) 'shoulder_kwh': shoulderKwh,
+      if (solarExportKwh != null) 'solar_export_kwh': solarExportKwh,
+    });
+  }
+
+  ElectricityBillPeriodsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? billId,
+    Value<int>? segmentIndex,
+    Value<DateTime>? startDate,
+    Value<DateTime>? endDate,
+    Value<int>? taxYearEnd,
+    Value<int>? days,
+    Value<double>? peakAmount,
+    Value<double>? offPeakAmount,
+    Value<double>? shoulderAmount,
+    Value<double>? dailySupplyAmount,
+    Value<double>? solarExportAmount,
+    Value<double>? billReliefAmount,
+    Value<double>? creditNonBillableAmount,
+    Value<double>? reversedChargeAmount,
+    Value<double?>? peakKwh,
+    Value<double?>? offPeakKwh,
+    Value<double?>? shoulderKwh,
+    Value<double?>? solarExportKwh,
+  }) {
+    return ElectricityBillPeriodsCompanion(
+      id: id ?? this.id,
+      billId: billId ?? this.billId,
+      segmentIndex: segmentIndex ?? this.segmentIndex,
+      startDate: startDate ?? this.startDate,
+      endDate: endDate ?? this.endDate,
+      taxYearEnd: taxYearEnd ?? this.taxYearEnd,
+      days: days ?? this.days,
+      peakAmount: peakAmount ?? this.peakAmount,
+      offPeakAmount: offPeakAmount ?? this.offPeakAmount,
+      shoulderAmount: shoulderAmount ?? this.shoulderAmount,
+      dailySupplyAmount: dailySupplyAmount ?? this.dailySupplyAmount,
+      solarExportAmount: solarExportAmount ?? this.solarExportAmount,
+      billReliefAmount: billReliefAmount ?? this.billReliefAmount,
+      creditNonBillableAmount:
+          creditNonBillableAmount ?? this.creditNonBillableAmount,
+      reversedChargeAmount: reversedChargeAmount ?? this.reversedChargeAmount,
+      peakKwh: peakKwh ?? this.peakKwh,
+      offPeakKwh: offPeakKwh ?? this.offPeakKwh,
+      shoulderKwh: shoulderKwh ?? this.shoulderKwh,
+      solarExportKwh: solarExportKwh ?? this.solarExportKwh,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (billId.present) {
+      map['bill_id'] = Variable<int>(billId.value);
+    }
+    if (segmentIndex.present) {
+      map['segment_index'] = Variable<int>(segmentIndex.value);
+    }
+    if (startDate.present) {
+      map['start_date'] = Variable<DateTime>(startDate.value);
+    }
+    if (endDate.present) {
+      map['end_date'] = Variable<DateTime>(endDate.value);
+    }
+    if (taxYearEnd.present) {
+      map['tax_year_end'] = Variable<int>(taxYearEnd.value);
+    }
+    if (days.present) {
+      map['days'] = Variable<int>(days.value);
+    }
+    if (peakAmount.present) {
+      map['peak_amount'] = Variable<double>(peakAmount.value);
+    }
+    if (offPeakAmount.present) {
+      map['off_peak_amount'] = Variable<double>(offPeakAmount.value);
+    }
+    if (shoulderAmount.present) {
+      map['shoulder_amount'] = Variable<double>(shoulderAmount.value);
+    }
+    if (dailySupplyAmount.present) {
+      map['daily_supply_amount'] = Variable<double>(dailySupplyAmount.value);
+    }
+    if (solarExportAmount.present) {
+      map['solar_export_amount'] = Variable<double>(solarExportAmount.value);
+    }
+    if (billReliefAmount.present) {
+      map['bill_relief_amount'] = Variable<double>(billReliefAmount.value);
+    }
+    if (creditNonBillableAmount.present) {
+      map['credit_non_billable_amount'] = Variable<double>(
+        creditNonBillableAmount.value,
+      );
+    }
+    if (reversedChargeAmount.present) {
+      map['reversed_charge_amount'] = Variable<double>(
+        reversedChargeAmount.value,
+      );
+    }
+    if (peakKwh.present) {
+      map['peak_kwh'] = Variable<double>(peakKwh.value);
+    }
+    if (offPeakKwh.present) {
+      map['off_peak_kwh'] = Variable<double>(offPeakKwh.value);
+    }
+    if (shoulderKwh.present) {
+      map['shoulder_kwh'] = Variable<double>(shoulderKwh.value);
+    }
+    if (solarExportKwh.present) {
+      map['solar_export_kwh'] = Variable<double>(solarExportKwh.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ElectricityBillPeriodsCompanion(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('segmentIndex: $segmentIndex, ')
+          ..write('startDate: $startDate, ')
+          ..write('endDate: $endDate, ')
+          ..write('taxYearEnd: $taxYearEnd, ')
+          ..write('days: $days, ')
+          ..write('peakAmount: $peakAmount, ')
+          ..write('offPeakAmount: $offPeakAmount, ')
+          ..write('shoulderAmount: $shoulderAmount, ')
+          ..write('dailySupplyAmount: $dailySupplyAmount, ')
+          ..write('solarExportAmount: $solarExportAmount, ')
+          ..write('billReliefAmount: $billReliefAmount, ')
+          ..write('creditNonBillableAmount: $creditNonBillableAmount, ')
+          ..write('reversedChargeAmount: $reversedChargeAmount, ')
+          ..write('peakKwh: $peakKwh, ')
+          ..write('offPeakKwh: $offPeakKwh, ')
+          ..write('shoulderKwh: $shoulderKwh, ')
+          ..write('solarExportKwh: $solarExportKwh')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -10924,7 +13164,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $StagedTransactionsTable stagedTransactions =
       $StagedTransactionsTable(this);
   late final $TransactionsTable transactions = $TransactionsTable(this);
+  late final $ElectricityBillsTable electricityBills = $ElectricityBillsTable(
+    this,
+  );
+  late final $ElectricityBillPeriodsTable electricityBillPeriods =
+      $ElectricityBillPeriodsTable(this);
   late final IncomeExpenseDao incomeExpenseDao = IncomeExpenseDao(
+    this as AppDatabase,
+  );
+  late final ElectricityDao electricityDao = ElectricityDao(
     this as AppDatabase,
   );
   @override
@@ -10952,6 +13200,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     stagedRawTransactions,
     stagedTransactions,
     transactions,
+    electricityBills,
+    electricityBillPeriods,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -11091,6 +13341,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
         limitUpdateKind: UpdateKind.delete,
       ),
       result: [TableUpdate('transactions', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'electricity_bills',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('electricity_bill_periods', kind: UpdateKind.delete),
+      ],
     ),
   ]);
 }
@@ -21540,6 +23799,1259 @@ typedef $$TransactionsTableProcessedTableManager =
         bool serviceId,
       })
     >;
+typedef $$ElectricityBillsTableCreateCompanionBuilder =
+    ElectricityBillsCompanion Function({
+      Value<int> id,
+      required DateTime startDate,
+      required DateTime endDate,
+      Value<String?> retailer,
+      Value<String?> planName,
+      Value<double> peakAmount,
+      Value<double> offPeakAmount,
+      Value<double> shoulderAmount,
+      Value<double> dailySupplyAmount,
+      Value<double> solarExportAmount,
+      Value<double> billReliefAmount,
+      Value<double> creditNonBillableAmount,
+      Value<double> reversedChargeAmount,
+      Value<double?> peakKwh,
+      Value<double?> offPeakKwh,
+      Value<double?> shoulderKwh,
+      Value<double?> solarExportKwh,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+typedef $$ElectricityBillsTableUpdateCompanionBuilder =
+    ElectricityBillsCompanion Function({
+      Value<int> id,
+      Value<DateTime> startDate,
+      Value<DateTime> endDate,
+      Value<String?> retailer,
+      Value<String?> planName,
+      Value<double> peakAmount,
+      Value<double> offPeakAmount,
+      Value<double> shoulderAmount,
+      Value<double> dailySupplyAmount,
+      Value<double> solarExportAmount,
+      Value<double> billReliefAmount,
+      Value<double> creditNonBillableAmount,
+      Value<double> reversedChargeAmount,
+      Value<double?> peakKwh,
+      Value<double?> offPeakKwh,
+      Value<double?> shoulderKwh,
+      Value<double?> solarExportKwh,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$ElectricityBillsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ElectricityBillsTable,
+          ElectricityBillRow
+        > {
+  $$ElectricityBillsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static MultiTypedResultKey<
+    $ElectricityBillPeriodsTable,
+    List<ElectricityBillPeriodRow>
+  >
+  _electricityBillPeriodsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.electricityBillPeriods,
+        aliasName: 'electricity_bills__id__electricity_bill_periods__bill_id',
+      );
+
+  $$ElectricityBillPeriodsTableProcessedTableManager
+  get electricityBillPeriodsRefs {
+    final manager = $$ElectricityBillPeriodsTableTableManager(
+      $_db,
+      $_db.electricityBillPeriods,
+    ).filter((f) => f.billId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _electricityBillPeriodsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$ElectricityBillsTableFilterComposer
+    extends Composer<_$AppDatabase, $ElectricityBillsTable> {
+  $$ElectricityBillsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get retailer => $composableBuilder(
+    column: $table.retailer,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get planName => $composableBuilder(
+    column: $table.planName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get peakKwh => $composableBuilder(
+    column: $table.peakKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> electricityBillPeriodsRefs(
+    Expression<bool> Function($$ElectricityBillPeriodsTableFilterComposer f) f,
+  ) {
+    final $$ElectricityBillPeriodsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.electricityBillPeriods,
+          getReferencedColumn: (t) => t.billId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ElectricityBillPeriodsTableFilterComposer(
+                $db: $db,
+                $table: $db.electricityBillPeriods,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ElectricityBillsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ElectricityBillsTable> {
+  $$ElectricityBillsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get retailer => $composableBuilder(
+    column: $table.retailer,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get planName => $composableBuilder(
+    column: $table.planName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get peakKwh => $composableBuilder(
+    column: $table.peakKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ElectricityBillsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ElectricityBillsTable> {
+  $$ElectricityBillsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<String> get retailer =>
+      $composableBuilder(column: $table.retailer, builder: (column) => column);
+
+  GeneratedColumn<String> get planName =>
+      $composableBuilder(column: $table.planName, builder: (column) => column);
+
+  GeneratedColumn<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get peakKwh =>
+      $composableBuilder(column: $table.peakKwh, builder: (column) => column);
+
+  GeneratedColumn<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  Expression<T> electricityBillPeriodsRefs<T extends Object>(
+    Expression<T> Function($$ElectricityBillPeriodsTableAnnotationComposer a) f,
+  ) {
+    final $$ElectricityBillPeriodsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.electricityBillPeriods,
+          getReferencedColumn: (t) => t.billId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$ElectricityBillPeriodsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.electricityBillPeriods,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$ElectricityBillsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ElectricityBillsTable,
+          ElectricityBillRow,
+          $$ElectricityBillsTableFilterComposer,
+          $$ElectricityBillsTableOrderingComposer,
+          $$ElectricityBillsTableAnnotationComposer,
+          $$ElectricityBillsTableCreateCompanionBuilder,
+          $$ElectricityBillsTableUpdateCompanionBuilder,
+          (ElectricityBillRow, $$ElectricityBillsTableReferences),
+          ElectricityBillRow,
+          PrefetchHooks Function({bool electricityBillPeriodsRefs})
+        > {
+  $$ElectricityBillsTableTableManager(
+    _$AppDatabase db,
+    $ElectricityBillsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ElectricityBillsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ElectricityBillsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ElectricityBillsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<DateTime> endDate = const Value.absent(),
+                Value<String?> retailer = const Value.absent(),
+                Value<String?> planName = const Value.absent(),
+                Value<double> peakAmount = const Value.absent(),
+                Value<double> offPeakAmount = const Value.absent(),
+                Value<double> shoulderAmount = const Value.absent(),
+                Value<double> dailySupplyAmount = const Value.absent(),
+                Value<double> solarExportAmount = const Value.absent(),
+                Value<double> billReliefAmount = const Value.absent(),
+                Value<double> creditNonBillableAmount = const Value.absent(),
+                Value<double> reversedChargeAmount = const Value.absent(),
+                Value<double?> peakKwh = const Value.absent(),
+                Value<double?> offPeakKwh = const Value.absent(),
+                Value<double?> shoulderKwh = const Value.absent(),
+                Value<double?> solarExportKwh = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => ElectricityBillsCompanion(
+                id: id,
+                startDate: startDate,
+                endDate: endDate,
+                retailer: retailer,
+                planName: planName,
+                peakAmount: peakAmount,
+                offPeakAmount: offPeakAmount,
+                shoulderAmount: shoulderAmount,
+                dailySupplyAmount: dailySupplyAmount,
+                solarExportAmount: solarExportAmount,
+                billReliefAmount: billReliefAmount,
+                creditNonBillableAmount: creditNonBillableAmount,
+                reversedChargeAmount: reversedChargeAmount,
+                peakKwh: peakKwh,
+                offPeakKwh: offPeakKwh,
+                shoulderKwh: shoulderKwh,
+                solarExportKwh: solarExportKwh,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required DateTime startDate,
+                required DateTime endDate,
+                Value<String?> retailer = const Value.absent(),
+                Value<String?> planName = const Value.absent(),
+                Value<double> peakAmount = const Value.absent(),
+                Value<double> offPeakAmount = const Value.absent(),
+                Value<double> shoulderAmount = const Value.absent(),
+                Value<double> dailySupplyAmount = const Value.absent(),
+                Value<double> solarExportAmount = const Value.absent(),
+                Value<double> billReliefAmount = const Value.absent(),
+                Value<double> creditNonBillableAmount = const Value.absent(),
+                Value<double> reversedChargeAmount = const Value.absent(),
+                Value<double?> peakKwh = const Value.absent(),
+                Value<double?> offPeakKwh = const Value.absent(),
+                Value<double?> shoulderKwh = const Value.absent(),
+                Value<double?> solarExportKwh = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => ElectricityBillsCompanion.insert(
+                id: id,
+                startDate: startDate,
+                endDate: endDate,
+                retailer: retailer,
+                planName: planName,
+                peakAmount: peakAmount,
+                offPeakAmount: offPeakAmount,
+                shoulderAmount: shoulderAmount,
+                dailySupplyAmount: dailySupplyAmount,
+                solarExportAmount: solarExportAmount,
+                billReliefAmount: billReliefAmount,
+                creditNonBillableAmount: creditNonBillableAmount,
+                reversedChargeAmount: reversedChargeAmount,
+                peakKwh: peakKwh,
+                offPeakKwh: offPeakKwh,
+                shoulderKwh: shoulderKwh,
+                solarExportKwh: solarExportKwh,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$ElectricityBillsTable, ElectricityBillRow>(
+                    table,
+                  ),
+                  $$ElectricityBillsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({electricityBillPeriodsRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [
+                if (electricityBillPeriodsRefs) db.electricityBillPeriods,
+              ],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (electricityBillPeriodsRefs)
+                    await $_getPrefetchedDataByColumns<
+                      ElectricityBillRow,
+                      $ElectricityBillsTable,
+                      ElectricityBillPeriodRow,
+                      $ElectricityBillPeriodsTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$ElectricityBillsTableReferences
+                          ._electricityBillPeriodsRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$ElectricityBillsTableReferences(
+                            db,
+                            table,
+                            p0,
+                          ).electricityBillPeriodsRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'bill_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ElectricityBillsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ElectricityBillsTable,
+      ElectricityBillRow,
+      $$ElectricityBillsTableFilterComposer,
+      $$ElectricityBillsTableOrderingComposer,
+      $$ElectricityBillsTableAnnotationComposer,
+      $$ElectricityBillsTableCreateCompanionBuilder,
+      $$ElectricityBillsTableUpdateCompanionBuilder,
+      (ElectricityBillRow, $$ElectricityBillsTableReferences),
+      ElectricityBillRow,
+      PrefetchHooks Function({bool electricityBillPeriodsRefs})
+    >;
+typedef $$ElectricityBillPeriodsTableCreateCompanionBuilder =
+    ElectricityBillPeriodsCompanion Function({
+      Value<int> id,
+      required int billId,
+      Value<int> segmentIndex,
+      required DateTime startDate,
+      required DateTime endDate,
+      required int taxYearEnd,
+      required int days,
+      Value<double> peakAmount,
+      Value<double> offPeakAmount,
+      Value<double> shoulderAmount,
+      Value<double> dailySupplyAmount,
+      Value<double> solarExportAmount,
+      Value<double> billReliefAmount,
+      Value<double> creditNonBillableAmount,
+      Value<double> reversedChargeAmount,
+      Value<double?> peakKwh,
+      Value<double?> offPeakKwh,
+      Value<double?> shoulderKwh,
+      Value<double?> solarExportKwh,
+    });
+typedef $$ElectricityBillPeriodsTableUpdateCompanionBuilder =
+    ElectricityBillPeriodsCompanion Function({
+      Value<int> id,
+      Value<int> billId,
+      Value<int> segmentIndex,
+      Value<DateTime> startDate,
+      Value<DateTime> endDate,
+      Value<int> taxYearEnd,
+      Value<int> days,
+      Value<double> peakAmount,
+      Value<double> offPeakAmount,
+      Value<double> shoulderAmount,
+      Value<double> dailySupplyAmount,
+      Value<double> solarExportAmount,
+      Value<double> billReliefAmount,
+      Value<double> creditNonBillableAmount,
+      Value<double> reversedChargeAmount,
+      Value<double?> peakKwh,
+      Value<double?> offPeakKwh,
+      Value<double?> shoulderKwh,
+      Value<double?> solarExportKwh,
+    });
+
+final class $$ElectricityBillPeriodsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $ElectricityBillPeriodsTable,
+          ElectricityBillPeriodRow
+        > {
+  $$ElectricityBillPeriodsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ElectricityBillsTable _billIdTable(_$AppDatabase db) => db
+      .electricityBills
+      .createAlias('electricity_bill_periods__bill_id__electricity_bills__id');
+
+  $$ElectricityBillsTableProcessedTableManager get billId {
+    final $_column = $_itemColumn<int>('bill_id')!;
+
+    final manager = $$ElectricityBillsTableTableManager(
+      $_db,
+      $_db.electricityBills,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_billIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$ElectricityBillPeriodsTableFilterComposer
+    extends Composer<_$AppDatabase, $ElectricityBillPeriodsTable> {
+  $$ElectricityBillPeriodsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get segmentIndex => $composableBuilder(
+    column: $table.segmentIndex,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxYearEnd => $composableBuilder(
+    column: $table.taxYearEnd,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get days => $composableBuilder(
+    column: $table.days,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get peakKwh => $composableBuilder(
+    column: $table.peakKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ElectricityBillsTableFilterComposer get billId {
+    final $$ElectricityBillsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.billId,
+      referencedTable: $db.electricityBills,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ElectricityBillsTableFilterComposer(
+            $db: $db,
+            $table: $db.electricityBills,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ElectricityBillPeriodsTableOrderingComposer
+    extends Composer<_$AppDatabase, $ElectricityBillPeriodsTable> {
+  $$ElectricityBillPeriodsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get segmentIndex => $composableBuilder(
+    column: $table.segmentIndex,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get startDate => $composableBuilder(
+    column: $table.startDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get endDate => $composableBuilder(
+    column: $table.endDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxYearEnd => $composableBuilder(
+    column: $table.taxYearEnd,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get days => $composableBuilder(
+    column: $table.days,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get peakKwh => $composableBuilder(
+    column: $table.peakKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ElectricityBillsTableOrderingComposer get billId {
+    final $$ElectricityBillsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.billId,
+      referencedTable: $db.electricityBills,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ElectricityBillsTableOrderingComposer(
+            $db: $db,
+            $table: $db.electricityBills,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ElectricityBillPeriodsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ElectricityBillPeriodsTable> {
+  $$ElectricityBillPeriodsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get segmentIndex => $composableBuilder(
+    column: $table.segmentIndex,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get startDate =>
+      $composableBuilder(column: $table.startDate, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get endDate =>
+      $composableBuilder(column: $table.endDate, builder: (column) => column);
+
+  GeneratedColumn<int> get taxYearEnd => $composableBuilder(
+    column: $table.taxYearEnd,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get days =>
+      $composableBuilder(column: $table.days, builder: (column) => column);
+
+  GeneratedColumn<double> get peakAmount => $composableBuilder(
+    column: $table.peakAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get offPeakAmount => $composableBuilder(
+    column: $table.offPeakAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get shoulderAmount => $composableBuilder(
+    column: $table.shoulderAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get dailySupplyAmount => $composableBuilder(
+    column: $table.dailySupplyAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get solarExportAmount => $composableBuilder(
+    column: $table.solarExportAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get billReliefAmount => $composableBuilder(
+    column: $table.billReliefAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get creditNonBillableAmount => $composableBuilder(
+    column: $table.creditNonBillableAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get reversedChargeAmount => $composableBuilder(
+    column: $table.reversedChargeAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get peakKwh =>
+      $composableBuilder(column: $table.peakKwh, builder: (column) => column);
+
+  GeneratedColumn<double> get offPeakKwh => $composableBuilder(
+    column: $table.offPeakKwh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get shoulderKwh => $composableBuilder(
+    column: $table.shoulderKwh,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get solarExportKwh => $composableBuilder(
+    column: $table.solarExportKwh,
+    builder: (column) => column,
+  );
+
+  $$ElectricityBillsTableAnnotationComposer get billId {
+    final $$ElectricityBillsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.billId,
+      referencedTable: $db.electricityBills,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ElectricityBillsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.electricityBills,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$ElectricityBillPeriodsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ElectricityBillPeriodsTable,
+          ElectricityBillPeriodRow,
+          $$ElectricityBillPeriodsTableFilterComposer,
+          $$ElectricityBillPeriodsTableOrderingComposer,
+          $$ElectricityBillPeriodsTableAnnotationComposer,
+          $$ElectricityBillPeriodsTableCreateCompanionBuilder,
+          $$ElectricityBillPeriodsTableUpdateCompanionBuilder,
+          (ElectricityBillPeriodRow, $$ElectricityBillPeriodsTableReferences),
+          ElectricityBillPeriodRow,
+          PrefetchHooks Function({bool billId})
+        > {
+  $$ElectricityBillPeriodsTableTableManager(
+    _$AppDatabase db,
+    $ElectricityBillPeriodsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ElectricityBillPeriodsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$ElectricityBillPeriodsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$ElectricityBillPeriodsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> billId = const Value.absent(),
+                Value<int> segmentIndex = const Value.absent(),
+                Value<DateTime> startDate = const Value.absent(),
+                Value<DateTime> endDate = const Value.absent(),
+                Value<int> taxYearEnd = const Value.absent(),
+                Value<int> days = const Value.absent(),
+                Value<double> peakAmount = const Value.absent(),
+                Value<double> offPeakAmount = const Value.absent(),
+                Value<double> shoulderAmount = const Value.absent(),
+                Value<double> dailySupplyAmount = const Value.absent(),
+                Value<double> solarExportAmount = const Value.absent(),
+                Value<double> billReliefAmount = const Value.absent(),
+                Value<double> creditNonBillableAmount = const Value.absent(),
+                Value<double> reversedChargeAmount = const Value.absent(),
+                Value<double?> peakKwh = const Value.absent(),
+                Value<double?> offPeakKwh = const Value.absent(),
+                Value<double?> shoulderKwh = const Value.absent(),
+                Value<double?> solarExportKwh = const Value.absent(),
+              }) => ElectricityBillPeriodsCompanion(
+                id: id,
+                billId: billId,
+                segmentIndex: segmentIndex,
+                startDate: startDate,
+                endDate: endDate,
+                taxYearEnd: taxYearEnd,
+                days: days,
+                peakAmount: peakAmount,
+                offPeakAmount: offPeakAmount,
+                shoulderAmount: shoulderAmount,
+                dailySupplyAmount: dailySupplyAmount,
+                solarExportAmount: solarExportAmount,
+                billReliefAmount: billReliefAmount,
+                creditNonBillableAmount: creditNonBillableAmount,
+                reversedChargeAmount: reversedChargeAmount,
+                peakKwh: peakKwh,
+                offPeakKwh: offPeakKwh,
+                shoulderKwh: shoulderKwh,
+                solarExportKwh: solarExportKwh,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int billId,
+                Value<int> segmentIndex = const Value.absent(),
+                required DateTime startDate,
+                required DateTime endDate,
+                required int taxYearEnd,
+                required int days,
+                Value<double> peakAmount = const Value.absent(),
+                Value<double> offPeakAmount = const Value.absent(),
+                Value<double> shoulderAmount = const Value.absent(),
+                Value<double> dailySupplyAmount = const Value.absent(),
+                Value<double> solarExportAmount = const Value.absent(),
+                Value<double> billReliefAmount = const Value.absent(),
+                Value<double> creditNonBillableAmount = const Value.absent(),
+                Value<double> reversedChargeAmount = const Value.absent(),
+                Value<double?> peakKwh = const Value.absent(),
+                Value<double?> offPeakKwh = const Value.absent(),
+                Value<double?> shoulderKwh = const Value.absent(),
+                Value<double?> solarExportKwh = const Value.absent(),
+              }) => ElectricityBillPeriodsCompanion.insert(
+                id: id,
+                billId: billId,
+                segmentIndex: segmentIndex,
+                startDate: startDate,
+                endDate: endDate,
+                taxYearEnd: taxYearEnd,
+                days: days,
+                peakAmount: peakAmount,
+                offPeakAmount: offPeakAmount,
+                shoulderAmount: shoulderAmount,
+                dailySupplyAmount: dailySupplyAmount,
+                solarExportAmount: solarExportAmount,
+                billReliefAmount: billReliefAmount,
+                creditNonBillableAmount: creditNonBillableAmount,
+                reversedChargeAmount: reversedChargeAmount,
+                peakKwh: peakKwh,
+                offPeakKwh: offPeakKwh,
+                shoulderKwh: shoulderKwh,
+                solarExportKwh: solarExportKwh,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $ElectricityBillPeriodsTable,
+                    ElectricityBillPeriodRow
+                  >(table),
+                  $$ElectricityBillPeriodsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({billId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (billId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.billId,
+                        referencedTable: $$ElectricityBillPeriodsTableReferences
+                            ._billIdTable(db),
+                        referencedColumn:
+                            $$ElectricityBillPeriodsTableReferences
+                                ._billIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$ElectricityBillPeriodsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ElectricityBillPeriodsTable,
+      ElectricityBillPeriodRow,
+      $$ElectricityBillPeriodsTableFilterComposer,
+      $$ElectricityBillPeriodsTableOrderingComposer,
+      $$ElectricityBillPeriodsTableAnnotationComposer,
+      $$ElectricityBillPeriodsTableCreateCompanionBuilder,
+      $$ElectricityBillPeriodsTableUpdateCompanionBuilder,
+      (ElectricityBillPeriodRow, $$ElectricityBillPeriodsTableReferences),
+      ElectricityBillPeriodRow,
+      PrefetchHooks Function({bool billId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -21587,4 +25099,11 @@ class $AppDatabaseManager {
       $$StagedTransactionsTableTableManager(_db, _db.stagedTransactions);
   $$TransactionsTableTableManager get transactions =>
       $$TransactionsTableTableManager(_db, _db.transactions);
+  $$ElectricityBillsTableTableManager get electricityBills =>
+      $$ElectricityBillsTableTableManager(_db, _db.electricityBills);
+  $$ElectricityBillPeriodsTableTableManager get electricityBillPeriods =>
+      $$ElectricityBillPeriodsTableTableManager(
+        _db,
+        _db.electricityBillPeriods,
+      );
 }

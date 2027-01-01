@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:retiremate/core/database/app_database.dart';
+import 'package:retiremate/core/io/tabular_file_gateway.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
-import 'package:retiremate/features/income_expense/application/income_expense_file_gateway.dart';
 
 import '../../helpers/test_app_harness.dart';
 
@@ -243,7 +243,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
 14 Jun 26,-200.00,083004-111111,,INTERNAL TRANSFER,TO SAVINGS,2565.00,Transfers,,14 Jun 26
 ''';
 
-      final fakeFiles = FakeIncomeExpenseFileGateway(
+      final fakeFiles = FakeTabularFileGateway(
         nextCsvFiles: [
           PickedBinaryFile(
             name: 'nab_june.csv',
@@ -264,7 +264,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
         buildRetireMateTestApp(
           db: db,
           initialLocation: AppRoutes.incomeExpense,
-          incomeExpenseFileGateway: fakeFiles,
+          tabularFileGateway: fakeFiles,
         ),
       );
       await tester.pumpAndSettle();
@@ -423,7 +423,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
         amount: -250.00,
       );
 
-      final fakeFiles = FakeIncomeExpenseFileGateway();
+      final fakeFiles = FakeTabularFileGateway();
 
       tester.view.physicalSize = const Size(1280, 960);
       tester.view.devicePixelRatio = 1.0;
@@ -433,7 +433,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
         buildRetireMateTestApp(
           db: db,
           initialLocation: AppRoutes.incomeExpense,
-          incomeExpenseFileGateway: fakeFiles,
+          tabularFileGateway: fakeFiles,
         ),
       );
       await tester.pumpAndSettle();
@@ -1604,7 +1604,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
 Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Category,Merchant Name,Processed On
 15 Jun 26,-65.00,083004-111111,,DEBIT CARD,LOCAL BAKERY,2500.00,Food,Local Bakery,15 Jun 26
 ''';
-        final fakeFiles = FakeIncomeExpenseFileGateway(
+        final fakeFiles = FakeTabularFileGateway(
           nextCsvFiles: [
             PickedBinaryFile(
               name: 'nab_june.csv',
@@ -1621,7 +1621,7 @@ Date,Amount,Account Number,,Transaction Type,Transaction Details,Balance,Categor
           buildRetireMateTestApp(
             db: db,
             initialLocation: AppRoutes.incomeExpense,
-            incomeExpenseFileGateway: fakeFiles,
+            tabularFileGateway: fakeFiles,
           ),
         );
         await tester.pumpAndSettle();

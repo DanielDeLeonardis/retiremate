@@ -1,11 +1,14 @@
 import 'package:drift/drift.dart';
 
+import '../../features/electricity/data/electricity_dao.dart';
 import '../../features/income_expense/data/income_expense_dao.dart';
 import 'tables/core_tables.dart';
+import 'tables/electricity_tables.dart';
 import 'tables/income_expense_tables.dart';
 import 'tables/time_tables.dart';
 
 export 'tables/core_tables.dart';
+export 'tables/electricity_tables.dart';
 export 'tables/income_expense_tables.dart';
 export 'tables/time_tables.dart';
 
@@ -53,14 +56,16 @@ const List<String> kAustralianStates = [
     StagedRawTransactions,
     StagedTransactions,
     Transactions,
+    ElectricityBills,
+    ElectricityBillPeriods,
   ],
-  daos: [IncomeExpenseDao],
+  daos: [IncomeExpenseDao, ElectricityDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -93,6 +98,10 @@ class AppDatabase extends _$AppDatabase {
             await m.createTable(transactions);
           } else if (from < 5) {
             await m.addColumn(services, services.isCash);
+          }
+          if (from < 6) {
+            await m.createTable(electricityBills);
+            await m.createTable(electricityBillPeriods);
           }
         },
         beforeOpen: (details) async {

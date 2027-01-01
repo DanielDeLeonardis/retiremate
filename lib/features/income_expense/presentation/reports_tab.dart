@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/export/report_exporters.dart';
 import '../../../core/interfaces/report_exporter.dart';
+import '../../../core/io/tabular_file_gateway.dart';
 import '../../../core/time/clock_provider.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../application/income_expense_file_gateway.dart';
 import '../application/income_expense_providers.dart';
 import '../domain/income_expense_reports.dart';
 import 'transaction_sort_dialog.dart';
@@ -142,7 +143,7 @@ class _ReportsTabState extends ConsumerState<ReportsTab> {
     final exporter = ref.read(reportExportersProvider)[format]!;
     final payload = await exporter.export(request);
     final saved = await ref
-        .read(incomeExpenseFileGatewayProvider)
+        .read(tabularFileGatewayProvider)
         .saveExportPayload(payload);
     if (!mounted) return;
     ScaffoldMessenger.of(context)

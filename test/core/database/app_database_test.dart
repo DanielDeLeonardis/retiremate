@@ -3,6 +3,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/database/database_backup_service.dart';
+import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
 void main() {
@@ -493,6 +494,107 @@ void main() {
         restoredServices.firstWhere((s) => s.name == 'DRP Reinvestment').isCash,
         isFalse,
       );
+    });
+
+    test('migrates cleanly from v5 -> v6 creating electricity tables and round-trips v6 backup', () async {
+      final raw = sqlite.sqlite3.openInMemory();
+      raw.execute('PRAGMA user_version = 5;');
+      createV1Tables(raw);
+      raw.execute('''
+        CREATE TABLE abs_life_tables (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          table_version TEXT NOT NULL,
+          biological_sex TEXT NOT NULL,
+          age INTEGER NOT NULL,
+          lx REAL NOT NULL,
+          qx REAL NOT NULL,
+          ex REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_assessments (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          member_id INTEGER NULL REFERENCES members(id) ON DELETE SET NULL,
+          label TEXT NOT NULL,
+          current_age INTEGER NOT NULL,
+          biological_sex TEXT NOT NULL,
+          table_version TEXT NOT NULL,
+          baseline_expectancy_years REAL NOT NULL,
+          total_adjustment_years REAL NOT NULL,
+          adjusted_expectancy_years REAL NOT NULL,
+          selected_percentile INTEGER NOT NULL,
+          planning_horizon_age REAL NOT NULL,
+          custom_horizon_age REAL NULL,
+          assessed_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE longevity_factor_inputs (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          assessment_id INTEGER NOT NULL REFERENCES longevity_assessments(id) ON DELETE CASCADE,
+          factor_key TEXT NOT NULL,
+          selected_option_key TEXT NOT NULL,
+          year_delta REAL NOT NULL
+        );
+      ''');
+      raw.execute('''
+        CREATE TABLE services (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          name TEXT NOT NULL UNIQUE,
+          is_cash INTEGER NOT NULL DEFAULT 1,
+          is_investment INTEGER NOT NULL DEFAULT 0,
+          is_tax INTEGER NOT NULL DEFAULT 0,
+          is_discretionary INTEGER NOT NULL DEFAULT 0,
+          notes TEXT NULL,
+          is_system_unknown INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+
+      final migrated = AppDatabase(NativeDatabase.opened(raw));
+      addTearDown(migrated.close);
+      expect(await migrated.isForeignKeysEnabled(), isTrue);
+
+      final billId = await migrated.electricityDao.saveBill(
+        ElectricityBillInput(
+          startDate: DateTime(2026, 6, 15),
+          endDate: DateTime(2026, 9, 14),
+          retailer: 'AusGrid Energy',
+          peakAmount: 360.0,
+          offPeakAmount: 280.0,
+          dailySupplyAmount: 138.0,
+          solarExportAmount: -190.0,
+        ),
+      );
+      expect(billId, greaterThan(0));
+      expect(await migrated.electricityDao.getAllPeriods(), hasLength(2));
+
+      // Verify full v6 backup & restore preserves electricity bills + child periods.
+      final fullDb = AppDatabase(NativeDatabase.memory());
+      addTearDown(fullDb.close);
+      await fullDb.electricityDao.saveBill(
+        ElectricityBillInput(
+          startDate: DateTime(2026, 6, 15),
+          endDate: DateTime(2026, 9, 14),
+          retailer: 'AusGrid Energy',
+          planName: 'Solar Saver',
+          peakAmount: 360.0,
+          offPeakAmount: 280.0,
+          dailySupplyAmount: 138.0,
+          solarExportAmount: -190.0,
+          billReliefAmount: -75.0,
+          peakKwh: 700.0,
+          solarExportKwh: 1100.0,
+        ),
+        now: DateTime(2026, 9, 20),
+      );
+      final snap = await DatabaseBackupService(fullDb).exportToJson();
+      final restored = AppDatabase(NativeDatabase.memory());
+      addTearDown(restored.close);
+      await DatabaseBackupService(restored).restoreFromJson(snap);
+      final restoredBills = await restored.electricityDao.getAllBillsWithPeriods();
+      expect(restoredBills, hasLength(1));
+      expect(restoredBills.single.bill.retailer, 'AusGrid Energy');
+      expect(restoredBills.single.periods, hasLength(2));
     });
   });
 }

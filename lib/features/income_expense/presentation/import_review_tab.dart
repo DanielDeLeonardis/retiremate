@@ -6,12 +6,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/database/app_database.dart';
 import '../../../core/formatting/au_formatters.dart';
 import '../../../core/interfaces/bank_statement_parser.dart';
+import '../../../core/io/tabular_file_gateway.dart';
 import '../../../core/time/clock_provider.dart';
 import '../../../core/widgets/au_date_picker_field.dart';
 import '../../../core/widgets/confirm_delete_dialog.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../application/income_expense_file_gateway.dart';
 import '../application/income_expense_providers.dart';
 import '../domain/legacy_ref_data_importer.dart';
 import 'widgets/staged_review_section.dart';
@@ -70,7 +70,7 @@ class _ImportReviewTabState extends ConsumerState<ImportReviewTab> {
     }
 
     final files = await ref
-        .read(incomeExpenseFileGatewayProvider)
+        .read(tabularFileGatewayProvider)
         .pickCsvFiles();
     if (files.isEmpty || !mounted) return;
 
@@ -195,7 +195,7 @@ class _ImportReviewTabState extends ConsumerState<ImportReviewTab> {
   Future<void> _importExpensesXlsx() async {
     final l10n = AppLocalizations.of(context);
     final file = await ref
-        .read(incomeExpenseFileGatewayProvider)
+        .read(tabularFileGatewayProvider)
         .pickXlsxFile();
     if (file == null || !mounted) return;
 
@@ -223,7 +223,7 @@ class _ImportReviewTabState extends ConsumerState<ImportReviewTab> {
   Future<void> _importRefDataCsvs() async {
     final l10n = AppLocalizations.of(context);
     final files = await ref
-        .read(incomeExpenseFileGatewayProvider)
+        .read(tabularFileGatewayProvider)
         .pickCsvFiles();
     if (files.isEmpty || !mounted) return;
 

@@ -8,6 +8,12 @@ abstract final class AuFormatters {
     decimalDigits: 2,
   );
 
+  static final NumberFormat _audWholeCurrency = NumberFormat.currency(
+    locale: 'en_AU',
+    symbol: r'$',
+    decimalDigits: 0,
+  );
+
   static final NumberFormat _audSignedCurrency = NumberFormat.currency(
     locale: 'en_AU',
     symbol: r'$',
@@ -17,8 +23,21 @@ abstract final class AuFormatters {
 
   static final DateFormat _auDate = DateFormat('dd/MM/yyyy', 'en_AU');
 
-  /// Formats [amount] as Australian dollars (e.g. `$1,234.56`, `-$45.00`).
-  static String formatAud(double amount) => _audCurrency.format(amount);
+  /// Formats [amount] as Australian dollars (e.g. `$1,234.56`, `-$45.00`, or
+  /// `$4,000` / `-$5` when `decimalDigits == 0`).
+  static String formatAud(double amount, {int decimalDigits = 2}) {
+    if (decimalDigits == 2) return _audCurrency.format(amount);
+    if (decimalDigits == 0) {
+      // Avoid "-$0" for negative values rounding to zero.
+      final normalised = amount.abs() < 0.5 ? 0.0 : amount;
+      return _audWholeCurrency.format(normalised);
+    }
+    return NumberFormat.currency(
+      locale: 'en_AU',
+      symbol: r'$',
+      decimalDigits: decimalDigits,
+    ).format(amount);
+  }
 
   /// Formats [amount] with an explicit `+` / `-` sign reflecting RetireMate's
   /// canonical `Income (+) / Expense (-)` convention.

@@ -582,7 +582,7 @@
   "incExpTaxYearLabel": "Australian Financial Year",
   "incExpTaxInvestmentSection": "Investment",
   "incExpTaxNonInvestmentSection": "Non-Investment",
-  "incExpTaxServiceCount": "{count} txns",
+  "incExpTaxServiceCount": "{count, plural, =1{1 txn} other{{count} txns}}",
   "@incExpTaxServiceCount": {
     "placeholders": {
       "count": { "type": "int" }
@@ -942,11 +942,193 @@
     }
   },
   "settingsNoBackupYet": "No JSON backup exported yet.",
-  "settingsLocalDataSummary": "{transactions} transactions • {snapshots} longevity snapshots",
+  "settingsLocalDataSummary": "{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}}",
   "@settingsLocalDataSummary": {
     "placeholders": {
       "transactions": { "type": "int" },
-      "snapshots": { "type": "int" }
+      "snapshots": { "type": "int" },
+      "bills": { "type": "int" }
+    }
+  },
+  "moneyElecLiveSummary": "{count, plural, =0{No bills recorded yet} =1{1 bill} other{{count} bills}} • Net Cost: {net}",
+  "@moneyElecLiveSummary": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "net": { "type": "String" }
+    }
+  },
+  "elecTabBills": "Bills",
+  "elecTabSummary": "FY Summary",
+  "elecTabCharts": "Trends & Charts",
+  "elecAddBill": "Add Bill",
+  "elecEditBill": "Edit Bill",
+  "elecDeleteBill": "Delete Bill",
+  "elecBillSaved": "Electricity bill saved.",
+  "elecBillDeleted": "Electricity bill deleted.",
+  "elecImportXlsx": "Import Expenses.xlsx",
+  "elecImportCsv": "Import CSV",
+  "elecImportResult": "Imported {imported} of {read} electricity bills ({skipped} skipped).",
+  "@elecImportResult": {
+    "placeholders": {
+      "imported": { "type": "int" },
+      "read": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+  "elecNoBills": "No electricity bills recorded yet. Add a bill or import the Electricity worksheet from Expenses.xlsx.",
+  "elecNoSummaryData": "Add or import electricity bills to view the Australian Financial Year summary.",
+  "elecNoChartData": "Add or import electricity bills to view seasonal daily cost and solar offset trends.",
+  "elecKpiBills": "Bills",
+  "elecKpiTotalDays": "Total Days",
+  "elecKpiTotalCharges": "Total Charges",
+  "elecKpiSolarExport": "Solar Export",
+  "elecKpiNetPaid": "Total Paid (Net)",
+  "elecKpiAvgPerDay": "Avg Cost / Day",
+  "elecFilterAllYears": "All Financial Years",
+  "elecFieldStartDate": "Start Date (dd/MM/yyyy)",
+  "elecFieldEndDate": "End Date (dd/MM/yyyy)",
+  "elecFieldRetailer": "Retailer (optional)",
+  "elecFieldPlanName": "Plan Name (optional)",
+  "elecFieldPeak": "Peak Charge ($)",
+  "elecFieldOffPeak": "Off-Peak Charge ($)",
+  "elecFieldShoulder": "Shoulder Charge ($, optional)",
+  "elecFieldDailySupply": "Daily Supply Charge ($)",
+  "elecFieldSolarExport": "Solar Export Credit (-$)",
+  "elecFieldBillRelief": "Government Bill Relief (-$)",
+  "elecFieldCreditNonBillable": "Credit Non-Billable Period (-$)",
+  "elecFieldReversedCharge": "Reversed Charge (-$)",
+  "elecFieldPeakKwh": "Peak Usage (kWh, optional)",
+  "elecFieldOffPeakKwh": "Off-Peak Usage (kWh, optional)",
+  "elecFieldShoulderKwh": "Shoulder Usage (kWh, optional)",
+  "elecFieldSolarKwh": "Solar Export (kWh, optional)",
+  "elecFieldNotes": "Notes (optional)",
+  "elecSectionDatesMeta": "Billing Period & Plan",
+  "elecSectionCharges": "Charges (positive $)",
+  "elecSectionCredits": "Solar & Credits (entered as negative or positive credit)",
+  "elecSectionUsageKwh": "Optional Usage (kWh)",
+  "elecValidationEndBeforeStart": "End date must be on or after start date.",
+  "elecValidationInvalidNumber": "Enter a valid number.",
+  "elecSplitPreviewTitle": "Cross-30 June Pro-Rata Split Preview",
+  "elecSplitPreviewSubtitle": "This {days}-day bill spans multiple Australian Financial Years and will automatically split into {count} linked segments reconciling to $0.00 variance.",
+  "@elecSplitPreviewSubtitle": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "count": { "type": "int" }
+    }
+  },
+  "elecSplitSegmentSummary": "{fyLabel}: {start} – {end} ({days} days) • Charges {charges} • Net {net}",
+  "@elecSplitSegmentSummary": {
+    "placeholders": {
+      "fyLabel": { "type": "String" },
+      "start": { "type": "String" },
+      "end": { "type": "String" },
+      "days": { "type": "int" },
+      "charges": { "type": "String" },
+      "net": { "type": "String" }
+    }
+  },
+  "elecSplitBadge": "Split across {count} FYs",
+  "@elecSplitBadge": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "elecLiveTotalsSummary": "{days} days • Charges {charges} • After Solar {afterSolar} • Net {net} ({perDay}/day)",
+  "@elecLiveTotalsSummary": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "charges": { "type": "String" },
+      "afterSolar": { "type": "String" },
+      "net": { "type": "String" },
+      "perDay": { "type": "String" }
+    }
+  },
+  "elecColStartDate": "Start Date",
+  "elecColEndDate": "End Date",
+  "elecColPlan": "Retailer / Plan",
+  "elecColUsage": "Usage (kWh)",
+  "elecColTaxYear": "Tax Year",
+  "elecColDays": "Total Days",
+  "elecColPeak": "Peak",
+  "elecColOffPeak": "Off-Peak",
+  "elecColShoulder": "Shoulder",
+  "elecColDailySupply": "Daily Supply",
+  "elecColTotalCharges": "Total Charges",
+  "elecColSolarExport": "Solar Export",
+  "elecColAfterSolar": "After Solar",
+  "elecColBillRelief": "Bill Relief",
+  "elecColCreditNonBillable": "Non-Billable Credit",
+  "elecColReversedCharge": "Reversed Charge",
+  "elecColTotalPaid": "Total Paid",
+  "elecColAvgCostPerDay": "Avg Cost/Day",
+  "elecColAvgChargePerDay": "Avg Charge/Day",
+  "elecColAvgAfterSolarPerDay": "Avg After Solar/Day",
+  "elecColAvgSolarPerDay": "Avg Solar/Day",
+  "elecSummaryTitle": "Electricity Summary by Australian Financial Year",
+  "elecSummaryTotalResult": "Total Result",
+  "elecExportSubtitle": "Grouped by Australian Financial Year (1 July – 30 June)",
+  "elecChartDailyTitle": "Seasonal Daily Charges, Solar Offset & Net Cost ($/day)",
+  "elecChartDailySubtitle": "Compare daily grid charges, solar export credits, and net daily cost across billing periods.",
+  "elecChartFyTitle": "Annual Electricity Cost Breakdown by Financial Year ($)",
+  "elecChartFySubtitle": "Total grid charges vs solar export offset and net amount paid per Australian Financial Year.",
+  "elecLegendChargesDay": "Charges / day",
+  "elecLegendAfterSolarDay": "After Solar / day",
+  "elecLegendNetDay": "Net Cost / day",
+  "elecLegendSolarDay": "Solar Export / day",
+  "elecLegendTotalCharges": "Total Charges",
+  "elecLegendSolarOffset": "Solar Offset",
+  "elecLegendNetPaid": "Net Paid",
+  "elecUsageBadge": "{usage} kWh used • {solar} kWh exported",
+  "@elecUsageBadge": {
+    "placeholders": {
+      "usage": { "type": "String" },
+      "solar": { "type": "String" }
+    }
+  },
+  "dashboardRatesStaleHint": "Bundled rates may need updating for {year}.",
+  "@dashboardRatesStaleHint": {
+    "placeholders": {
+      "year": { "type": "int" }
+    }
+  },
+  "timeBmiApplied": "BMI Applied",
+  "incExpRefSectionServicesChip": "Services",
+  "incExpFilterSearchHintShort": "Search...",
+  "elecValidationNonNegative": "Enter 0 or a positive number.",
+  "elecCreditsHelper": "Credits may be entered as positive or negative values; RetireMate stores them as negative offsets.",
+  "elecOverlapWarningTitle": "Overlapping billing period detected",
+  "elecOverlapWarningBody": "Overlaps existing bill {start} – {end}. Saving will include both periods in FY totals.",
+  "@elecOverlapWarningBody": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "end": { "type": "String" }
+    }
+  },
+  "elecFyShortLabel": "FY {year}",
+  "@elecFyShortLabel": {
+    "placeholders": {
+      "year": { "type": "int" }
+    }
+  },
+  "elecChartTooltipPerDay": "{series}: {amount}/day",
+  "@elecChartTooltipPerDay": {
+    "placeholders": {
+      "series": { "type": "String" },
+      "amount": { "type": "String" }
+    }
+  },
+  "elecSearchHint": "Search retailer, plan, or notes...",
+  "elecSortLabel": "Sort by",
+  "elecSortDateDesc": "Date (Newest first)",
+  "elecSortDateAsc": "Date (Oldest first)",
+  "elecSortPaidDesc": "Total Paid (Highest)",
+  "elecSortPaidAsc": "Total Paid (Lowest)",
+  "elecSortAvgDayDesc": "Avg Cost / Day (Highest)",
+  "elecSortChargesDesc": "Total Charges (Highest)",
+  "elecNotesTooltip": "Bill notes: {notes}",
+  "@elecNotesTooltip": {
+    "placeholders": {
+      "notes": { "type": "String" }
     }
   }
 }

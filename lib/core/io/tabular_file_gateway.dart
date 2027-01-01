@@ -4,11 +4,11 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../core/database/backup_file_stub.dart'
-    if (dart.library.io) '../../../core/database/backup_file_io.dart';
-import '../../../core/interfaces/report_exporter.dart';
+import '../database/backup_file_stub.dart'
+    if (dart.library.io) '../database/backup_file_io.dart';
+import '../interfaces/report_exporter.dart';
 
-/// Picked file metadata and raw bytes returned by [IncomeExpenseFileGateway].
+/// Picked file metadata and raw bytes returned by [TabularFileGateway].
 class PickedBinaryFile {
   const PickedBinaryFile({
     required this.name,
@@ -21,9 +21,10 @@ class PickedBinaryFile {
   String get asUtf8String => utf8.decode(bytes, allowMalformed: true);
 }
 
-/// Testable port interface for picking statement CSVs, legacy workbooks, and
-/// saving exported reports across desktop, mobile, and Web.
-abstract interface class IncomeExpenseFileGateway {
+/// Cross-feature testable port interface for picking tabular CSV/Excel files
+/// and saving exported report payloads across desktop, mobile, and Web
+/// (`TD-50`).
+abstract interface class TabularFileGateway {
   Future<List<PickedBinaryFile>> pickCsvFiles({bool allowMultiple = true});
 
   Future<PickedBinaryFile?> pickXlsxFile();
@@ -32,8 +33,8 @@ abstract interface class IncomeExpenseFileGateway {
 }
 
 /// Cross-platform implementation backed by `file_picker`.
-class FilePickerIncomeExpenseGateway implements IncomeExpenseFileGateway {
-  const FilePickerIncomeExpenseGateway();
+class FilePickerTabularFileGateway implements TabularFileGateway {
+  const FilePickerTabularFileGateway();
 
   @override
   Future<List<PickedBinaryFile>> pickCsvFiles({
@@ -109,8 +110,7 @@ class FilePickerIncomeExpenseGateway implements IncomeExpenseFileGateway {
   }
 }
 
-final incomeExpenseFileGatewayProvider = Provider<IncomeExpenseFileGateway>((
-  ref,
-) {
-  return const FilePickerIncomeExpenseGateway();
+/// Shared Riverpod provider for tabular CSV/Excel import & report export IO.
+final tabularFileGatewayProvider = Provider<TabularFileGateway>((ref) {
+  return const FilePickerTabularFileGateway();
 });
