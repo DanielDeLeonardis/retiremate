@@ -103,7 +103,7 @@ flowchart LR
     TIME["Time Module\n(Longevity & Horizon)"] --> CFS["Cash Flow Simulator\n(FIRE & Retirement)"]
     SUPER["Superannuation\nTracker"] --> AL["Assets & Liabilities\nTracker"]
     SHARES["Share Tracker\n(Daily Values & Dividends)"] --> AL
-    REV["Revenue & Expense\nTracker"] --> AL
+    REV["Income & Expense\nTracker"] --> AL
     REV <-->|"Shared Services\n& Monthly Actuals"| BUD["Budget Tracker"]
     ELEC["Electricity Usage &\nExpense Tracker"] -.->|"Reconciles with\nElectricity Service"| REV
     AL --> PEN["Pension Eligibility\nCalculator"]
@@ -246,21 +246,21 @@ All reports and graphs must include a **time-period filter** (`1M`, `3M`, `6M`, 
 
 ---
 
-#### 3.2.3 Revenue and Expense Tracker
+#### 3.2.3 Income & Expense Tracker
 
 **Baseline Reference:** Python bank statement processor (`financials_distribution/distribute.py` — explicitly excluding `clean_books.py`), CSV reference data (`F:\Documents\Tax\Statements\ref_data`), and `Expenses.xlsx` (`Transactions`, `Month Summary`, `FY Summary`, `Account Summary`).
 
 ##### FR-REV-01: Normalised Reference & Mapping Data (SQLite 3NF)
-Convert all legacy CSV mapping files into normalised database tables with full **Add, Edit, Search, and Delete** UI management (with referential integrity checks preventing orphaned deletions or offering safe reassignment):
+Convert all legacy CSV mapping files into normalised database tables with full **Add, Edit, Search, Sort, Merge, and Delete** UI management (with inline duplicate validation, live linked transaction counts, delete protection while transactions exist, atomic multi-item Merge reassigning transactions & rules, and Closed account flagging via `is_active`):
 1. **Accounts** (replaces `account_mapping.csv`): `id`, `account_number`, `account_name`, `institution`, `account_type`, `is_active`.
 2. **Suppliers**: `id`, `name` (normalised from transaction text).
 3. **Providers**: `id`, `name` (optional secondary provider, e.g., streaming provider billed through a telco).
-4. **Services** (shared with Budget Tracker): `id`, `name`, `is_investment` (boolean), `is_tax` (boolean), `is_discretionary` (boolean), `notes`.
-   - **Key Architectural Improvement:** `Investment`, `Tax`, and `Discretionary` tags are stored at the **Service level**, not duplicated per transaction.
+4. **Services** (shared with Budget Tracker): `id`, `name`, `is_cash` (boolean, default `true`), `is_investment` (boolean), `is_tax` (boolean), `is_discretionary` (boolean), `notes`.
+   - **Key Architectural Improvement:** `Cash`, `Investment`, `Tax`, and `Discretionary` tags are stored at the **Service level**, not duplicated per transaction.
 5. **Processing Periods** (replaces `date_processed.csv` and manual backups): `id`, `start_date`, `end_date`, `status` (`staging`, `in_review`, `finalised`), `processed_at`, `finalised_at`.
 6. **Drop Transaction Rules** (replaces `drop_transaction_mapping.csv`): `id`, `transaction_type_pattern`, `category_pattern`, `match_mode` (`exact` or `contains`/regex — improving on exact-only matching for variable interest-rate notice strings), `is_active`, `notes`.
-7. **Transaction Mapping Rules** (replaces `transaction_mapping.csv`): `id`, `priority`, `account_id` (optional), `transaction_details_pattern` (optional, case-insensitive substring), `merchant_name_pattern` (optional, case-insensitive substring), `manual_review_flag`, `supplier_id`, `provider_id` (optional), `service_id`, `default_description` (optional), `split_flag`, `is_active`.
-8. **Transaction Split Rules** (replaces `transaction_split_mapping.csv`): `id`, `mapping_rule_id`, `match_amount` (exact or configurable tolerance), and child `transaction_split_lines` (`service_id`, `supplier_id_override`, `description_override`, `manual_review_flag_override`, `split_amount` or percentage). Supports both multi-row splits (e.g., net salary into gross salary, income tax, super contributions, deductions; or bundled telco/streaming invoices) and amount-based description disambiguation (e.g., separate car insurance policies).
+7. **Transaction Mapping Rules** (replaces `transaction_mapping.csv`): `id`, `priority`, `account_id` (optional), `transaction_details_pattern` (optional, case-insensitive substring), `merchant_name_pattern` (optional, case-insensitive substring), `supplier_id`, `provider_id` (optional), `service_id`, `default_description` (optional), `split_flag`, `is_active` *(legacy `manual_review_flag` retained only as a deprecated schema column for historical backup / CSV compatibility; all staged rows are reviewed on load)*.
+8. **Transaction Split Rules** (replaces `transaction_split_mapping.csv`): `id`, `mapping_rule_id`, `match_amount` (exact or configurable tolerance), and child `transaction_split_lines` (`service_id`, `supplier_id_override`, `description_override`, `split_amount` or percentage). Supports both multi-row splits (e.g., net salary into gross salary, income tax, super contributions, deductions; or bundled telco/streaming invoices) and amount-based description disambiguation (e.g., separate car insurance policies).
 
 ##### FR-REV-02: Bank Statement Processing Engine (Dart Port of `distribute.py`)
 1. Implement a pluggable `BankStatementParser` interface with an initial adapter for **NAB CSV statements** (`Date [%d %b %y]`, `Amount`, `Account Number`, empty column, `Transaction Type`, `Transaction Details`, `Balance`, `Category`, `Merchant Name`, `Processed On`), extensible to other Australian bank CSV/OFX formats.
@@ -272,24 +272,23 @@ Convert all legacy CSV mapping files into normalised database tables with full *
    - **Stage 5 — Account Mapping:** Match `account_number` to `accounts` table; flag unrecognised account numbers.
    - **Stage 6 — Drop Flagging:** Apply `drop_transaction_rules` to flag internal transfers and non-financial bank notices (`drop_transaction_flag = true`).
    - **Stage 7 — Transaction Mapping & Sign Convention:** Apply `transaction_mapping_rules` using boolean AND across all populated pattern columns (case-insensitive substring match). Unmapped transactions are explicitly marked `unmapped` (replacing legacy magic ID `999`). Retain canonical sign convention (**Income / Credits positive `+`, Expenses / Debits negative `-`**), eliminating the legacy `amount * -1` inversion from `distribute.py`.
-   - **Stage 8 — Transaction Splitting:** Join mapped transactions against `transaction_split_rules` on `(mapping_rule_id, amount)` (using canonical `Income + / Expense -` signs) and expand/override child lines (`amount`, `service`, `description`, `manual_review_flag`).
-   - **Stage 9 — Partitioning:** Separate into **Staged Final Transactions**, **Dropped Transactions**, and **Unmapped / Manual-Review Items**.
+   - **Stage 8 — Transaction Splitting:** Join mapped transactions against `transaction_split_rules` on `(mapping_rule_id, amount)` (using canonical `Income + / Expense -` signs) and expand/override child lines (`amount`, `service`, `description`).
+   - **Stage 9 — Partitioning:** Separate into **Staged Final Transactions**, **Dropped Transactions**, and **Unmapped Items**.
 
 ##### FR-REV-03: Interactive Staging Review, Re-Run & Commit Workflow
 1. Provide a dedicated **Import Review Workspace** before committing processed statements to the main ledger.
 2. Highlight:
+   - All staged final transactions (reviewed in full before commit)
    - Unmapped transactions (missing service/supplier mapping)
-   - Transactions flagged for manual review (`manual_review_flag = true`)
-   - Dropped transactions (for verification that genuine expenses were not accidentally dropped)
-   - All staged final transactions.
+   - Dropped transactions (for verification that genuine expenses were not accidentally dropped).
 3. Provide rich filtering across the review queue by **month/year, account, supplier, service, review status, unmapped status, and dropped status**.
-4. Allow the user to create/edit mapping rules, drop rules, split rules, or inline transaction fields and **re-run the processing pipeline** idempotently on the staged batch as many times as needed.
-5. Once verified, **Commit / Finalise** the batch into the main transaction ledger and record the finalised period in `processing_periods` (preventing accidental duplicate commits).
+4. Allow the user to create/edit mapping rules, drop rules, split rules, or edit individual staged transactions inline, inspect extracted EOM account balances, **discard an uncommitted staged period**, and **re-run the processing pipeline** idempotently on the staged batch as many times as needed.
+5. Once verified, confirm and **Commit / Finalise** the batch into the main transaction ledger and lock the finalised period in `processing_periods` against re-staging, re-running, or deletion (preventing accidental duplicate commits).
 
 ##### FR-REV-04: Transaction Ledger, Bulk Reassignment & Copy
 1. Provide a spreadsheet-style tabular ledger matching the structure of `Expenses.xlsx` (`Transactions` tab):
    - `Date Paid`, `Date Issued` (optional), `Date Applied` (computed: `Date Issued ?? Date Paid`), `Year Month` (`YYYYMM` derived from `Date Applied`), `Tax Year` (derived AU FY ending 30 June from `Date Applied`), `Account Number`, `Account Name`, `Supplier`, `Provider` (optional), `Service` (displaying inherited `Investment`, `Tax`, `Discretionary` badges), `Reference Number` (optional), `Description` (optional), `Amount` (canonical sign convention: **Income `+`, Expenses `-`**).
-2. Provide multi-criteria filtering (date range, `YYYYMM`, Tax Year, Account, Supplier, Provider, Service, Service tags, Description search, Amount min/max) and multi-column sorting.
+2. Provide multi-criteria filtering (search, multi-select `YYYYMM`, Service, Account, and Service tags) and persisted single- or multi-column ascending/descending sorting, plus `en_AU` calendar date pickers and destructive delete confirmations.
 3. **Bulk Service Reassignment:** Allow selecting one or more existing transactions and **moving them to a different Service** in one action (updating their effective Investment/Tax/Discretionary classification cleanly).
 4. **Copy from Previous Period:** Allow copying selected transactions (or an entire previous month's manual/recurring transactions) into a target period with shifted dates and editable amounts.
 
@@ -301,12 +300,12 @@ Convert all legacy CSV mapping files into normalised database tables with full *
 5. **Tag-Conflict Resolution on Import:** Because legacy spreadsheets stored `Investment` and `Tax` flags per transaction row while RetireMate stores them at the Service level, the importer must detect services whose historical rows carry mixed `(Investment, Tax)` combinations (e.g., `Loan Repayment`, `Interest Charged`, `Miscellaneous`) and **automatically split them into distinct Services** during import (e.g., `Loan Repayment - Investment` vs `Loan Repayment`, `Miscellaneous - Investment (Tax)` vs `Miscellaneous`), logging a summary of auto-created services for post-import review.
 
 ##### FR-REV-06: Financial Summary & Tax Reports
-1. **Month Summary Report:** Pivot table of `Services × YYYYMM` with row and column totals, filterable by date range and any combination of Service tags (`Investment`, `Tax`, `Discretionary`).
-2. **Financial Year Summary Report:** Pivot table of `Services × Australian Financial Year (30 June YYYY)` with totals, filterable by Service tags.
-3. **Account Summary Report:** Pivot table of `Accounts × YYYYMM` with totals, filterable by Service tags.
+1. **Month Summary Report:** Frozen-column pivot table of `Services × YYYYMM` with row and column totals, Month Start / Month End range filter (with Current Financial Year vs Current Calendar Year toggle), and any combination of Service tags (`Cash`, `Investment`, `Tax`, `Discretionary`).
+2. **Financial Year Summary Report:** Frozen-column pivot table of `Services × Australian Financial Year (30 June YYYY)` with totals, multi-select Financial Years dropdown (defaulting to the latest 6 available years), and Service tag filters.
+3. **Account Summary Report:** Frozen-column pivot table of `Accounts × YYYYMM` with totals, Month Start / Month End range filter (with Current Financial Year vs Current Calendar Year toggle), and Service tag filters.
 4. **Tax Deduction & Income Report:** For a selected Australian Financial Year, report all transactions belonging to services tagged `Tax = true`, segmented into **Investment** and **Non-Investment** sections, each containing:
-   - **Summary by Service** (service name, transaction count, total amount)
-   - **Detailed Transaction List** (date applied, account, supplier, provider, reference number, description, amount)
+   - **Selectable Summary by Service** (service name, transaction count, total amount — clicking a service filters that section's detail rows and displays the filtered subtotal)
+   - **Sortable Detailed Transaction List** (date applied, account, supplier, service, amount, reference number, description — supporting single- and multi-field sorting and horizontal scroll)
    - Export to CSV / PDF / Excel.
 
 ---
@@ -314,7 +313,7 @@ Convert all legacy CSV mapping files into normalised database tables with full *
 #### 3.2.4 Budget Tracker
 
 ##### FR-BUD-01: Multi-Version Budgets & Shared Services
-1. Share the exact `services` reference table (including `tax`, `investment`, and `discretionary` tags) with the Revenue & Expense Tracker.
+1. Share the exact `services` reference table (including `tax`, `investment`, and `discretionary` tags) with the Income & Expense Tracker.
 2. Support creating, naming, cloning, comparing, and archiving **multiple budget versions** (e.g., *Current Working Budget*, *Post-Retirement Lifestyle*, *Travel Year*).
 3. Classify budget lines into high-level retirement budget buckets in addition to Service tags: **Everyday Expenses**, **Health Costs**, **Holiday / Travel Costs**, and **Once-Off Costs** (e.g., renovations, replacement vehicle, solar/battery).
 4. Support two annual period modes per budget:
@@ -334,7 +333,7 @@ Allow each service budget line to be initialised using any of the following sche
 ##### FR-BUD-03: Locked Annual Baseline, Mid-Year Revisions & Actuals Integration
 1. **Immutable Annual Baseline:** Once a budget is **Set / Finalised (Activated)**, lock its **Total Annual Budget** as the immutable baseline for tracking overspending and underspending across the year.
 2. **Monthly Revisions:** Allow editing individual future monthly service values after activation (e.g., to reflect a utility tariff or insurance price increase), tracking **Baseline vs Revised Forecast** clearly without mutating the locked annual baseline total.
-3. **Overwrite with Finalised Actuals:** Once a month's Revenue & Expense transactions are loaded and finalised, allow the user to **overwrite that month's budgeted figures with finalised actuals** (preserving the original baseline for variance auditing).
+3. **Overwrite with Finalised Actuals:** Once a month's Income & Expense transactions are loaded and finalised, allow the user to **overwrite that month's budgeted figures with finalised actuals** (preserving the original baseline for variance auditing).
 4. **Unused Budget Rollover:** Provide an optional setting (per service or globally) to **carry forward any unused monthly budget** (budget minus actual) into the following month.
 5. **Next-Year Rollover & Inflation Projection:**
    - Generate a new year's budget using any finalised budget as the starting basis.
@@ -364,7 +363,7 @@ Allow each service budget line to be initialised using any of the following sche
 1. Provide a one-click / scheduled monthly sync that extracts updated valuations from other modules and appends a dated valuation **only if the value has changed**:
    - **Superannuation Tracker** (latest balance per fund)
    - **Share Tracker** (month-end portfolio value per plan/holding)
-   - **Revenue & Expense Tracker** (EOM bank, offset, credit card, and loan balances).
+   - **Income & Expense Tracker** (EOM bank, offset, credit card, and loan balances).
 2. Support full manual entry and editing for assets/liabilities not derived from other modules (e.g., real estate, vehicles, private loans).
 
 ---
@@ -566,10 +565,10 @@ All tables use integer surrogate primary keys (`id`) with `created_at` / `update
 | Domain | Core Tables (3NF) | Key Normalisation Highlights |
 |---|---|---|
 | **Core / Profile** | `household_profiles`, `members`, `regulatory_rate_tables`, `regulatory_rate_values`, `app_settings` | Versioned effective-dated ATO, Services Australia, ABS, RBA, and ASFA tables cleanly separated from user data. |
-| **Time** | `abs_life_tables`, `longevity_assessments`, `longevity_factor_inputs` | Snapshots stored per member; planning horizon linked by FK. |
+| **Time** | `abs_life_tables`, `longevity_assessments` (including optional `custom_horizon_age`), `longevity_factor_inputs` | Snapshots stored per member; planning horizon linked by FK. |
 | **Superannuation** | `super_accounts`, `super_investment_allocations`, `super_death_nominations`, `super_nomination_beneficiaries`, `super_statements` | Multi-beneficiary nominations and investment category histories normalised into child tables. |
 | **Shares** | `securities`, `equity_plans`, `share_lots`, `share_daily_prices`, `share_dividends`, `dividend_types` | Ticker metadata separated from lots, daily prices, and dividends; daily valuations computed or cached by `(security_id, price_date)`. |
-| **Revenue & Expenses** | `accounts`, `suppliers`, `providers`, `services`, `processing_periods`, `drop_transaction_rules`, `transaction_mapping_rules`, `transaction_split_rules`, `transaction_split_lines`, `staged_transactions`, `transactions` | `is_investment`, `is_tax`, `is_discretionary` live strictly on `services`; all legacy CSV mappings promoted to relational tables; staging table retains full audit trail. |
+| **Income & Expenses** | `accounts`, `suppliers`, `providers`, `services`, `processing_periods`, `drop_transaction_rules`, `transaction_mapping_rules`, `transaction_split_rules`, `transaction_split_lines`, `staged_raw_transactions`, `staged_transactions`, `transactions` | `is_cash` (default `true`), `is_investment`, `is_tax`, `is_discretionary` live strictly on `services`; all legacy CSV mappings promoted to relational tables; raw + transformed staging tables retain full audit trail. |
 | **Budget** | `budget_versions`, `budget_lines`, `budget_monthly_entries` | References shared `services(id)`; stores recurrence metadata on `budget_lines` and immutable `baseline_amount` alongside mutable `revised_amount` & `actual_override_amount` per month. |
 | **Assets & Liabilities** | `asset_categories`, `asset_liability_items`, `asset_valuations` | Append-only `asset_valuations` keyed by `(item_id, valuation_date)` with source tracker link (`manual`, `super`, `shares`, `bank_eom`). |
 | **Calculators & Simulator** | `retrenchment_versions`, `pension_assessments`, `cashflow_scenarios`, `cashflow_events`, `cashflow_assumptions` | Scenario toggles and life events stored as child rows enabling instant on/off simulation and side-by-side comparison. |
@@ -582,12 +581,12 @@ All tables use integer surrogate primary keys (`id`) with `created_at` / `update
 
 | Interface | Purpose | Initial Implementations |
 |---|---|---|
-| `BankStatementParser` | Parse raw bank exports into canonical `RawBankTransaction` records | `NabCsvStatementParser` (extensible to CommBank, ANZ, Westpac, OFX/QIF) |
-| `LegacySpreadsheetImporter` | Extract, validate, transform, and load historical Excel/CSV workbooks | Importers for `Superannuation Statement Summary.xlsx`, `Expenses.xlsx` (Transactions, Electricity, Shares), `Redundancy Calculation.xlsx`, and `ref_data/*.csv` |
-| `MarketPriceProvider` | Fetch historical daily closing prices from last synced date to today | `YahooFinanceAsxPriceProvider` + `CsvManualPriceProvider` |
-| `RegulatoryRatesProvider` | Load and update versioned Australian statutory tables (ATO, Services Australia, ABS, RBA, ASFA) | `BundledJsonRatesProvider` + `ExternalJsonUpdateProvider` |
-| `HelpContentProvider` | Serve localised contextual UI explanations, glossary entries, and curated authoritative Australian HTTPS links | `BundledHelpRegistryProvider` |
-| `ReportExporter` | Export summaries, tax reports, and simulation tables | `CsvReportExporter`, `PdfReportExporter`, `ExcelReportExporter` |
+| `BankStatementParser` | Parse raw bank exports into canonical `RawBankTransaction` records | `NabCsvStatementParser` *(implemented)*; extensible to CommBank, ANZ, Westpac, OFX/QIF |
+| `LegacySpreadsheetImporter` | Extract, validate, transform, and load historical Excel/CSV workbooks | `LegacyRefDataCsvImporter`, `LegacyExpensesXlsxImporter` *(implemented via pure-Dart `OoxmlWorkbookReader`)*; upcoming importers for `Superannuation Statement Summary.xlsx`, `Expenses.xlsx` (Electricity, Shares), and `Redundancy Calculation.xlsx` |
+| `MarketPriceProvider` | Fetch historical daily closing prices from last synced date to today | `YahooFinanceAsxPriceProvider` + `CsvManualPriceProvider` *(Sub-Phase 1.6)* |
+| `RegulatoryRatesProvider` | Load and update versioned Australian statutory tables (ATO, Services Australia, ABS, RBA, ASFA) | `BundledRegulatoryRatesProvider` *(implemented)* + future external JSON update adapter |
+| `HelpContentProvider` | Serve localised contextual UI explanations, glossary entries, and curated authoritative Australian HTTPS links | `BundledHelpContentProvider` *(implemented)* |
+| `ReportExporter` | Export summaries, tax reports, and simulation tables | `CsvReportExporter`, `PdfReportExporter`, `ExcelReportExporter` *(implemented)* |
 
 ---
 

@@ -4,16 +4,19 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
+import '../../../core/formatting/au_formatters.dart';
+import '../../../core/interfaces/regulatory_rates_provider.dart';
 import '../../../core/navigation/app_router.dart';
 import '../../../core/rates/regulatory_rates_providers.dart';
 import '../../../core/widgets/disclaimer_banner.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../income_expense/application/income_expense_providers.dart';
 import '../../time/application/time_providers.dart';
 import '../../time/domain/life_table_models.dart';
 
-/// Main overview screen summarising the household profile, active Australian
-/// regulatory schedules, and module navigation.
+/// Main overview screen summarising the household profile, current Australian
+/// financial year cash flow, active statutory schedules, and module navigation.
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
@@ -24,6 +27,7 @@ class DashboardScreen extends ConsumerWidget {
     final membersAsync = ref.watch(householdMembersProvider);
     final ratesAsync = ref.watch(syncedRegulatorySchedulesProvider);
     final horizonAsync = ref.watch(planningHorizonProvider);
+    final cashFlowAsync = ref.watch(currentFyCashFlowSummaryProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -36,7 +40,7 @@ class DashboardScreen extends ConsumerWidget {
         ],
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 1120),
@@ -52,30 +56,55 @@ class DashboardScreen extends ConsumerWidget {
                 const SizedBox(height: 20),
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final twoCols = constraints.maxWidth >= 700;
                     final profileCard = _ProfileSummaryCard(
                       householdAsync: householdAsync,
                       membersAsync: membersAsync,
                       horizonAsync: horizonAsync,
                     );
+                    final cashFlowCard = _CashFlowSummaryCard(
+                      cashFlowAsync: cashFlowAsync,
+                    );
                     final ratesCard = _RegulatorySummaryCard(
                       ratesAsync: ratesAsync,
                     );
-                    if (twoCols) {
+
+                    if (constraints.maxWidth >= 960) {
                       return IntrinsicHeight(
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
                             Expanded(child: profileCard),
                             const SizedBox(width: 16),
+                            Expanded(child: cashFlowCard),
+                            const SizedBox(width: 16),
                             Expanded(child: ratesCard),
                           ],
                         ),
                       );
                     }
+                    if (constraints.maxWidth >= 640) {
+                      return Column(
+                        children: [
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(child: profileCard),
+                                const SizedBox(width: 16),
+                                Expanded(child: cashFlowCard),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                          SizedBox(width: double.infinity, child: ratesCard),
+                        ],
+                      );
+                    }
                     return Column(
                       children: [
                         profileCard,
+                        const SizedBox(height: 16),
+                        cashFlowCard,
                         const SizedBox(height: 16),
                         ratesCard,
                       ],
@@ -220,16 +249,23 @@ class _ProfileSummaryCard extends StatelessWidget {
                   Chip(label: Text(household.stateTerritory)),
                   Chip(label: Text(l10n.dashboardMembersCount(members.length))),
                   if (horizonAsync.valueOrNull case final horizon?)
-                    ActionChip(
-                      key: const Key('dashboard_horizon_chip'),
-                      avatar: const Icon(Icons.flag_outlined, size: 16),
-                      label: Text(
-                        l10n.dashboardHorizonChip(
-                          horizon.effectiveHorizonAge.toStringAsFixed(1),
-                          horizon.effectiveRemainingYears.toStringAsFixed(1),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: ActionChip(
+                        key: const Key('dashboard_horizon_chip'),
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        avatar: const Icon(Icons.flag_outlined, size: 15),
+                        label: Text(
+                          l10n.dashboardHorizonChip(
+                            horizon.effectiveHorizonAge.toStringAsFixed(1),
+                            horizon.effectiveRemainingYears.toStringAsFixed(1),
+                          ),
+                          style: Theme.of(context).textTheme.labelMedium,
                         ),
+                        onPressed: () => context.go(AppRoutes.time),
                       ),
-                      onPressed: () => context.go(AppRoutes.time),
                     ),
                 ],
               ),
@@ -247,10 +283,111 @@ class _ProfileSummaryCard extends StatelessWidget {
   }
 }
 
+class _CashFlowSummaryCard extends StatelessWidget {
+  const _CashFlowSummaryCard({required this.cashFlowAsync});
+
+  final AsyncValue<CurrentFyCashFlowSummary> cashFlowAsync;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Card(
+      key: const Key('dashboard_cash_flow_card'),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.account_balance_wallet_outlined, color: scheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    l10n.dashboardCashFlowCardTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                HelpInfoButton(
+                  helpId: 'sign_convention',
+                  termLabel: l10n.dashboardCashFlowCardTitle,
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            cashFlowAsync.when(
+              loading: () => const LinearProgressIndicator(),
+              error: (err, _) => Text(l10n.commonError(err.toString())),
+              data: (summary) {
+                final fyLabel = l10n.incExpFyLabel(summary.taxYearEnd);
+                if (summary.fyTransactionCount == 0) {
+                  return Text(
+                    l10n.dashboardCashFlowEmpty(fyLabel),
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  );
+                }
+                final netColor = summary.netCashFlow >= 0
+                    ? scheme.primary
+                    : scheme.error;
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AuFormatters.formatSignedAud(summary.netCashFlow),
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            color: netColor,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.dashboardCashFlowTxnCount(
+                        summary.fyTransactionCount,
+                        fyLabel,
+                      ),
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        Chip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            '${l10n.incExpKpiIncome}: ${AuFormatters.formatSignedAud(summary.totalIncome)}',
+                          ),
+                        ),
+                        Chip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text(
+                            '${l10n.incExpKpiExpenses}: ${AuFormatters.formatSignedAud(summary.totalExpenses)}',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 12),
+            FilledButton.tonalIcon(
+              onPressed: () => context.go(AppRoutes.incomeExpense),
+              icon: const Icon(Icons.receipt_long_outlined, size: 18),
+              label: Text(l10n.moneySubIncExp),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 class _RegulatorySummaryCard extends StatelessWidget {
   const _RegulatorySummaryCard({required this.ratesAsync});
 
-  final AsyncValue<List<Object>> ratesAsync;
+  final AsyncValue<List<RegulatoryRateSchedule>> ratesAsync;
 
   @override
   Widget build(BuildContext context) {
@@ -282,10 +419,29 @@ class _RegulatorySummaryCard extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             ratesAsync.when(
-              data: (schedules) => Text(
-                l10n.dashboardRegulatorySchedulesCount(schedules.length),
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
+              data: (schedules) {
+                final maxYear = schedules.isEmpty
+                    ? null
+                    : schedules
+                        .map((s) => (s.effectiveTo ?? s.effectiveFrom).year)
+                        .reduce((a, b) => a > b ? a : b);
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.dashboardRegulatorySchedulesCount(schedules.length),
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    if (maxYear != null) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        l10n.dashboardSchedulesEffective(maxYear),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    ],
+                  ],
+                );
+              },
               loading: () => const LinearProgressIndicator(),
               error: (err, _) => Text(l10n.commonError(err.toString())),
             ),

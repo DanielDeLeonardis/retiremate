@@ -67,6 +67,7 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
                         hintText: l10n.glossarySearchHint,
                         suffixIcon: _query.isNotEmpty
                             ? IconButton(
+                                tooltip: l10n.commonClearSearch,
                                 icon: const Icon(Icons.clear),
                                 onPressed: () {
                                   _searchController.clear();
@@ -107,7 +108,25 @@ class _GlossaryScreenState extends ConsumerState<GlossaryScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        l10n.glossaryResultCount(
+                          filtered.length,
+                          articles.length,
+                        ),
+                        key: const Key('glossary_result_count'),
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: Theme.of(context)
+                                  .colorScheme
+                                  .onSurfaceVariant,
+                            ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
                   Expanded(
                     child: filtered.isEmpty
                         ? Center(child: Text(l10n.glossaryNoResults))

@@ -314,7 +314,7 @@
     }
   },
   "moduleMoneyTitle": "Money",
-  "moduleMoneyDescription": "Superannuation, Shares, Revenue & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.",
+  "moduleMoneyDescription": "Superannuation, Shares, Income & Expenses, Budget, Net Worth, Retrenchment, Age Pension, Cash Flow FIRE Simulator, and Electricity.",
   "moduleHealthTitle": "Health",
   "moduleHealthDescription": "Healthspan, risk factors, Australian screening reminders, and private health insurance.",
   "moduleHappinessTitle": "Happiness & Fulfilment",
@@ -327,7 +327,7 @@
   "moduleOtherDescription": "Checklists and preferences for 10 major retirement and late-life decisions.",
   "moneySubSuper": "Superannuation Tracker",
   "moneySubShares": "Share Tracker",
-  "moneySubRevExp": "Revenue & Expense Tracker",
+  "moneySubIncExp": "Income & Expense Tracker",
   "moneySubBudget": "Budget Tracker",
   "moneySubAssets": "Assets & Liability Tracker",
   "moneySubRetrenchment": "Retrenchment Calculator",
@@ -450,5 +450,503 @@
       }
     }
   },
-  "commonRetry": "Retry"
+  "commonRetry": "Retry",
+  "incExpTitle": "Income & Expense Tracker",
+  "incExpTabLedger": "Transactions",
+  "incExpTabImport": "Import & Review",
+  "incExpTabReports": "Summaries & Tax",
+  "incExpTabRules": "Reference & Rules",
+  "incExpAddTransaction": "Add Transaction",
+  "incExpEditTransaction": "Edit Transaction",
+  "incExpDeleteTransaction": "Delete transaction",
+  "incExpBulkMoveButton": "Move Selected ({count})",
+  "@incExpBulkMoveButton": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpBulkMoveTitle": "Move Selected Transactions to Service",
+  "incExpBulkMoveSuccess": "Moved {count} transactions to {service}.",
+  "@incExpBulkMoveSuccess": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "service": { "type": "String" }
+    }
+  },
+  "incExpCopyPeriodButton": "Copy Period",
+  "incExpCopyPeriodTitle": "Copy Transactions to Another Month",
+  "incExpCopySourceMonth": "Source Month (YYYYMM)",
+  "incExpCopyTargetYear": "Target Year",
+  "incExpCopyTargetMonth": "Target Month (1-12)",
+  "incExpCopySuccess": "Copied {count} transactions.",
+  "@incExpCopySuccess": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpFilterSearchHint": "Search supplier, service, account, description...",
+  "incExpFilterAllMonths": "All Months",
+  "incExpFilterAllServices": "All Services",
+  "incExpFilterAllAccounts": "All Accounts",
+  "incExpFilterClear": "Clear Filters",
+  "incExpTagCash": "Cash",
+  "incExpTagInvestment": "Investment",
+  "incExpTagTax": "Tax",
+  "incExpTagDiscretionary": "Discretionary",
+  "incExpColDatePaid": "Date Paid",
+  "incExpColDateIssued": "Date Issued",
+  "incExpColDateApplied": "Date Applied",
+  "incExpColYearMonth": "YYYYMM",
+  "incExpColTaxYear": "Tax Year",
+  "incExpColAccount": "Account",
+  "incExpColSupplier": "Supplier",
+  "incExpColProvider": "Provider",
+  "incExpColService": "Service",
+  "incExpColRefNum": "Ref #",
+  "incExpColDescription": "Description",
+  "incExpColAmount": "Amount",
+  "incExpColTags": "Tags",
+  "incExpColActions": "Actions",
+  "incExpNoTransactions": "No transactions match the current filters. Add a transaction or import a NAB CSV statement or Expenses.xlsx workbook.",
+  "incExpKpiIncome": "Total Income",
+  "incExpKpiExpenses": "Total Expenses",
+  "incExpKpiNet": "Net Cash Flow",
+  "incExpFieldDatePaid": "Date Paid (dd/MM/yyyy)",
+  "incExpFieldDateIssued": "Date Issued (optional, dd/MM/yyyy)",
+  "incExpFieldAccount": "Account",
+  "incExpFieldSupplier": "Supplier",
+  "incExpFieldProvider": "Provider (optional)",
+  "incExpFieldService": "Service",
+  "incExpFieldRefNum": "Reference Number (optional)",
+  "incExpFieldDescription": "Description (optional)",
+  "incExpFieldAmount": "Amount (Income +, Expense -)",
+  "incExpValidationAmount": "Enter a valid non-zero amount.",
+  "incExpTransactionSaved": "Transaction saved.",
+  "incExpNoneOption": "None",
+  "incExpImportStatementsTitle": "Bank Statement Processing (NAB CSV)",
+  "incExpImportStatementsSubtitle": "Import NAB CSV files into a staging review queue, refine rules, re-run idempotently, and commit when verified.",
+  "incExpPeriodStart": "Period Start (dd/MM/yyyy)",
+  "incExpPeriodEnd": "Period End (dd/MM/yyyy)",
+  "incExpPickNabCsv": "Import NAB CSV(s)",
+  "incExpRerunPeriod": "Re-Run Rules",
+  "incExpCommitPeriod": "Commit Period",
+  "incExpLegacyImportTitle": "Historical & Legacy Data Imports",
+  "incExpImportExpensesXlsx": "Import Expenses.xlsx",
+  "incExpImportRefDataCsv": "Import ref_data CSV(s)",
+  "incExpImportCompleted": "Imported {imported} of {read} rows ({skipped} skipped).",
+  "@incExpImportCompleted": {
+    "placeholders": {
+      "imported": { "type": "int" },
+      "read": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+  "incExpAutoSplitNotice": "Auto-split services created: {services}",
+  "@incExpAutoSplitNotice": {
+    "placeholders": {
+      "services": { "type": "String" }
+    }
+  },
+  "incExpCommitSuccess": "Committed {count} transactions and finalised period.",
+  "@incExpCommitSuccess": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpRerunSuccess": "Re-ran processing rules cleanly on staged batch.",
+  "incExpReviewFilterAll": "Staged Final",
+  "incExpReviewFilterUnmapped": "Unmapped",
+  "incExpReviewFilterDropped": "Dropped",
+  "incExpStatusUnmapped": "Unmapped",
+  "incExpStatusDropped": "Dropped",
+  "incExpStatusSplit": "Split",
+  "incExpStatusReady": "Ready",
+  "incExpNoStagedPeriod": "No bank statement period staged yet. Choose a period and import one or more NAB CSV statements above.",
+  "incExpPeriodStatusFinalised": "Finalised",
+  "incExpPeriodStatusInReview": "In Review",
+  "incExpReportMonthSummary": "Month Summary",
+  "incExpReportFySummary": "Financial Year Summary",
+  "incExpReportAccountSummary": "Account Summary",
+  "incExpReportTax": "Tax Report",
+  "incExpExportCsv": "Export CSV",
+  "incExpExportPdf": "Export PDF",
+  "incExpExportExcel": "Export Excel",
+  "incExpExportSaved": "Exported {fileName}.",
+  "@incExpExportSaved": {
+    "placeholders": {
+      "fileName": { "type": "String" }
+    }
+  },
+  "incExpExportCancelled": "Report export cancelled.",
+  "incExpTotalLabel": "Total",
+  "incExpTaxYearLabel": "Australian Financial Year",
+  "incExpTaxInvestmentSection": "Investment",
+  "incExpTaxNonInvestmentSection": "Non-Investment",
+  "incExpTaxServiceCount": "{count} txns",
+  "@incExpTaxServiceCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpTaxNoItems": "No tax-tagged transactions recorded for this section in the selected financial year.",
+  "incExpNoReportData": "No transactions match the current report filters.",
+  "incExpSectionAccounts": "Accounts",
+  "incExpSectionSuppliers": "Suppliers",
+  "incExpSectionProviders": "Providers",
+  "incExpSectionServices": "Services (Shared with Budget)",
+  "incExpSectionDropRules": "Drop Transaction Rules",
+  "incExpSectionMappingRules": "Transaction Mapping Rules",
+  "incExpSectionSplitRules": "Transaction Split Rules",
+  "incExpAddAccount": "Add Account",
+  "incExpAddSupplier": "Add Supplier",
+  "incExpAddProvider": "Add Provider",
+  "incExpAddService": "Add Service",
+  "incExpAddDropRule": "Add Drop Rule",
+  "incExpAddMappingRule": "Add Mapping Rule",
+  "incExpAccountNumber": "Account Number",
+  "incExpAccountName": "Account Name",
+  "incExpInstitution": "Institution",
+  "incExpNameLabel": "Name",
+  "incExpTransactionTypePattern": "Transaction Type Pattern",
+  "incExpCategoryPattern": "Category Pattern (optional)",
+  "incExpMatchModeLabel": "Match Mode",
+  "incExpDetailsPattern": "Transaction Details Pattern",
+  "incExpMerchantPattern": "Merchant Name Pattern",
+  "incExpPriorityLabel": "Priority (lower runs first)",
+  "incExpReferenceInUseError": "Cannot delete while referenced by existing transactions or rules.",
+  "incExpQuickCreateRule": "Create Rule",
+  "incExpShowingCount": "Showing {shown} of {total} transactions",
+  "@incExpShowingCount": {
+    "placeholders": {
+      "shown": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "incExpDetailsTitle": "Transaction Details",
+  "incExpViewDetails": "View details",
+  "incExpColAccountNumber": "Account #",
+  "incExpSelectMonthsTitle": "Filter by Months (YYYYMM)",
+  "incExpMonthsSelectedCount": "{count} months",
+  "@incExpMonthsSelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpSelectAll": "Select All",
+  "incExpClearSelection": "Clear",
+  "incExpApplyFilter": "Apply",
+  "incExpMonthStartLabel": "Month Start",
+  "incExpMonthEndLabel": "Month End",
+  "incExpPresetCurrentFy": "Current Financial Year",
+  "incExpPresetCurrentCalendar": "Current Calendar Year",
+  "incExpFyFilterLabel": "Financial Years",
+  "incExpFySelectedCount": "{count} financial years",
+  "@incExpFySelectedCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpFyLatestSix": "Latest 6",
+  "commonDone": "Done",
+  "incExpSortButton": "Sort",
+  "incExpSortButtonCount": "Sort ({count})",
+  "@incExpSortButtonCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpSortDialogTitle": "Sort Transactions",
+  "incExpSortAddLevel": "Add Sort Field",
+  "incExpSortReset": "Reset",
+  "incExpSortAscending": "Ascending",
+  "incExpSortDescending": "Descending",
+  "incExpSortLevelLabel": "Sort by",
+  "incExpSortThenByLabel": "Then by",
+  "incExpSortMoveUp": "Move up",
+  "incExpSortMoveDown": "Move down",
+  "incExpSortRemoveLevel": "Remove",
+  "incExpEditAccount": "Edit Account",
+  "incExpAccountClosedBadge": "Closed",
+  "incExpAccountClosedLabel": "Account is closed",
+  "incExpAccountClosedSubtitle": "Exclude from active statement balance checks while retaining historical transactions.",
+  "incExpMarkAccountClosed": "Flag account as closed",
+  "incExpReopenAccount": "Reopen account",
+  "incExpTransactionCount": "{count, plural, =0{0 transactions} =1{1 transaction} other{{count} transactions}}",
+  "@incExpTransactionCount": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpCannotDeleteWithTransactions": "Cannot delete while {count, plural, =1{1 transaction is} other{{count} transactions are}} linked.",
+  "@incExpCannotDeleteWithTransactions": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "incExpMergeButton": "Merge",
+  "incExpMergeTitle": "Merge {entity}",
+  "@incExpMergeTitle": {
+    "placeholders": {
+      "entity": { "type": "String" }
+    }
+  },
+  "incExpMergeTargetLabel": "Keep (Merge Into)",
+  "incExpMergeSourcesLabel": "Select one or more to merge and remove",
+  "incExpMergeSearchHint": "Filter list...",
+  "incExpMergePreview": "Merge {sources} selected into \"{target}\" ({transactions} transactions will be reassigned).",
+  "@incExpMergePreview": {
+    "placeholders": {
+      "sources": { "type": "int" },
+      "target": { "type": "String" },
+      "transactions": { "type": "int" }
+    }
+  },
+  "incExpMergeSuccess": "Merged {sources} into \"{target}\" ({transactions} transactions updated).",
+  "@incExpMergeSuccess": {
+    "placeholders": {
+      "sources": { "type": "int" },
+      "target": { "type": "String" },
+      "transactions": { "type": "int" }
+    }
+  },
+  "incExpMergeEmptySources": "No other items available to merge.",
+  "incExpAddSplitRule": "Add Split Rule",
+  "incExpEditSplitRule": "Edit Split Rule",
+  "incExpSplitNeedMappingRule": "Create at least one Transaction Mapping Rule before adding a split rule.",
+  "incExpSplitParentRule": "Parent Mapping Rule",
+  "incExpSplitMatchAmount": "Match Amount (Income +, Expense -)",
+  "incExpSplitTolerance": "Tolerance (AUD)",
+  "incExpSplitActiveLabel": "Rule is active",
+  "incExpSplitInactiveBadge": "Inactive",
+  "incExpSplitLinesHeading": "Split Lines",
+  "incExpSplitAddLine": "Add Split Line",
+  "incExpSplitLineLabel": "Line {index}",
+  "@incExpSplitLineLabel": {
+    "placeholders": {
+      "index": { "type": "int" }
+    }
+  },
+  "incExpSplitUseRuleDefault": "Use mapping rule default",
+  "incExpSplitLineAmount": "Split Amount (Income +, Expense -)",
+  "incExpSplitLineDescription": "Description Override (optional)",
+  "incExpSplitLineSupplier": "Supplier Override (optional)",
+  "incExpSplitLinesSum": "Lines total: {total}",
+  "@incExpSplitLinesSum": {
+    "placeholders": {
+      "total": { "type": "String" }
+    }
+  },
+  "incExpValidationNonNegative": "Enter a valid number (>= 0).",
+  "incExpValidationNumber": "Enter a valid number.",
+  "incExpEditMappingRule": "Edit Mapping Rule",
+  "incExpAccountNumberPattern": "Account Number Pattern (optional)",
+  "incExpFieldAccountOptional": "Account (optional)",
+  "incExpStep1Title": "Step 1 — Select Period & NAB CSV File(s)",
+  "incExpStep1Hint": "You can select one or more NAB CSV statement files at once (for example, bank and credit card accounts). Only transactions within the start and end dates are staged for review — nothing is added to your Transactions ledger until you commit in Step 3.",
+  "incExpStep2Title": "Step 2 — Review Staged Transactions & Refine Rules",
+  "incExpStep2Hint": "Check unmapped or dropped rows below. Click Create Rule on any unmapped row to map it and automatically re-run rules, or click Re-Run Rules after editing rules in Reference & Rules.",
+  "incExpStep3Title": "Step 3 — Commit to Transactions Ledger",
+  "incExpStep3ReadyHint": "Ready to commit {count} staged transactions ({dropped} dropped excluded) to your Transactions ledger.",
+  "@incExpStep3ReadyHint": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "dropped": { "type": "int" }
+    }
+  },
+  "incExpStep3UnmappedWarning": "{unmapped, plural, =1{1 transaction is} other{{unmapped} transactions are}} still unmapped and will be assigned to Unknown if committed now.",
+  "@incExpStep3UnmappedWarning": {
+    "placeholders": {
+      "unmapped": { "type": "int" }
+    }
+  },
+  "incExpStep3FinalisedHint": "This period is finalised — its transactions have already been committed to your Transactions ledger.",
+  "incExpStagedPeriodsLabel": "Staged Periods",
+  "incExpFilterDescAll": "Showing all non-dropped transactions that will be added to your Transactions ledger when committed.",
+  "incExpFilterDescUnmapped": "Showing transactions with no matching mapping rule. Click Create Rule on a row to map it and re-run.",
+  "incExpFilterDescDropped": "Showing internal transfers or notices matched by a Drop Rule — excluded when committing.",
+  "incExpNabFilesLoaded": "Loaded {fileCount, plural, =1{1 CSV file} other{{fileCount} CSV files}} ({fileNames}): {summary}",
+  "@incExpNabFilesLoaded": {
+    "placeholders": {
+      "fileCount": { "type": "int" },
+      "fileNames": { "type": "String" },
+      "summary": { "type": "String" }
+    }
+  },
+  "incExpLegacyImportSubtitle": "One-off migration tools for existing spreadsheets and rule CSVs. Unlike NAB CSV statements, these import directly without staging.",
+  "incExpLegacyExpensesHint": "Select a single Expenses.xlsx workbook (Transactions worksheet). Legacy signs are converted automatically (Income +, Expenses -), blank references map to Unknown, and rows are imported directly into your Transactions ledger.",
+  "incExpLegacyRefDataHint": "Select one or more ref_data CSV files at once (account_mapping.csv, date_processed.csv, drop_transaction_mapping.csv, transaction_mapping.csv, transaction_split_mapping.csv). Files are matched automatically by filename and loaded into Reference & Rules.",
+  "incExpRefDataRecognised": "Matched files: {files}",
+  "@incExpRefDataRecognised": {
+    "placeholders": {
+      "files": { "type": "String" }
+    }
+  },
+  "incExpRefDataUnrecognised": "Skipped unrecognised CSV(s): {files}",
+  "@incExpRefDataUnrecognised": {
+    "placeholders": {
+      "files": { "type": "String" }
+    }
+  },
+  "incExpNoRowsInFilter": "No staged transactions match this filter.",
+  "commonEdit": "Edit",
+  "commonDelete": "Delete",
+  "commonClearSearch": "Clear search",
+  "incExpShowFilters": "Show filters",
+  "incExpHideFilters": "Hide filters",
+  "timeDecreaseAge": "Decrease age",
+  "timeIncreaseAge": "Increase age",
+  "commonPickDateTooltip": "Select date",
+  "commonConfirmDeleteTitle": "Confirm Delete",
+  "commonConfirmDeleteMessage": "Delete \"{item}\"? This action cannot be undone.",
+  "@commonConfirmDeleteMessage": {
+    "placeholders": {
+      "item": { "type": "String" }
+    }
+  },
+  "commonDuplicateEntryError": "An entry with this value already exists.",
+  "incExpFyLabel": "30 June {year}",
+  "@incExpFyLabel": {
+    "placeholders": {
+      "year": { "type": "int" }
+    }
+  },
+  "incExpEditDropRule": "Edit Drop Rule",
+  "incExpRulePriorityBadge": "P{priority}",
+  "@incExpRulePriorityBadge": {
+    "placeholders": {
+      "priority": { "type": "int" }
+    }
+  },
+  "incExpRuleAccountPrefix": "Account: {value}",
+  "@incExpRuleAccountPrefix": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "incExpRuleAccountNumPrefix": "Account #: {value}",
+  "@incExpRuleAccountNumPrefix": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "incExpRuleDetailsPrefix": "Details: {value}",
+  "@incExpRuleDetailsPrefix": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "incExpRuleMerchantPrefix": "Merchant: {value}",
+  "@incExpRuleMerchantPrefix": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "incExpRuleProviderPrefix": "Provider: {value}",
+  "@incExpRuleProviderPrefix": {
+    "placeholders": {
+      "value": { "type": "String" }
+    }
+  },
+  "incExpSplitRuleFallbackLabel": "Rule #{id}",
+  "@incExpSplitRuleFallbackLabel": {
+    "placeholders": {
+      "id": { "type": "int" }
+    }
+  },
+  "incExpTaxExportSection": "Section",
+  "incExpTaxExportSubtotal": "{section} Subtotal",
+  "@incExpTaxExportSubtotal": {
+    "placeholders": {
+      "section": { "type": "String" }
+    }
+  },
+  "incExpTaxExportGrandTotal": "Grand Total",
+  "incExpTaxExportSubtitle": "Australian Financial Year ending {fyLabel}",
+  "@incExpTaxExportSubtitle": {
+    "placeholders": {
+      "fyLabel": { "type": "String" }
+    }
+  },
+  "incExpTaxFilteredTotal": "Filtered: {filtered} of {total}",
+  "@incExpTaxFilteredTotal": {
+    "placeholders": {
+      "filtered": { "type": "String" },
+      "total": { "type": "String" }
+    }
+  },
+  "incExpDiscardPeriodButton": "Discard Period",
+  "incExpDiscardPeriodConfirm": "Discard this uncommitted staged period and its raw rows? Committed transactions are not affected.",
+  "incExpDiscardPeriodSuccess": "Discarded staged period.",
+  "incExpCommitConfirmTitle": "Commit Staged Period",
+  "incExpCommitConfirmMessage": "Commit {count} transactions to your Transactions ledger and finalise this period? ({dropped} dropped excluded).",
+  "@incExpCommitConfirmMessage": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "dropped": { "type": "int" }
+    }
+  },
+  "incExpCommitConfirmUnmapped": "Warning: {unmapped} unmapped transactions will be assigned to Unknown.",
+  "@incExpCommitConfirmUnmapped": {
+    "placeholders": {
+      "unmapped": { "type": "int" }
+    }
+  },
+  "incExpEditStagedTitle": "Edit Staged Transaction",
+  "incExpEomBalancesHeading": "End-of-Month Account Balances",
+  "incExpRefSearchHint": "Filter by name or pattern...",
+  "incExpRefSortName": "Name (A–Z)",
+  "incExpRefSortMostTxns": "Most Transactions",
+  "incExpRefSortUnused": "Unused First",
+  "incExpShowClosedAccounts": "Show closed accounts",
+  "dashboardCashFlowCardTitle": "Current Financial Year Cash Flow",
+  "dashboardCashFlowEmpty": "No transactions recorded for {fyLabel} yet.",
+  "@dashboardCashFlowEmpty": {
+    "placeholders": {
+      "fyLabel": { "type": "String" }
+    }
+  },
+  "dashboardCashFlowTxnCount": "{count, plural, =0{0 transactions} =1{1 transaction} other{{count} transactions}} in {fyLabel}",
+  "@dashboardCashFlowTxnCount": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "fyLabel": { "type": "String" }
+    }
+  },
+  "dashboardSchedulesEffective": "Statutory rates effective through {year}",
+  "@dashboardSchedulesEffective": {
+    "placeholders": {
+      "year": { "type": "int" }
+    }
+  },
+  "moneyActiveModulesTitle": "Available Modules",
+  "moneyUpcomingModulesTitle": "Upcoming Modules",
+  "moneyIncExpLiveSummary": "{count, plural, =0{No transactions yet} =1{1 transaction} other{{count} transactions}} • Current FY Net: {net}",
+  "@moneyIncExpLiveSummary": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "net": { "type": "String" }
+    }
+  },
+  "timeActuarialScalingNote": "Actuarial mortality scaling differs slightly from a straight factor sum.",
+  "glossaryResultCount": "Showing {shown} of {total} topics",
+  "@glossaryResultCount": {
+    "placeholders": {
+      "shown": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "settingsLastBackupLabel": "Last backup exported: {date}",
+  "@settingsLastBackupLabel": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "settingsNoBackupYet": "No JSON backup exported yet.",
+  "settingsLocalDataSummary": "{transactions} transactions • {snapshots} longevity snapshots",
+  "@settingsLocalDataSummary": {
+    "placeholders": {
+      "transactions": { "type": "int" },
+      "snapshots": { "type": "int" }
+    }
+  }
 }

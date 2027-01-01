@@ -260,7 +260,7 @@
     {
       "id": "sign_convention",
       "term": "Canonical Transaction Sign Convention (+ / -)",
-      "category": "Revenue & Expenses",
+      "category": "Income & Expenses",
       "shortSummary": "RetireMate records all income and credits as positive (+) and all expenses and outflows as negative (-).",
       "detailedExplanation": "To keep dashboards, budgets, and cash flow projections intuitive, income (salary, dividends, rent received, refunds) is stored as positive amounts (+) while expenses and debits are negative (-). Raw NAB bank CSV statements already follow this convention; historical spreadsheet imports automatically invert legacy positive-expense amounts during ingestion.",
       "links": [
@@ -456,6 +456,86 @@
           "label": "Australian Health Screening Programs",
           "source": "Healthdirect Australia",
           "url": "https://www.healthdirect.gov.au/health-screening"
+        }
+      ]
+    },
+    {
+      "id": "income_expense_service_tags",
+      "term": "Service-Level Tags (Cash, Investment, Tax & Discretionary)",
+      "category": "Income & Expenses",
+      "shortSummary": "Classification tags live on each shared Service rather than individual transactions, keeping cash-flow, tax, and budget reporting consistent.",
+      "detailedExplanation": "Assigning Cash (enabled by default for cash-flow items), Investment, Tax, and Discretionary flags at the Service level eliminates inconsistent tagging across hundreds of historical rows. Non-cash items (such as reinvested distributions or accounting-only entries) can untick Cash, while moving a transaction to another Service immediately updates your Cash Flow, Tax Report (Investment vs Non-Investment), and Budget summaries without manually editing each row.",
+      "links": [
+        {
+          "label": "Managing Your Money & Spending Categories",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/budgeting/how-to-do-a-budget"
+        },
+        {
+          "label": "Records You Need to Keep",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/records-you-need-to-keep"
+        }
+      ]
+    },
+    {
+      "id": "bank_statement_etl",
+      "term": "Bank Statement Processing, Rules & Re-Run",
+      "category": "Income & Expenses",
+      "shortSummary": "Multi-stage NAB CSV ingestion that filters a period, captures end-of-month balances, drops internal transfers, maps services, and splits bundled payments.",
+      "detailedExplanation": "RetireMate imports raw bank CSV statements into a staging review queue without modifying your finalised ledger. You can review unmapped rows and dropped transfers, refine Drop/Mapping/Split rules, and click Re-Run idempotently as many times as needed before committing the period.",
+      "links": [
+        {
+          "label": "Tracking Your Spending",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/budgeting/track-your-spending"
+        }
+      ]
+    },
+    {
+      "id": "transaction_split_rules",
+      "term": "Transaction Mapping & Split Rules",
+      "category": "Income & Expenses",
+      "shortSummary": "Automatic rules that categorise bank statement entries and split bundled payments (such as combined bills or salary) across multiple services.",
+      "detailedExplanation": "Mapping rules match incoming NAB statement rows by details, merchant name, or account number in priority order (lowest number wins) to assign a Supplier, Provider, and Service. Split rules attach to a parent mapping rule and match a specific dollar amount (within tolerance) to expand one bank line into multiple categorised lines—ideal for splitting investment vs personal portions or bundled telco invoices.",
+      "links": [
+        {
+          "label": "Record Keeping for Tax",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/records-you-need-to-keep"
+        }
+      ]
+    },
+    {
+      "id": "account_closing_merging",
+      "term": "Closing Accounts & Merging Reference Data",
+      "category": "Income & Expenses",
+      "shortSummary": "Retire closed bank accounts without losing history, or merge duplicate services, accounts, suppliers, and providers atomically.",
+      "detailedExplanation": "Because RetireMate enforces strict relational integrity, any Service, Account, Supplier, or Provider with linked transactions cannot be deleted directly. Flagging an old account as Closed excludes it from active statement EOM balance checks while keeping all historical transactions intact. Merging one or more duplicate entries into a target automatically reassigns all linked transactions and rules before removing the duplicates.",
+      "links": [
+        {
+          "label": "Choosing & Managing Bank Accounts",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/banking/transaction-accounts"
+        }
+      ]
+    },
+    {
+      "id": "ato_tax_deductions",
+      "term": "Australian Financial Year Tax Summary (Investment vs Non-Investment)",
+      "category": "Income & Expenses",
+      "shortSummary": "Summarises tax-tagged services across the 1 July to 30 June Australian financial year, separated into Investment and Non-Investment sections.",
+      "detailedExplanation": "In Australia, individual tax returns cover 1 July to 30 June. Separating Investment-related income and deductions (such as rental property expenses, interest, or portfolio management) from Non-Investment work or general deductions simplifies preparation with myTax or a registered tax agent.",
+      "links": [
+        {
+          "label": "Deductions You Can Claim",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/income-deductions-offsets-and-records/deductions-you-can-claim"
+        },
+        {
+          "label": "Investments and Assets Tax Guide",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/investments-and-assets"
         }
       ]
     }

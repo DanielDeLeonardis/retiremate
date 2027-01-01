@@ -27,7 +27,10 @@ void main(List<String> args) {
           path.endsWith('lib/core/database/database_connection.dart') ||
           path.endsWith('lib/core/database/backup_file_gateway.dart') ||
           path.endsWith('lib/core/database/backup_file_io.dart') ||
-          path.endsWith('lib/core/database/backup_file_stub.dart');
+          path.endsWith('lib/core/database/backup_file_stub.dart') ||
+          path.endsWith(
+            'lib/features/income_expense/application/income_expense_file_gateway.dart',
+          );
       continue;
     }
     if (skipCurrentFile) {

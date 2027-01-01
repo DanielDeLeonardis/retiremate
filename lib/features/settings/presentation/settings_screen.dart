@@ -9,8 +9,19 @@ import '../../../core/help/help_providers.dart';
 import '../../../core/rates/regulatory_rates_providers.dart';
 import '../../../core/theme/theme_providers.dart';
 import '../../../core/time/clock_provider.dart';
+import '../../../core/widgets/confirm_delete_dialog.dart';
 import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../income_expense/application/income_expense_providers.dart';
+import '../../time/application/time_providers.dart';
+
+/// Streams the ISO-8601 timestamp of the last exported JSON backup (`TD-48`).
+final lastBackupAtProvider = StreamProvider<DateTime?>((ref) {
+  return ref
+      .watch(appDatabaseProvider)
+      .watchSetting(IncomeExpenseSettingKeys.lastBackupAt)
+      .map((raw) => raw == null ? null : DateTime.tryParse(raw));
+});
 
 /// Settings screen managing Household Profile, Members, Appearance, Local File
 /// Backup/Restore, and bundled Australian Statutory Rate Schedules.
@@ -131,6 +142,13 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       suggestedFileName: 'retiremate_backup_$stamp.json',
       jsonContent: jsonText,
     );
+    if (saved) {
+      await ref.read(appDatabaseProvider).setSetting(
+            IncomeExpenseSettingKeys.lastBackupAt,
+            now.toIso8601String(),
+            now: now,
+          );
+    }
     if (!mounted) {
       return;
     }
@@ -213,6 +231,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final householdAsync = ref.watch(primaryHouseholdProvider);
     final membersAsync = ref.watch(householdMembersProvider);
     final ratesAsync = ref.watch(syncedRegulatorySchedulesProvider);
+    final lastBackupAsync = ref.watch(lastBackupAtProvider);
+    final transactionsCount =
+        ref.watch(transactionDetailsProvider).valueOrNull?.length ?? 0;
+    final snapshotsCount =
+        ref.watch(longevityAssessmentsProvider).valueOrNull?.length ?? 0;
     final themeMode = ref.watch(themeModeProvider);
     final household = householdAsync.valueOrNull;
 
@@ -247,15 +270,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
                           const SizedBox(height: 14),
-                          TextFormField(
-                            key: const Key('settings_profile_name_field'),
-                            controller: _nameController,
-                            decoration: InputDecoration(
-                              labelText: l10n.settingsProfileNameLabel,
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 460),
+                            child: TextFormField(
+                              key: const Key('settings_profile_name_field'),
+                              controller: _nameController,
+                              decoration: InputDecoration(
+                                labelText: l10n.settingsProfileNameLabel,
+                              ),
+                              validator: (v) => (v == null || v.trim().isEmpty)
+                                  ? l10n.settingsValidationRequired
+                                  : null,
                             ),
-                            validator: (v) => (v == null || v.trim().isEmpty)
-                                ? l10n.settingsValidationRequired
-                                : null,
                           ),
                           const SizedBox(height: 12),
                           Wrap(
@@ -392,9 +418,22 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                                           icon:
                                               const Icon(Icons.delete_outline),
                                           tooltip: l10n.settingsDeleteMember,
-                                          onPressed: () => ref
-                                              .read(appDatabaseProvider)
-                                              .deleteMember(member.id),
+                                          onPressed: () async {
+                                            final confirmed =
+                                                await showConfirmDeleteDialog(
+                                              context,
+                                              title: l10n.commonConfirmDeleteTitle,
+                                              message:
+                                                  l10n.commonConfirmDeleteMessage(
+                                                member.name,
+                                              ),
+                                            );
+                                            if (confirmed) {
+                                              await ref
+                                                  .read(appDatabaseProvider)
+                                                  .deleteMember(member.id);
+                                            }
+                                          },
                                         ),
                                       ],
                                     ),
@@ -460,6 +499,34 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(l10n.settingsBackupDescription),
+                        const SizedBox(height: 8),
+                        Text(
+                          lastBackupAsync.valueOrNull != null
+                              ? l10n.settingsLastBackupLabel(
+                                  AuFormatters.formatDate(
+                                    lastBackupAsync.valueOrNull!,
+                                  ),
+                                )
+                              : l10n.settingsNoBackupYet,
+                          key: const Key('settings_last_backup_text'),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          l10n.settingsLocalDataSummary(
+                            transactionsCount,
+                            snapshotsCount,
+                          ),
+                          key: const Key('settings_local_data_summary'),
+                          style: Theme.of(context)
+                              .textTheme
+                              .bodySmall
+                              ?.copyWith(
+                                color: Theme.of(context)
+                                    .colorScheme
+                                    .onSurfaceVariant,
+                              ),
+                        ),
                         const SizedBox(height: 12),
                         Wrap(
                           spacing: 12,

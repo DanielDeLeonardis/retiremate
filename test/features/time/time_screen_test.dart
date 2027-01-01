@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -64,11 +65,26 @@ void main() {
 
       await tester.enterText(
         find.byKey(const Key('custom_horizon_age_field')),
-        '98.0',
+        '112.0',
       );
       await tester.tap(find.text('Apply Custom'));
       await tester.pumpAndSettle();
       expect(find.text('Custom target age'), findsOneWidget);
+
+      // Verify SurvivalCurveChart touch tooltip callbacks directly for both single and couple series (`TD-49`).
+      final lineChart = tester.widget<LineChart>(find.byType(LineChart));
+      final tooltipData = lineChart.data.lineTouchData.touchTooltipData;
+      final bar0 = lineChart.data.lineBarsData[0];
+      final bar1 = lineChart.data.lineBarsData[1];
+      final touched = [
+        LineBarSpot(bar0, 0, bar0.spots.first),
+        LineBarSpot(bar1, 1, bar1.spots.first),
+      ];
+      expect(tooltipData.getTooltipColor(touched.first), isA<Color>());
+      final items = tooltipData.getTooltipItems(touched);
+      expect(items, hasLength(2));
+      expect(items.first?.text, contains('Age'));
+      expect(items.last?.text, contains('%'));
 
       await tester.tap(find.text('Use Percentile'));
       await tester.pumpAndSettle();
@@ -159,9 +175,11 @@ void main() {
       expect(find.textContaining('My 2026 Longevity Plan'), findsWidgets);
       expect(find.text('Active'), findsOneWidget);
 
-      // Delete saved snapshot.
+      // Delete saved snapshot (now guarded by confirmation dialog `TD-33`).
       await tester.ensureVisible(find.byIcon(Icons.delete_outline));
       await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('confirm_destructive_button')));
       await tester.pumpAndSettle();
       expect(find.textContaining('No snapshots saved yet'), findsOneWidget);
 

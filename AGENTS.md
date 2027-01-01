@@ -25,7 +25,7 @@ This file defines the non-negotiable engineering standards, architectural bounda
 - **Foreign Keys:** Always enforce `PRAGMA foreign_keys = ON` on connection open.
 - **Cross-Platform / Web Engine:** Use **Drift** backed by native SQLite on Windows/Linux/macOS/Android/iOS and **SQLite WASM (`IndexedDB` / `OPFS`)** on Web.
 - **Schema Migrations:** Every schema change must increment `schemaVersion`, implement deterministic forward migration in `MigrationStrategy.onUpgrade`, and include automated migration tests.
-- **Service-Level Tags:** `is_investment`, `is_tax`, and `is_discretionary` belong on the shared `services` table (never duplicated on transaction rows).
+- **Service-Level Tags:** `is_cash` (default `true`), `is_investment`, `is_tax`, and `is_discretionary` belong on the shared `services` table (never duplicated on transaction rows).
 
 ## 4. APIs & ETL Transformation Pipelines
 - Define explicit Dart abstract interfaces under `lib/core/interfaces/` for external integrations and ingestion pipelines (`BankStatementParser`, `LegacySpreadsheetImporter`, `MarketPriceProvider`, `RegulatoryRatesProvider`, `HelpContentProvider`, `ReportExporter`).
@@ -46,7 +46,7 @@ This file defines the non-negotiable engineering standards, architectural bounda
 - **Deterministic Financial Math:** Test financial calculators against golden parity cases (spreadsheet parity `<= $0.01`, official ATO/Services Australia worked examples, seeded RNG for Monte Carlo).
 
 ## 8. Documentation, Living Screenshots & Licensing
-- **Required Docs:** Keep `README.md`, `CHANGELOG.md`, `docs/requirements.md`, `docs/implementation_plan.md`, and `docs/user_guide.md` current on every sub-phase.
+- **Required Docs:** Keep `README.md`, `CHANGELOG.md`, `docs/requirements.md`, `docs/implementation_plan.md`, `docs/user_guide.md`, and `docs/tech_debt.md` current on every sub-phase.
 - **Living Screenshots:** Whenever any screen definition changes, regenerate screenshots into `docs/images/` using the automated screenshot test suite (`flutter test test/screenshots/screenshot_test.dart --update-goldens`) powered by anonymised demo seed data.
 - **Licence:** GNU Affero General Public License v3.0 (`AGPL-3.0`, see `LICENSE`). Ensure all third-party dependencies are AGPL-3.0 compatible (MIT/BSD/Apache-2.0/MPL-2.0).
 - **Official Skills:** Ensure the official Dart and Flutter plugin/skills are enabled in the agent environment.

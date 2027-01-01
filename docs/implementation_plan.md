@@ -17,7 +17,7 @@ Implementation is organised into **two major phases** matching the priority defi
 flowchart TD
     P11["1.1 Governance, Tooling & Core Foundation"]
     P12["1.2 Time Module"]
-    P13["1.3 Revenue & Expense Tracker + Bank ETL"]
+    P13["1.3 Income & Expense Tracker + Bank ETL"]
     P14["1.4 Electricity Usage & Expense Tracker"]
     P15["1.5 Superannuation Tracker"]
     P16["1.6 Share Tracker"]
@@ -79,24 +79,24 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 ## 3. Master Sub-Phase Traceability Matrix
 
-| Sub-Phase | Scope | Requirements Covered | Primary Acceptance Gates |
-|---|---|---|---|
-| **1.1** | Governance, Tooling & Core Foundation | `NFR-TECH-*`, `NFR-PLAT-*`, `NFR-DATA-*`, `NFR-API-*`, `NFR-L10N-*`, `NFR-TEST-*`, `NFR-DOC-*`, `NFR-LIC-01`, `NFR-DEV-01`, `NFR-HELP-*` | `SC-12`, `SC-13`, `SC-14`, `SC-15`, `SC-16`, `SC-17` |
-| **1.2** | Time Module | `FR-TIME-01` – `FR-TIME-03` | `SC-01` |
-| **1.3** | Revenue & Expense Tracker + Bank ETL | `FR-REV-01` – `FR-REV-06` | `SC-04`, `SC-05` |
-| **1.4** | Electricity Usage & Expense Tracker | `FR-ELC-01` – `FR-ELC-02` | `SC-11` |
-| **1.5** | Superannuation Tracker | `FR-SUP-01` – `FR-SUP-03` | `SC-02` |
-| **1.6** | Share Tracker | `FR-SHR-01` – `FR-SHR-04` | `SC-03` |
-| **1.7** | Budget Tracker | `FR-BUD-01` – `FR-BUD-04` | `SC-06` |
-| **1.8** | Assets & Liability Tracker | `FR-AL-01` – `FR-AL-02` | `SC-07` |
-| **1.9** | Retrenchment & Pension Calculators | `FR-RET-01`, `FR-PEN-01` – `FR-PEN-02` | `SC-08`, `SC-09` |
-| **1.10** | Cash Flow Simulator (FIRE) | `FR-CFS-01` – `FR-CFS-04` | `SC-10` |
-| **1.11** | Phase 1 Hardening & Release `v1.0.0` | All Phase 1 `FR-*` & `NFR-*` | `SC-01` – `SC-17` |
-| **2.1** | Shared Holistic Primitives & Health Module | `FR-HLT-01` – `FR-HLT-05` | `SC-18` (Health) |
-| **2.2** | Happiness & Fulfilment Module | `FR-HAP-01` – `FR-HAP-03` | `SC-18` (Happiness) |
-| **2.3** | Travel & Home Modules | `FR-TRV-01` – `FR-TRV-03`, `FR-HOM-01` – `FR-HOM-03` | `SC-18` (Travel & Home) |
-| **2.4** | Other Module (10 Tough Decisions) | `FR-OTH-01` – `FR-OTH-10` | `SC-18` (Tough Decisions) |
-| **2.5** | Phase 2 Hardening & Release `v2.0.0` | All Phase 1 + Phase 2 `FR-*` & `NFR-*` | `SC-01` – `SC-18` |
+| Sub-Phase | Scope | Status | Requirements Covered | Primary Acceptance Gates |
+|---|---|---|---|---|
+| **1.1** | Governance, Tooling & Core Foundation | **Completed** *(Schema v1)* | `NFR-TECH-*`, `NFR-PLAT-*`, `NFR-DATA-*`, `NFR-API-*`, `NFR-L10N-*`, `NFR-TEST-*`, `NFR-DOC-*`, `NFR-LIC-01`, `NFR-DEV-01`, `NFR-HELP-*` | `SC-12`, `SC-13`, `SC-14`, `SC-15`, `SC-16`, `SC-17` |
+| **1.2** | Time Module | **Completed** *(Schemas v2–v3)* | `FR-TIME-01` – `FR-TIME-03` | `SC-01` |
+| **1.3** | Income & Expense Tracker + Bank ETL | **Completed** *(Schemas v4–v5 + Pass 2)* | `FR-REV-01` – `FR-REV-06` | `SC-04`, `SC-05` |
+| **1.4** | Electricity Usage & Expense Tracker | Planned *(Schema v6)* | `FR-ELC-01` – `FR-ELC-02` | `SC-11` |
+| **1.5** | Superannuation Tracker | Planned *(Schema v7)* | `FR-SUP-01` – `FR-SUP-03` | `SC-02` |
+| **1.6** | Share Tracker | Planned *(Schema v8)* | `FR-SHR-01` – `FR-SHR-04` | `SC-03` |
+| **1.7** | Budget Tracker | Planned *(Schema v9)* | `FR-BUD-01` – `FR-BUD-04` | `SC-06` |
+| **1.8** | Assets & Liability Tracker | Planned *(Schema v10)* | `FR-AL-01` – `FR-AL-02` | `SC-07` |
+| **1.9** | Retrenchment & Pension Calculators | Planned *(Schema v11)* | `FR-RET-01`, `FR-PEN-01` – `FR-PEN-02` | `SC-08`, `SC-09` |
+| **1.10** | Cash Flow Simulator (FIRE) | Planned *(Schema v12)* | `FR-CFS-01` – `FR-CFS-04` | `SC-10` |
+| **1.11** | Phase 1 Hardening & Release `v1.0.0` | Planned | All Phase 1 `FR-*` & `NFR-*` | `SC-01` – `SC-17` |
+| **2.1** | Shared Holistic Primitives & Health Module | Planned *(Schema v13)* | `FR-HLT-01` – `FR-HLT-05` | `SC-18` (Health) |
+| **2.2** | Happiness & Fulfilment Module | Planned *(Schema v14)* | `FR-HAP-01` – `FR-HAP-03` | `SC-18` (Happiness) |
+| **2.3** | Travel & Home Modules | Planned *(Schema v15)* | `FR-TRV-01` – `FR-TRV-03`, `FR-HOM-01` – `FR-HOM-03` | `SC-18` (Travel & Home) |
+| **2.4** | Other Module (10 Tough Decisions) | Planned *(Schema v16)* | `FR-OTH-01` – `FR-OTH-10` | `SC-18` (Tough Decisions) |
+| **2.5** | Phase 2 Hardening & Release `v2.0.0` | Planned | All Phase 1 + Phase 2 `FR-*` & `NFR-*` | `SC-01` – `SC-18` |
 
 ---
 
@@ -115,21 +115,21 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - Confirm official Flutter and Dart agent skills are installed.
    - Initial `README.md`, `CHANGELOG.md`, and `docs/user_guide.md` structure.
 2. **Packages & Strict Linting:**
-   - Configure `pubspec.yaml` with `flutter_riverpod`, `drift`, `drift_flutter`, `sqlite3_flutter_libs`, `go_router`, `flutter_localizations`, `intl`, `fl_chart`, `url_launcher`, `csv`, `excel`, `pdf`, `printing`, `file_picker`, `http`, and dev dependencies (`drift_dev`, `build_runner`, `mocktail`, `flutter_lints`).
+   - Configure `pubspec.yaml` with `flutter_riverpod`, `drift`, `drift_flutter`, `go_router`, `flutter_localizations`, `intl`, `fl_chart`, `url_launcher`, `path_provider`, `path`, `csv`, `archive`, `xml` (backing pure-Dart `OoxmlWorkbookReader` & `ExcelReportExporter`, replacing `package:excel`), `pdf`, `printing`, `file_picker`, `http`, and dev dependencies (`drift_dev`, `build_runner`, `mocktail`, `flutter_lints`, `sqlite3`).
    - Tighten `analysis_options.yaml` for strict type safety and lint compliance.
 3. **Core Database & Backup Engine (Drift):**
-   - Unified Drift connection factory: native SQLite (`sqlite3_flutter_libs`) on Windows/Linux/macOS/Android/iOS, and **SQLite WASM (`IndexedDB`/`OPFS`)** on Web.
+   - Unified Drift connection factory (`drift_flutter`): native SQLite on Windows/Linux/macOS/Android/iOS, and **SQLite WASM (`IndexedDB`/`OPFS`)** on Web.
    - Enable `PRAGMA foreign_keys = ON` on open; implement schema version 1 with core tables (`household_profiles`, `members`, `regulatory_rate_tables`, `regulatory_rate_values`, `app_settings`).
-   - Local backup, restore, and full export service.
+   - Cross-platform local JSON backup & restore service (`DatabaseBackupService` + `BackupFileGateway`).
 4. **Core Interfaces & Regulatory Rates Registry:**
    - Abstract interfaces: `BankStatementParser`, `LegacySpreadsheetImporter`, `MarketPriceProvider`, `RegulatoryRatesProvider`, `HelpContentProvider`, `ReportExporter`.
-   - `BundledJsonRatesProvider` loading versioned Australian statutory tables (ABS, ATO, Services Australia, RBA, ASFA) with effective-date lookup.
+   - `BundledRegulatoryRatesProvider` loading versioned Australian statutory tables (ABS, ATO, Services Australia, RBA, ASFA) with effective-date lookup.
 5. **Adaptive Navigation Shell & l10n:**
    - Configure `l10n.yaml` + `lib/l10n/app_en_AU.arb` (`dd/MM/yyyy`, AUD currency helpers).
-   - Responsive scaffold (BottomNavigationBar on Compact, NavigationRail on Medium/Expanded) hosting Dashboard, Time, Money (with sub-module navigation), Glossary/Help, and Settings (Profile, Backup/Restore, Regulatory Rates).
+   - Responsive scaffold (BottomNavigationBar on Compact, NavigationRail on Medium/Expanded) hosting Dashboard (with live Current FY cash flow & horizon cards), Time, Money (Available vs Upcoming sub-modules), Glossary/Help, and Settings (Profile, Members, Appearance Light/Dark/System theme, Backup/Restore, Regulatory Rates).
 6. **In-App Help & Glossary Framework:**
-   - `BundledHelpRegistryProvider` with structured glossary terms and curated HTTPS Australian URLs.
-   - Reusable `HelpInfoButton`, `HelpDetailSheet`, external-link launcher (`url_launcher` with source badge), and searchable **Australian Retirement Glossary** screen.
+   - `BundledHelpContentProvider` with structured glossary terms and curated HTTPS Australian URLs (`assets/data/help_glossary_en_AU.json`).
+   - Reusable `HelpInfoButton`, `HelpArticleDialog`, external-link launcher (`ExternalLinkLauncher` via `url_launcher`), and searchable **Australian Retirement Glossary** screen with category filters and result count.
 7. **Test & Screenshot Automation Harness:**
    - Automated coverage check script verifying >= 90% line coverage.
    - Deterministic demo-seed fixture + golden/integration screenshot harness outputting PNGs to `docs/images/`.
@@ -151,13 +151,13 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-TIME-01`, `FR-TIME-02`, `FR-TIME-03`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v2):**
-   - `abs_life_tables`, `longevity_assessments`, `longevity_factor_inputs`.
-   - Seed bundled ABS Australian Life Tables (male/female mortality rates $q_x$, survival curves $l_x$, life expectancy $e_x$) via `RegulatoryRatesProvider`.
+1. **Database Schema (Migrations v2 & v3):**
+   - `abs_life_tables`, `longevity_assessments` (extended with `custom_horizon_age` in Migration v3), `longevity_factor_inputs`.
+   - Seed bundled ABS/AGA Australian Life Tables 2020–22 (male/female mortality rates $q_x$, survival curves $l_x$, life expectancy $e_x$) via `AbsLifeTableRepository`.
 2. **Domain & Calculators:**
    - Actuarial percentile engine computing remaining years & target ages at **10th, 25th, 50th, 75th, 90th, and 95th percentiles** for individuals and **joint-survivor probability** for couples (`1 - (1 - S_1(t))(1 - S_2(t))`).
-   - Personalised factor adjustment calculator (exercise, companionship, diet/eating habits, smoking, alcohol, BMI/weight, blood pressure/chronic conditions, sleep/stress, family longevity) producing transparent factor-by-factor year deltas and adjusted survival curves.
-   - Riverpod `planningHorizonProvider` exposing the selected target planning age(s) to the Cash Flow Simulator.
+   - Personalised 9-factor adjustment calculator (exercise, companionship, diet/eating habits, smoking, alcohol, BMI/weight with inline metric **BMI Calculator**, blood pressure/chronic conditions, sleep/stress, family longevity) with independent **Primary / Partner** adjustments in Couple mode, transparent diverging factor-by-factor year deltas, and adjusted survival curves.
+   - Memoised `timeProjectionProvider` (`TimeProjectionBundle`) and reactive `planningHorizonProvider` exposing the selected target planning age(s) to Dashboard and Cash Flow Simulator, with automatic hydration of the latest saved longevity snapshot (`Unsaved changes` + `Revert` banner).
 3. **UI, Help & Docs:**
    - Longevity Overview screen: percentile table, interactive `fl_chart` survival curve, Single vs Couple toggle, target planning horizon selector.
    - Personalised Calculator screen with live slider/option adjustments, impact breakdown bar chart, and saved snapshot history.
@@ -173,39 +173,40 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 ---
 
-### Sub-Phase 1.3: Revenue & Expense Tracker & Bank Statement Processing Engine
+### Sub-Phase 1.3: Income & Expense Tracker & Bank Statement Processing Engine
 
 **Goal:** Migrate all legacy CSV reference/mapping data to 3NF SQLite tables, port the Python `distribute.py` bank statement pipeline to Dart (with canonical `Income + / Expenses -`), build the interactive review/re-run workflow, spreadsheet-style ledger, historical `Expenses.xlsx` importer, and Summary/Tax reports.  
 **Dependencies:** Sub-Phase 1.1.  
 **Requirements:** `FR-REV-01` – `FR-REV-06`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v3):**
-   - Reference tables: `accounts`, `suppliers`, `providers`, `services` (with `is_investment`, `is_tax`, `is_discretionary` tags), `processing_periods`.
-   - Rule tables: `drop_transaction_rules` (exact + contains/regex), `transaction_mapping_rules`, `transaction_split_rules`, `transaction_split_lines`.
-   - Ledger tables: `staged_transactions` (retaining full pipeline audit fields), `transactions`.
-   - Seed `"Unknown"` fallback records in `accounts`, `suppliers`, and `services`.
+1. **Database Schema (Migrations v4 & v5):**
+   - 12 normalised tables encapsulated in `IncomeExpenseDao`:
+     - Reference tables: `accounts` (with `is_active` for Closed account flagging), `suppliers`, `providers`, `services` (with `is_cash` [default `true` in Migration v5], `is_investment`, `is_tax`, `is_discretionary` tags), `processing_periods` (with `eom_balances_json`).
+     - Rule tables: `drop_transaction_rules` (exact + contains/regex), `transaction_mapping_rules`, `transaction_split_rules`, `transaction_split_lines`.
+     - Ledger & staging tables: `staged_raw_transactions`, `staged_transactions`, `transactions`.
+   - Seed `"Unknown"` fallback records in `accounts`, `suppliers`, and `services`, plus `currentBackupVersion = 5` JSON backup/restore (backward-compatible with v1–v4) and automated `v1/v2/v3/v4 -> v5` migration tests.
 2. **Bank Statement ETL Engine (Dart port of `distribute.py`, excluding `clean_books.py`):**
    - `NabCsvStatementParser` implementing `BankStatementParser` (handling `%d %b %y` dates, unnamed empty columns, native `Income + / Expenses -` signs).
-   - 9-stage deterministic pipeline: next-month period suggestion, multi-file merge, strict date-window filtering, EOM account balance extraction, account mapping, drop flagging, partial-match transaction mapping (explicit `unmapped` flag replacing `999`), split expansion, and staging partitioning (Staged Final / Unmapped & Manual Review / Dropped).
-   - Idempotent re-run on staged batch after rule edits; transactional Commit to `transactions` + finalising `processing_periods`.
+   - 9-stage deterministic pipeline: next-month period suggestion, multi-file merge, strict date-window filtering, EOM account balance extraction, account mapping, drop flagging, partial-match transaction mapping (explicit `unmapped` flag replacing `999`), split expansion, and staging partitioning (Staged Final / Unmapped / Dropped).
+   - Idempotent re-run on staged batch after rule edits; one-off staged row edits; Discard Staged Period; confirmed transactional Commit to `transactions` + locking `finalised` periods against re-staging, re-run, or deletion.
 3. **Historical Importers (`LegacySpreadsheetImporter`):**
    - Import `ref_data/*.csv` (`account_mapping`, `date_processed`, `drop_transaction_mapping`, `transaction_mapping`, `transaction_split_mapping`) — negating legacy `amount` / `split_amount` (`* -1`).
-   - Import `Expenses.xlsx` (`Transactions` tab) — negating legacy amounts (`* -1`), mapping missing references to `"Unknown"`, permitting null optional fields (`date_issued`, `provider`, `reference_number`, `description`), and **auto-splitting mixed `(Investment, Tax)` legacy services** into distinct Services with a post-import summary dialog.
-4. **UI Screens & Reports:**
-   - Reference & Mapping Data CRUD screens (Accounts, Suppliers, Providers, Services with tag chips, Drop Rules, Mapping Rules, Split Rules).
-   - **Statement Import & Review Workspace:** file picker, filterable review tables (month/year, account, supplier, service, unmapped, manual-review, dropped), inline rule editor, **Re-Run** button, and **Commit Period** button.
-   - **Transactions Ledger:** spreadsheet-style grid (`Date Paid`, `Date Issued`, `Date Applied`, `YYYYMM`, `Tax Year`, `Account`, `Supplier`, `Provider`, `Service` + tag badges, `Ref #`, `Description`, `Amount`), rich filters, CRUD, **Bulk Move to Another Service**, and **Copy Transactions from Previous Period**.
-   - **Reports:** `Month Summary` (`Service × YYYYMM`), `Financial Year Summary` (`Service × AU FY`), `Account Summary` (`Account × YYYYMM`), and **Tax Report** (Services with `is_tax = true`, split into **Investment** vs **Non-Investment**, showing Summary by Service + Detailed Transaction List + CSV/PDF/Excel export via `ReportExporter`).
-   - Contextual `?` help + ATO deduction/record-keeping links + User Guide & screenshots.
+   - Import `Expenses.xlsx` (`Transactions` tab via pure-Dart `OoxmlWorkbookReader`) — negating legacy amounts (`* -1`), mapping missing references to `"Unknown"`, permitting null optional fields (`date_issued`, `provider`, `reference_number`, `description`), and **auto-splitting mixed `(Investment, Tax)` legacy services** into distinct Services with a post-import summary notice.
+4. **UI Screens & Reports (Decomposed into Focused Presentation Widgets):**
+   - **Reference & Rules:** Searchable, sortable CRUD for Services, Accounts (including **Closed** toggle & **Show closed accounts** filter), Suppliers, Providers, Drop Rules (Add/Edit/Delete), Mapping Rules (Add/Edit/Delete), and Split Rules (Add/Edit/Reorder/Delete); live transaction counts, delete protection (`ReferenceInUseException`), inline duplicate validation, and atomic multi-item **Merge**.
+   - **Statement Import & Review Workspace:** Clear 3-step NAB workflow separated from one-off Legacy imports, `AuDatePickerField` period pickers, virtualised review table backed by `stagedReviewViewDataProvider`, EOM balances strip, inline staged-row edit, quick rule creation, **Re-Run**, **Discard Period**, and confirmed **Commit Period**.
+   - **Transactions Ledger:** Virtualised spreadsheet-style grid (`Date Paid`, `Date Issued`, `Date Applied`, `YYYYMM`, `Tax Year`, `Account`, `Supplier`, `Provider`, `Service` + tag badges, `Ref #`, `Description`, `Amount`), search, multi-month selector, service/account/tag filters, persisted single & multi-field **Sort**, full row detail dialog, `AuDatePickerField` date pickers, confirmed delete, **Bulk Move to Another Service**, and **Copy Transactions from Previous Period**.
+   - **Summaries & Tax:** Frozen-column pivot tables with viewport-pinned horizontal scrollbars for `Month Summary` (`Service × YYYYMM`) and `Account Summary` (`Account × YYYYMM`) with Month Start/End + Current FY/Calendar Year toggle; `Financial Year Summary` (`Service × AU FY`) with multi-FY selector (default latest 6); and **Tax Report** (**Investment** vs **Non-Investment** sections, selectable service summary filter chips with filtered subtotals, `Amount` visible before `Ref #`/`Description`, single & multi-field sort, and WinAnsi-safe CSV/PDF/Excel exports via `ReportExporter`).
+   - Contextual `?` help + ATO/MoneySmart links + User Guide & living screenshots.
 
 #### Sub-Phase 1.3 Success Criteria
-- [ ] Running `NabCsvStatementParser` + Dart pipeline on sample NAB monthly CSVs and migrated `ref_data` rules matches `distribute.py` categorisation, drops, splits, and EOM balances (with canonical `Income + / Expenses -` signs).
-- [ ] Re-running a staged batch after fixing a mapping or drop rule updates staged rows idempotently without duplicating entries.
-- [ ] Importing historical `Expenses.xlsx` transactions succeeds cleanly with 0 lost rows, auto-splits mixed-tag services cleanly, maps missing references to `"Unknown"`, and reconciles Month/FY/Account summary totals within `<= $0.01` (sign-adjusted).
-- [ ] Bulk service reassignment updates effective Tax/Investment/Discretionary reporting immediately; Copy from Previous Period generates properly dated copies.
-- [ ] Tax Report accurately separates Investment vs Non-Investment tax-tagged services and exports cleanly to CSV, PDF, and Excel.
-- [ ] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
+- [x] Running `NabCsvStatementParser` + Dart pipeline on sample NAB monthly CSVs and migrated `ref_data` rules matches `distribute.py` categorisation, drops, splits, and EOM balances (with canonical `Income + / Expenses -` signs).
+- [x] Re-running a staged batch after fixing a mapping or drop rule updates staged rows idempotently without duplicating entries.
+- [x] Importing historical `Expenses.xlsx` transactions succeeds cleanly with 0 lost rows, auto-splits mixed-tag services cleanly, maps missing references to `"Unknown"`, and reconciles Month/FY/Account summary totals within `<= $0.01` (sign-adjusted).
+- [x] Bulk service reassignment updates effective Tax/Investment/Discretionary reporting immediately; Copy from Previous Period generates properly dated copies.
+- [x] Tax Report accurately separates Investment vs Non-Investment tax-tagged services and exports cleanly to CSV, PDF, and Excel.
+- [x] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
 
 ---
 
@@ -216,7 +217,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-ELC-01`, `FR-ELC-02`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v4):**
+1. **Database Schema (Migration v6):**
    - `electricity_bills` (parent bill totals, optional retailer/plan, optional kWh fields) and `electricity_bill_periods` (single or pro-rata split segments per AU Financial Year).
 2. **Domain & Importer:**
    - Automatic calculation of `Days`, `Tax Year`, `Total Charges`, `Total Charge After Solar Export`, `Total Paid (Net)`, and all 4 daily averages.
@@ -242,7 +243,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-SUP-01` – `FR-SUP-03`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v5):**
+1. **Database Schema (Migration v7):**
    - `super_accounts`, `super_investment_allocations`, `super_death_nominations`, `super_nomination_beneficiaries`, `super_statements`.
 2. **Domain & Importer:**
    - Statement calculator computing Salary increases (`$`, `%`, cumulative `%`), Closing Balance (`Opening + In + Out + Insurance + Fixed + Tax + Earnings`) with Withdrawal Benefit variance check, Withdrawal growth (`$`, cumulative `$`, `%`, All-Time Avg `%`, Rolling N-Year Avg `%`, Cumulative `%`, CAGR), `% Before Costs`, `% After Costs`, Cumulative Payments In, and Cumulative Earnings.
@@ -270,7 +271,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-SHR-01` – `FR-SHR-04`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v6):**
+1. **Database Schema (Migration v8):**
    - `securities`, `equity_plans`, `share_lots`, `share_daily_prices`, `dividend_types`, `share_dividends`.
 2. **Market Price Provider & Daily Valuation Engine:**
    - `YahooFinanceAsxPriceProvider` (free public `.AX` historical JSON endpoint) + `CsvManualPriceProvider` fallback implementing `MarketPriceProvider`.
@@ -300,19 +301,19 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 ### Sub-Phase 1.7: Budget Tracker
 
-**Goal:** Deliver multi-version monthly budgeting shared with Revenue & Expense `services`, exact calendar recurrence calculations, locked annual baselines, finalised-actual overwrites, unused budget rollover, RBA inflation projections, and tag-filtered reports.  
+**Goal:** Deliver multi-version monthly budgeting shared with Income & Expense `services`, exact calendar recurrence calculations, locked annual baselines, finalised-actual overwrites, unused budget rollover, RBA inflation projections, and tag-filtered reports.  
 **Dependencies:** Sub-Phase 1.3 (shared `services` & finalised monthly transactions).  
 **Requirements:** `FR-BUD-01` – `FR-BUD-04`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v7):**
+1. **Database Schema (Migration v9):**
    - `budget_versions` (name, period_type `calendar`/`financial_year`, start_year, status `draft`/`active`/`finalised`/`archived`, immutable `locked_annual_total`), `budget_lines` (FK to shared `services`, bucket `everyday`/`health`/`holiday`/`once_off`, recurrence metadata), `budget_monthly_entries` (`baseline_amount`, `revised_amount`, `actual_override_amount`, `rollover_in_amount`).
 2. **Domain Engines:**
    - **Recurrence Calendar Engine:** Exact date-stepping generator for Yearly (month paid), Quarterly (first month), Monthly, Fortnightly (first date → exact 2 or 3 payments/month), Weekly (first date → exact 4 or 5 payments/month), Custom (first date + every N days/weeks/months), and Once-Off.
    - **Lifecycle & Rollover Service:**
      - Lock baseline (`Set Budget`) freezing `locked_annual_total` and monthly `baseline_amount`.
      - Allow mid-year edits to `revised_amount` on future months without altering `locked_annual_total`.
-     - Overwrite a finalised month's figures with actuals from Revenue & Expense Tracker.
+     - Overwrite a finalised month's figures with actuals from Income & Expense Tracker.
      - Optional unused budget rollover (`rollover_in_amount`) to the subsequent month.
      - Clone finalised budget as basis for next year; multi-year **RBA Inflation Projector** (2.5% default / 2–3% band + per-bucket/service overrides).
 3. **UI, Reports, Help & Docs:**
@@ -338,7 +339,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-AL-01`, `FR-AL-02`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v8):**
+1. **Database Schema (Migration v10):**
    - `asset_categories`, `asset_liability_items` (name, category FK, type `asset`/`liability`, optional source link `manual`/`super`/`shares`/`bank_eom`, pension flags: `is_principal_home`, `is_age_pension_assessable`, `is_lifetime_income_stream`), `asset_valuations` (append-only: `item_id`, optional `valuation_date`, `quantity`, `value`, optional `second_hand_value`, `source`).
 2. **Domain & Sync Engine:**
    - Latest-valuation query engine computing current Assets, Liabilities, Net Worth, and category allocations.
@@ -365,7 +366,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-RET-01`, `FR-PEN-01`, `FR-PEN-02`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v9):**
+1. **Database Schema (Migration v11):**
    - `retrenchment_versions` (immutable versioned calculations + scenario projections).
    - `pension_assessments` (saved Age Pension / CSHC eligibility snapshots & inputs).
 2. **Retrenchment Calculator Domain & Importer:**
@@ -399,7 +400,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-CFS-01` – `FR-CFS-04`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v10):**
+1. **Database Schema (Migration v12):**
    - `cashflow_scenarios`, `cashflow_events` (toggleable income, expense, home, work, contribution, and once-off events), `cashflow_assumptions` (return, volatility, inflation, tax, FIRE preset).
 2. **Australian Retirement Projection & Tax Engine:**
    - Year-by-year deterministic projection for **Singles & Couples** over the **Time Module's** planning horizon across **Standard, Traditional FIRE, Lean FIRE, Fat FIRE, Barista FIRE, and Coast FIRE** templates.
@@ -435,8 +436,8 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 #### Key Deliverables
 1. **End-to-End & Migration Verification:**
-   - Full cross-module integration tests (Time → Cash Flow; Super/Shares/Bank → Assets & Liabilities → Pension → Cash Flow; Revenue/Expenses → Budget).
-   - Full database migration test stepping sequentially from Schema v1 → v10.
+   - Full cross-module integration tests (Time → Cash Flow; Super/Shares/Bank → Assets & Liabilities → Pension → Cash Flow; Income/Expenses → Budget).
+   - Full database migration test stepping sequentially from Schema v1 → v12.
    - Real-world legacy import validation (anonymised copies matching exact schemas of `Superannuation Statement Summary.xlsx`, `Expenses.xlsx`, `Redundancy Calculation.xlsx`, `ref_data/*.csv`, and NAB CSVs).
 2. **Multi-Platform Build & Responsive Audit:**
    - Verify clean builds & smoke tests on **Windows** (primary), **Web** (SQLite WASM/OPFS), **Android** (phone & tablet), **Linux**, **macOS**, and **iOS** (phone & tablet).
@@ -462,7 +463,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-HLT-01` – `FR-HLT-05`.
 
 #### Key Deliverables
-1. **Shared Phase 2 Infrastructure & Schema (Migration v11):**
+1. **Shared Phase 2 Infrastructure & Schema (Migration v13):**
    - Reusable Drift tables & UI widgets for checklists, phased action plans, reminders, and preference/document registers.
    - Health tables: `health_metrics`, `health_logs`, `medications`, `health_screenings`, `health_policies`.
 2. **Health Features:**
@@ -489,7 +490,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-HAP-01` – `FR-HAP-03`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v12):**
+1. **Database Schema (Migration v14):**
    - `purpose_canvases`, `pursuits`, `relationships`, `relationship_interactions`.
 2. **Features:**
    - **Purpose / Calling Canvas:** Guided interactive workspace for `Gifts + Passions + Values = Calling / Purpose` with versioned reflections.
@@ -511,7 +512,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-TRV-01` – `FR-TRV-03`, `FR-HOM-01` – `FR-HOM-03`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v13):**
+1. **Database Schema (Migration v15):**
    - Travel: `travel_plans`, `travel_checklist_items`.
    - Home: `housing_plans`, `home_modifications`, `home_comparisons`.
 2. **Travel Features:**
@@ -538,7 +539,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 **Requirements:** `FR-OTH-01` – `FR-OTH-10`.
 
 #### Key Deliverables
-1. **Database Schema (Migration v14):**
+1. **Database Schema (Migration v16):**
    - `decision_checklists`, `decision_items`, `document_locations`, `personal_preferences` (seeded with Australian-specific template checklists for all 10 topics).
 2. **10 Dedicated Workspaces:**
    1. **Selling the Family Home** (CGT exemption, Age Pension 2-yr proceeds exemption, Downsizer link).
@@ -568,7 +569,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 #### Key Deliverables
 1. **Full Cross-Module Integration & Migration Suite:**
-   - Sequential Drift migration test from Schema v1 → v14.
+   - Sequential Drift migration test from Schema v1 → v16.
    - End-to-end journeys linking Health/Happiness → Time → Cash Flow; Travel/Home/Health → Budget → Cash Flow; Tough Decisions → Retrenchment/Super/Pension.
 2. **Quality, Link & Multi-Platform Audit:**
    - Full coverage check (**>= 90% overall**), 0 `flutter analyze` warnings.
@@ -580,5 +581,5 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 
 #### Sub-Phase 2.5 Success Criteria
 - [ ] All acceptance gates (`SC-01` through `SC-18`) pass and are verified.
-- [ ] Overall test coverage >= 90% (`lcov`), 0 analyzer errors/warnings, and full schema migration v1 → v14 passes.
+- [ ] Overall test coverage >= 90% (`lcov`), 0 analyzer errors/warnings, and full schema migration v1 → v16 passes.
 - [ ] Complete `docs/user_guide.md`, `README.md`, `CHANGELOG.md`, and up-to-date screenshots reflect the `v2.0.0` release across all modules.

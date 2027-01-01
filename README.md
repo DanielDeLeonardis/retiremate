@@ -7,37 +7,49 @@
 ## Features & Roadmap
 
 ### Phase 1 — Core Foundation, Time & Money (`v1.0.0`)
-- **Core Foundation (Implemented — Sub-Phase 1.1):** 3NF SQLite database with backup/restore, `en_AU` localisation, adaptive desktop/tablet/phone navigation, bundled Australian regulatory rate schedules, searchable Australian Retirement Glossary with contextual UI help and curated official HTTPS links.
-- **Time Module (Implemented — Sub-Phase 1.2):** Official ABS/AGA Australian Life Tables 2020–22 percentile tables (10th–95th), couple joint-survivor survival curves, personalised 9-factor longevity calculator with snapshot history, and reactive planning horizon published across modules.
-- **Money Module (Sub-Phases 1.3 – 1.10):**
-  - Revenue & Expense Tracker & NAB Bank Statement ETL Pipeline
-  - Electricity Usage & Expense Tracker
-  - Superannuation Tracker
-  - Share Tracker (ASX Daily Valuation, DRP & Dividends/Franking Credits)
-  - Budget Tracker (Multi-version, Shared Services, Exact Recurrence, RBA Inflation Projections)
-  - Assets & Liability Tracker (Point-in-Time Net Worth & Automated Monthly Sync)
-  - Retrenchment Calculator (ATO Genuine Redundancy Rules + Legacy Toggle)
-  - Pension Eligibility Calculator (Services Australia Age Pension & CSHC)
-  - Cash Flow Simulator (Standard & Traditional/Lean/Fat/Barista/Coast FIRE, Monte Carlo Safe Spending, ASFA Benchmarks)
+- **Core Foundation (Implemented — Sub-Phase 1.1 + Passes 1–2):** Drift 3NF SQLite database (`schemaVersion = 5` with automated `v1/v2/v3/v4 -> v5` migrations and cross-platform file-picker JSON backup/restore + last-backup tracking), `en_AU` localisation, Light/Dark/System theme persistence, adaptive desktop/tablet/phone navigation, Dashboard with live Current Financial Year cash-flow KPIs, bundled Australian regulatory rate schedules, and a searchable Australian Retirement Glossary with contextual `?` UI help and curated official HTTPS links.
+- **Time Module (Implemented — Sub-Phase 1.2 + Passes 1–2):** Official ABS/AGA Australian Life Tables 2020–22 percentile tables (10th–95th), couple joint-survivor survival curves, personalised 9-factor longevity calculator with independent Primary/Partner adjustments, zero-centred diverging impact bars, inline metric BMI calculator, auto-loaded latest saved snapshot with Unsaved Changes / Revert safeguards, and reactive planning horizon published across modules.
+- **Money Module:**
+  - **Income & Expense Tracker & NAB Bank Statement ETL Pipeline (Implemented — Sub-Phase 1.3 + Pass 2):** 12-table 3NF reference/rule/staging/ledger schema, 9-stage Dart bank statement pipeline with multi-file NAB CSV staging, EOM balance strip, one-off staged row editing, idempotent re-run, Discard Period, and confirmed Commit Period (with finalised-period lock); `Expenses.xlsx` (via pure-Dart `OoxmlWorkbookReader`) & `ref_data/*.csv` historical importers with canonical sign normalisation (`Income + / Expenses -`) and automatic mixed-tag service splitting; virtualised ledger with multi-month filter, persisted multi-field sorting, `en_AU` calendar pickers, bulk service reassignment, and Copy Period; frozen-column Month/FY/Account pivot summaries with Month Start/End, FY/Calendar presets, and multi-FY selection; Investment / Non-Investment Tax Report with selectable service filter chips, filtered subtotals, and CSV/PDF/Excel exports; and searchable/sortable Reference & Rules management with live transaction counts, delete protection, closed-account flagging, atomic multi-item Merge, and full CRUD across Drop, Mapping, and Split rules.
+  - Electricity Usage & Expense Tracker *(Sub-Phase 1.4 — Next)*
+  - Superannuation Tracker *(Sub-Phase 1.5)*
+  - Share Tracker — ASX Daily Valuation, DRP & Dividends/Franking Credits *(Sub-Phase 1.6)*
+  - Budget Tracker — Multi-version, Shared Services, Exact Recurrence, RBA Inflation Projections *(Sub-Phase 1.7)*
+  - Assets & Liability Tracker — Point-in-Time Net Worth & Automated Monthly Sync *(Sub-Phase 1.8)*
+  - Retrenchment Calculator — ATO Genuine Redundancy Rules + Legacy Toggle *(Sub-Phase 1.9)*
+  - Pension Eligibility Calculator — Services Australia Age Pension & CSHC *(Sub-Phase 1.9)*
+  - Cash Flow Simulator — Standard & Traditional/Lean/Fat/Barista/Coast FIRE, Monte Carlo Safe Spending, ASFA Benchmarks *(Sub-Phase 1.10)*
 
 ### Phase 2 — Holistic Retirement Modules (`v2.0.0`)
 - **Health**, **Happiness & Fulfilment**, **Travel**, **Home**, and **Other (10 Tough Decisions)**.
 
 ## Screenshots
 
-*Generated automatically via the living-screenshot test harness using anonymised demo data.*
+*Generated automatically via the living-screenshot test harness using anonymised synthetic demo data.*
 
-| Dashboard (Desktop) | Australian Retirement Glossary |
+| Dashboard (Desktop) | Dashboard (Mobile) |
 |---|---|
-| ![Dashboard](docs/images/dashboard_desktop.png) | ![Glossary](docs/images/glossary_desktop.png) |
-
-| Settings & Profile | Dashboard (Mobile) |
-|---|---|
-| ![Settings](docs/images/settings_desktop.png) | ![Dashboard Mobile](docs/images/dashboard_mobile.png) |
+| ![Dashboard](docs/images/dashboard_desktop.png) | ![Dashboard Mobile](docs/images/dashboard_mobile.png) |
 
 | Time Module — Percentiles & Curve | Time Module — Personalised Calculator |
 |---|---|
 | ![Time Overview](docs/images/time_overview_desktop.png) | ![Time Calculator](docs/images/time_calculator_desktop.png) |
+
+| Money Hub | Income & Expense — Transactions Ledger |
+|---|---|
+| ![Money Hub](docs/images/money_hub_desktop.png) | ![Income & Expense Ledger](docs/images/income_expense_ledger_desktop.png) |
+
+| Income & Expense — Import & Review | Income & Expense — Australian Tax Report |
+|---|---|
+| ![Income & Expense Import & Review](docs/images/income_expense_import_desktop.png) | ![Income & Expense Tax Report](docs/images/income_expense_tax_report_desktop.png) |
+
+| Income & Expense — Reference & Rules | Australian Retirement Glossary |
+|---|---|
+| ![Income & Expense Reference & Rules](docs/images/income_expense_reference_desktop.png) | ![Glossary](docs/images/glossary_desktop.png) |
+
+| Settings & Data Management |
+|---|
+| ![Settings](docs/images/settings_desktop.png) |
 
 ## Getting Started
 
@@ -66,7 +78,7 @@ flutter run -d chrome
 # Static analysis
 flutter analyze
 
-# Unit, repository, provider & widget tests with coverage
+# Unit, repository, migration, provider & widget tests with coverage
 flutter test --coverage
 dart run tool/check_coverage.dart
 
@@ -83,6 +95,7 @@ Or run the full verification script:
 - [Software Requirements Specification](docs/requirements.md)
 - [Phased Implementation Plan](docs/implementation_plan.md)
 - [User Guide](docs/user_guide.md)
+- [Technical Debt & Polish Register](docs/tech_debt.md)
 - [Changelog](CHANGELOG.md)
 - [Engineering & Agent Guidelines](AGENTS.md)
 

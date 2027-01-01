@@ -37,7 +37,7 @@ class TimeOverviewTab extends ConsumerWidget {
     final horizon = projection.horizon;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 28),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1120),
@@ -47,7 +47,7 @@ class TimeOverviewTab extends ConsumerWidget {
               const DisclaimerBanner(),
               if (calcState.activeSnapshotLabel != null &&
                   calcState.activeSnapshotDate != null) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 ActiveSnapshotBanner(
                   label: calcState.activeSnapshotLabel!,
                   assessedAt: calcState.activeSnapshotDate!,
@@ -55,9 +55,9 @@ class TimeOverviewTab extends ConsumerWidget {
                   onRevert: notifier.revertToActiveSnapshot,
                 ),
               ],
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               TimeProfileControlsCard(calcState: calcState, notifier: notifier),
-              const SizedBox(height: 16),
+              const SizedBox(height: 12),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final cards = [
@@ -88,6 +88,7 @@ class TimeOverviewTab extends ConsumerWidget {
                           projection.adjustment.clampedTotalYears,
                         ),
                       ),
+                      caption: l10n.timeActuarialScalingNote,
                       helpId: 'personalised_longevity_factors',
                     ),
                     _KpiCard(
@@ -366,6 +367,7 @@ class _KpiCard extends StatelessWidget {
     required this.title,
     required this.headline,
     required this.subtitle,
+    this.caption,
     this.helpId,
   });
 
@@ -373,6 +375,7 @@ class _KpiCard extends StatelessWidget {
   final String title;
   final String headline;
   final String subtitle;
+  final String? caption;
   final String? helpId;
 
   @override
@@ -380,7 +383,7 @@ class _KpiCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -398,7 +401,7 @@ class _KpiCard extends StatelessWidget {
                   HelpInfoButton(helpId: helpId!, termLabel: title),
               ],
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
               headline,
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
@@ -408,6 +411,15 @@ class _KpiCard extends StatelessWidget {
             ),
             const SizedBox(height: 4),
             Text(subtitle, style: Theme.of(context).textTheme.bodySmall),
+            if (caption != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                caption!,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+              ),
+            ],
           ],
         ),
       ),
