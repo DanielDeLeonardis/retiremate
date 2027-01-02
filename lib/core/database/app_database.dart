@@ -2,14 +2,17 @@ import 'package:drift/drift.dart';
 
 import '../../features/electricity/data/electricity_dao.dart';
 import '../../features/income_expense/data/income_expense_dao.dart';
+import '../../features/superannuation/data/superannuation_dao.dart';
 import 'tables/core_tables.dart';
 import 'tables/electricity_tables.dart';
 import 'tables/income_expense_tables.dart';
+import 'tables/superannuation_tables.dart';
 import 'tables/time_tables.dart';
 
 export 'tables/core_tables.dart';
 export 'tables/electricity_tables.dart';
 export 'tables/income_expense_tables.dart';
+export 'tables/superannuation_tables.dart';
 export 'tables/time_tables.dart';
 
 part 'app_database.g.dart';
@@ -58,14 +61,19 @@ const List<String> kAustralianStates = [
     Transactions,
     ElectricityBills,
     ElectricityBillPeriods,
+    SuperAccounts,
+    SuperInvestmentAllocations,
+    SuperDeathNominations,
+    SuperNominationBeneficiaries,
+    SuperStatements,
   ],
-  daos: [IncomeExpenseDao, ElectricityDao],
+  daos: [IncomeExpenseDao, ElectricityDao, SuperannuationDao],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -102,6 +110,13 @@ class AppDatabase extends _$AppDatabase {
           if (from < 6) {
             await m.createTable(electricityBills);
             await m.createTable(electricityBillPeriods);
+          }
+          if (from < 7) {
+            await m.createTable(superAccounts);
+            await m.createTable(superInvestmentAllocations);
+            await m.createTable(superDeathNominations);
+            await m.createTable(superNominationBeneficiaries);
+            await m.createTable(superStatements);
           }
         },
         beforeOpen: (details) async {

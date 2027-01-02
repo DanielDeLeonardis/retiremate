@@ -52,7 +52,7 @@ class ImportStepHeader extends StatelessWidget {
                   fontWeight: FontWeight.w700,
                 ),
               ),
-              const SizedBox(height: 2),
+              const SizedBox(height: 4),
               Text(
                 hint,
                 style: textTheme.bodySmall?.copyWith(
@@ -646,7 +646,7 @@ class _StagedPeriodReviewSectionState
                       ),
                     ),
                   ),
-                const Divider(height: 28),
+                const Divider(height: 36),
                 ImportStepHeader(
                   stepNumber: '3',
                   title: l10n.incExpStep3Title,
@@ -657,8 +657,8 @@ class _StagedPeriodReviewSectionState
                           viewData.droppedCount,
                         ),
                 ),
+                const SizedBox(height: 18),
                 if (!isFinalised && viewData.unmappedCount > 0) ...[
-                  const SizedBox(height: 8),
                   Container(
                     width: double.infinity,
                     padding: const EdgeInsets.all(10),
@@ -674,8 +674,8 @@ class _StagedPeriodReviewSectionState
                       ),
                     ),
                   ),
+                  const SizedBox(height: 12),
                 ],
-                const SizedBox(height: 12),
                 Wrap(
                   spacing: 12,
                   runSpacing: 10,

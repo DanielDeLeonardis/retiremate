@@ -275,11 +275,13 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('dashboard_rates_stale_hint')), findsOneWidget);
 
-        // Navigate to Settings and verify singular ICU plurals (`TD-56`).
+        // Navigate to Settings and verify singular ICU plurals (`TD-56`, `TD-75`).
         await tester.tap(find.text('Settings'));
         await tester.pumpAndSettle();
         expect(
-          find.text('1 transaction • 1 longevity snapshot • 1 electricity bill'),
+          find.text(
+            '1 transaction • 1 longevity snapshot • 1 electricity bill • 0 super accounts • 0 super statements',
+          ),
           findsOneWidget,
         );
 

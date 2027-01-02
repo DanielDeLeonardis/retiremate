@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
@@ -10,6 +11,7 @@ import 'package:retiremate/app.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
 import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
+import 'package:retiremate/features/superannuation/domain/superannuation_models.dart';
 
 import '../helpers/test_app_harness.dart';
 
@@ -25,14 +27,14 @@ Future<AppDatabase> _createSeededDemoDatabase() async {
     stateTerritory: 'VIC',
     now: _demoFixedNow,
   );
-  await db.addMember(
+  final alexId = await db.addMember(
     householdId: householdId,
     name: 'Alex',
     dateOfBirth: DateTime(1963, 4, 15),
     biologicalSex: BiologicalSex.female,
     now: _demoFixedNow,
   );
-  await db.addMember(
+  final jordanId = await db.addMember(
     householdId: householdId,
     name: 'Jordan',
     dateOfBirth: DateTime(1961, 11, 20),
@@ -236,6 +238,132 @@ Future<AppDatabase> _createSeededDemoDatabase() async {
       peakKwh: 1140.0,
       offPeakKwh: 1410.0,
       solarExportKwh: 1380.0,
+    ),
+    now: _demoFixedNow,
+  );
+
+  // Seed anonymised synthetic Superannuation accounts, strategies, nominations
+  // and 5 years of historical statements for living screenshots (`FR-SUP-01` –
+  // `FR-SUP-03`).
+  final superDao = db.superannuationDao;
+  final alexSuperId = await superDao.saveAccount(
+    SuperAccountInput(
+      memberId: alexId,
+      fundName: 'AustralianSuper',
+      accountName: 'Accumulation',
+      accountNumber: 'SUP-40182',
+      phase: SuperAccountPhase.accumulation,
+      taxFreeComponent: 115000.0,
+      taxableComponent: 465250.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await superDao.saveInvestmentStrategy(
+    accountId: alexSuperId,
+    effectiveDate: DateTime(2025, 7, 1),
+    allocations: const [
+      SuperInvestmentAllocationInput(categoryName: 'Growth', allocationPct: 70),
+      SuperInvestmentAllocationInput(
+        categoryName: 'Indexed',
+        allocationPct: 30,
+      ),
+    ],
+  );
+  await superDao.saveNomination(
+    SuperNominationInput(
+      accountId: alexSuperId,
+      nominationType: SuperNominationType.bindingLapsing,
+      effectiveDate: DateTime(2023, 8, 20),
+      expiryDate: DateTime(2026, 8, 20),
+      beneficiaries: const [
+        SuperBeneficiaryInput(
+          beneficiaryName: 'Jordan',
+          relationship: SuperBeneficiaryRelationship.spouse,
+          isTaxDependant: true,
+          allocationPct: 100,
+        ),
+      ],
+    ),
+    now: _demoFixedNow,
+  );
+
+  final demoSuperRows = [
+    (DateTime(2022, 6, 30), 108000.0, 325000.0, 21500.0, -1080.0, -240.0, -3225.0, -9850.0),
+    (DateTime(2023, 6, 30), 112000.0, 332105.0, 23200.0, -1120.0, -250.0, -3480.0, 31450.0),
+    (DateTime(2024, 6, 30), 116500.0, 381905.0, 25000.0, -1160.0, -260.0, -3750.0, 38920.0),
+    (DateTime(2025, 6, 30), 121000.0, 440655.0, 27500.0, -1210.0, -275.0, -4125.0, 43850.0),
+    (DateTime(2026, 6, 30), 125500.0, 506395.0, 29500.0, -1260.0, -285.0, -4425.0, 50325.0),
+  ];
+  for (final r in demoSuperRows) {
+    final closing = r.$3 + r.$4 + r.$5 + r.$6 + r.$7 + r.$8;
+    await superDao.saveStatement(
+      SuperStatementInput(
+        accountId: alexSuperId,
+        statementDate: r.$1,
+        salaryAmount: r.$2,
+        openingBalance: r.$3,
+        paymentsIn: r.$4,
+        insurancePremiums: r.$5,
+        fixedCosts: r.$6,
+        netTax: r.$7,
+        investmentEarnings: r.$8,
+        withdrawalBenefit: closing,
+        deathBenefit: closing + 200000.0,
+        tpdBenefit: closing + 150000.0,
+        incomeProtectionBenefit: 7500.0,
+      ),
+      now: _demoFixedNow,
+    );
+  }
+
+  final jordanSuperId = await superDao.saveAccount(
+    SuperAccountInput(
+      memberId: jordanId,
+      fundName: 'UniSuper',
+      accountName: 'Flexi Pension',
+      accountNumber: 'PEN-88210',
+      phase: SuperAccountPhase.pension,
+      taxFreeComponent: 180000.0,
+      taxableComponent: 318500.0,
+    ),
+    now: _demoFixedNow,
+  );
+  await superDao.saveInvestmentStrategy(
+    accountId: jordanSuperId,
+    effectiveDate: DateTime(2025, 7, 1),
+    allocations: const [
+      SuperInvestmentAllocationInput(
+        categoryName: 'Balanced',
+        allocationPct: 80,
+      ),
+      SuperInvestmentAllocationInput(categoryName: 'Cash', allocationPct: 20),
+    ],
+  );
+  await superDao.saveNomination(
+    SuperNominationInput(
+      accountId: jordanSuperId,
+      nominationType: SuperNominationType.reversionaryPension,
+      effectiveDate: DateTime(2025, 7, 1),
+      beneficiaries: const [
+        SuperBeneficiaryInput(
+          beneficiaryName: 'Alex',
+          relationship: SuperBeneficiaryRelationship.spouse,
+          isTaxDependant: true,
+          allocationPct: 100,
+        ),
+      ],
+    ),
+    now: _demoFixedNow,
+  );
+  await superDao.saveStatement(
+    SuperStatementInput(
+      accountId: jordanSuperId,
+      statementDate: DateTime(2026, 6, 30),
+      openingBalance: 485000.0,
+      paymentsOut: -24250.0,
+      fixedCosts: -310.0,
+      investmentEarnings: 38060.0,
+      withdrawalBenefit: 498500.0,
     ),
     now: _demoFixedNow,
   );
@@ -639,6 +767,97 @@ void main() {
     await expectLater(
       find.byType(RetireMateApp),
       matchesGoldenFile('../../docs/images/electricity_charts_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Superannuation Accounts desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 920);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.superannuation,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/super_accounts_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Superannuation Statements desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 860);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.superannuation,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(Tab, 'Statements'));
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/super_statements_desktop.png'),
+    );
+    await disposeRetireMateTestApp(tester, db);
+  });
+
+  testWidgets('captures Superannuation Dynamic Charts desktop screenshot', (
+    tester,
+  ) async {
+    final db = await _createSeededDemoDatabase();
+
+    tester.view.physicalSize = const Size(1280, 1020);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await tester.pumpWidget(
+      buildRetireMateTestApp(
+        db: db,
+        initialLocation: AppRoutes.superannuation,
+        fixedNow: _demoFixedNow,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(Tab, 'Dynamic Charts'));
+    await tester.pumpAndSettle();
+
+    // Overlay Cumulative Payments In & Cumulative Earnings alongside Closing Balance.
+    await tester.tap(
+      find.byKey(const ValueKey('super_metric_chip_cumulativePaymentsIn')),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byKey(const ValueKey('super_metric_chip_cumulativeEarnings')),
+    );
+    await tester.pumpAndSettle();
+
+    await expectLater(
+      find.byType(RetireMateApp),
+      matchesGoldenFile('../../docs/images/super_charts_desktop.png'),
     );
     await disposeRetireMateTestApp(tester, db);
   });

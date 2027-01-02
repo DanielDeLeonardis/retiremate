@@ -13,7 +13,10 @@ RetireMate adapts automatically to your screen size:
 - **Phone:** Use the bottom navigation bar to move between core areas.
 
 ### Dashboard
-The Dashboard summarises your household retirement profile, live **Current Financial Year Cash Flow** (income, expenses, net cash flow, and transaction count), active Australian regulatory rate schedules, and quick links into the **Time** and **Money** modules.
+The Dashboard summarises your **Household Profile** (with your active Planning Horizon chip) and **Active Australian Statutory Schedules** on Row 1, followed by live overviews of all three active Money trackers on Row 2:
+- **Current FY Cash Flow:** Net cash flow, income, expenses, and transaction count for the current Australian Financial Year (`1 July – 30 June`).
+- **Superannuation:** Total active balance, active account & statement counts, **last statement date**, and proactive death-nomination alert status.
+- **Electricity Usage & Cost:** Current Australian Financial Year net paid (pro-rata split across 30 June), bill count, **last bill end date**, Avg Cost / Day, and Solar Export credit.
 
 ![RetireMate Dashboard (Desktop)](images/dashboard_desktop.png)
 
@@ -38,7 +41,7 @@ You can also browse and search all terms (with category filter chips and a live 
 Open **Settings** to:
 1. **Manage Household Profile & Members:** Set whether you are planning as a **Single** or **Couple**, add, edit, or remove household members (with an `en_AU` calendar date picker or `dd/MM/yyyy` keyboard entry), and choose your Australian state/territory.
 2. **Appearance:** Switch between **System**, **Light**, and **Dark** themes (persisted locally).
-3. **Backup, Restore & Export:** View your last backup date and local record counts (`transactions • longevity snapshots • electricity bills`), export a `.json` snapshot of your local SQLite database to disk/browser downloads, or pick a saved `.json` backup file to validate and restore cleanly.
+3. **Backup, Restore & Export:** View your last backup date and local record counts (`transactions • longevity snapshots • electricity bills • super accounts • super statements`), export a `.json` snapshot of your local SQLite database to disk/browser downloads, or pick a saved `.json` backup file to validate and restore cleanly.
 4. **View Active Regulatory Rates:** Inspect the `11` bundled effective-dated Australian statutory tables (ABS Life Tables, ATO Genuine Redundancy & Superannuation Caps through FY 2026–27, Services Australia Age Pension & CSHC thresholds through September 2026, RBA Inflation Target, ASFA Retirement Standard FY 2026–27) and open authoritative source pages. Dashboard also alerts you automatically if bundled rates lag behind the current calendar year.
 
 ![RetireMate Settings](images/settings_desktop.png)
@@ -68,7 +71,7 @@ The **Time Module** helps you estimate how many years your retirement savings an
 
 ## 5. Income & Expense Tracker & Bank Statement Processing
 
-Open **Money** to jump into active trackers side-by-side (**Income & Expense Tracker** with live transaction count and Current Financial Year net cash flow, and **Electricity Usage & Expense Tracker** with live bill count and net cost) or preview upcoming modules:
+Open **Money** to jump into all active trackers side-by-side (**Income & Expense Tracker** with live transaction count and Current Financial Year net cash flow, **Electricity Usage & Expense Tracker** with live bill count and net cost, and **Superannuation Tracker** with active account count and total balance) or preview upcoming modules:
 
 ![Money Hub](images/money_hub_desktop.png)
 
@@ -131,6 +134,32 @@ Open **Money → Electricity Usage & Expense Tracker** to capture electricity bi
 
 ---
 
-## 7. Upcoming Module Guides
-- **Remaining Money Sub-Modules** *(Sub-Phases 1.5 – 1.10)*
+## 7. Superannuation Tracker
+
+Open **Money → Superannuation Tracker** to manage one or more Australian superannuation accounts, monitor investment category allocations and binding death benefit nominations, track periodic statement history, and chart any superannuation metric over time.
+
+### Accounts, Investment Categories & Death Nominations
+- Click **Add Super Account** to create Accumulation, Transition to Retirement (TTR), or Account-Based Pension accounts linked to a household member, with optional Account Number, **Tax-Free** and **Taxable** preservation component chips, Active/Inactive status, and notes. Rolled-over or closed accounts can be marked **Inactive** (excluded from active totals and hidden by default behind the **Show inactive accounts** filter chip).
+- Click **Update Strategy** on any account card to record a versioned investment category split (e.g., *Growth 70%*, *Indexed 30%* — validated for unique categories and summing to `100%`). Accounts with multiple effective-dated strategies display an expandable **Strategy History** section where older snapshots can be reviewed or deleted.
+- Click **Manage Nomination** to record **Binding (Lapsing — 3 Years)**, **Binding (Non-Lapsing)**, **Non-Binding**, **Reversionary Pension**, or **None** nominations with beneficiary splits summing to `100%`, automatic `+3 years` lapsing expiry sync (plus a **Set +3 yrs** helper and date-order validation), and tax-dependant flags. RetireMate automatically flags lapsing nominations nearing or past their 3-year statutory expiry and highlights **Non-Tax Dependant** beneficiaries for Australian super death-tax awareness.
+
+![Superannuation Tracker — Accounts & Nominations](images/super_accounts_desktop.png)
+
+### Periodic Statements, Historical Import & Exports
+- Switch to **Statements** to view the frozen-column statement ledger (**Actions** and **Statement Date** stay pinned on the left — including reconciliation warning and row-notes tooltip icons — while Opening Balance, Payments In, Earnings, Closing Balance, `% Before Costs`, `% After Costs`, Salary, Fees, Insurance, Net Tax, Withdrawal Benefit, Growth/Rolling Avg/CAGR, Cumulative totals, and Death/TPD/Income Protection cover scroll smoothly).
+- Click **Add Statement** to enter a periodic statement manually (outflows such as Payments Out, Insurance Premiums, and Fixed Costs are automatically stored as negative values; RetireMate warns on duplicate statement dates or Withdrawal Benefit reconciliation variances, and provides a one-click **Use breakdown sum** helper when optional Australian contribution breakdown fields are entered).
+- Click **Import Summary.xlsx** (reading the two-row grouped `Detail` worksheet of `Superannuation Statement Summary.xlsx`, including legacy `"Withdrawel Benefit"` headers) or **Import CSV** to load historical statements idempotently.
+- Filter by **Year** (`All Years` or a specific year), toggle **Newest first / Oldest first**, choose a **Rolling Avg** window (`3-Period`, `5-Period`, or `10-Period`), and export the statement ledger to **CSV**, **PDF** (with embedded Unicode Roboto fonts), or **Excel (`.xlsx`)**.
+
+![Superannuation Tracker — Statements Detail](images/super_statements_desktop.png)
+
+### Dynamic Metric Charts
+- Switch to **Dynamic Charts** to graph **any** of **21** superannuation statement metrics over time — overlay one or more **Dollar Metrics (`$`)** (*Closing Balance*, *Withdrawal Benefit*, *Salary*, *Payments In*, *Payments Out*, *Insurance Premiums*, *Fixed Costs*, *Net Tax*, *Investment Earnings*, *Cumulative Payments In*, *Cumulative Earnings*, *Death Benefit*, *TPD Benefit*, *Income Protection*) or **Return & Growth Metrics (`%`)** (*Return % Before Costs*, *Return % After Costs*, *Balance Growth %*, *All-Time Avg %*, *Rolling Avg %*, *CAGR %*, *Salary Growth %*) across `All`, `3Y`, `5Y`, or `10Y` windows for any account.
+
+![Superannuation Tracker — Dynamic Metric Charts](images/super_charts_desktop.png)
+
+---
+
+## 8. Upcoming Module Guides
+- **Remaining Money Sub-Modules** *(Sub-Phases 1.6 – 1.10)*
 - **Phase 2 Holistic Modules** *(Sub-Phases 2.1 – 2.4)*

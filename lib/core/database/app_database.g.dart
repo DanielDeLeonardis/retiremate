@@ -13129,6 +13129,3773 @@ class ElectricityBillPeriodsCompanion
   }
 }
 
+class $SuperAccountsTable extends SuperAccounts
+    with TableInfo<$SuperAccountsTable, SuperAccountRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SuperAccountsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _memberIdMeta = const VerificationMeta(
+    'memberId',
+  );
+  @override
+  late final GeneratedColumn<int> memberId = GeneratedColumn<int>(
+    'member_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES members (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _fundNameMeta = const VerificationMeta(
+    'fundName',
+  );
+  @override
+  late final GeneratedColumn<String> fundName = GeneratedColumn<String>(
+    'fund_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountNameMeta = const VerificationMeta(
+    'accountName',
+  );
+  @override
+  late final GeneratedColumn<String> accountName = GeneratedColumn<String>(
+    'account_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _accountNumberMeta = const VerificationMeta(
+    'accountNumber',
+  );
+  @override
+  late final GeneratedColumn<String> accountNumber = GeneratedColumn<String>(
+    'account_number',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _phaseMeta = const VerificationMeta('phase');
+  @override
+  late final GeneratedColumn<String> phase = GeneratedColumn<String>(
+    'phase',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('accumulation'),
+  );
+  static const VerificationMeta _taxFreeComponentMeta = const VerificationMeta(
+    'taxFreeComponent',
+  );
+  @override
+  late final GeneratedColumn<double> taxFreeComponent = GeneratedColumn<double>(
+    'tax_free_component',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _taxableComponentMeta = const VerificationMeta(
+    'taxableComponent',
+  );
+  @override
+  late final GeneratedColumn<double> taxableComponent = GeneratedColumn<double>(
+    'taxable_component',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isActiveMeta = const VerificationMeta(
+    'isActive',
+  );
+  @override
+  late final GeneratedColumn<bool> isActive = GeneratedColumn<bool>(
+    'is_active',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_active" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    memberId,
+    fundName,
+    accountName,
+    accountNumber,
+    phase,
+    taxFreeComponent,
+    taxableComponent,
+    isActive,
+    notes,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'super_accounts';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SuperAccountRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('member_id')) {
+      context.handle(
+        _memberIdMeta,
+        memberId.isAcceptableOrUnknown(data['member_id']!, _memberIdMeta),
+      );
+    }
+    if (data.containsKey('fund_name')) {
+      context.handle(
+        _fundNameMeta,
+        fundName.isAcceptableOrUnknown(data['fund_name']!, _fundNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fundNameMeta);
+    }
+    if (data.containsKey('account_name')) {
+      context.handle(
+        _accountNameMeta,
+        accountName.isAcceptableOrUnknown(
+          data['account_name']!,
+          _accountNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_accountNameMeta);
+    }
+    if (data.containsKey('account_number')) {
+      context.handle(
+        _accountNumberMeta,
+        accountNumber.isAcceptableOrUnknown(
+          data['account_number']!,
+          _accountNumberMeta,
+        ),
+      );
+    }
+    if (data.containsKey('phase')) {
+      context.handle(
+        _phaseMeta,
+        phase.isAcceptableOrUnknown(data['phase']!, _phaseMeta),
+      );
+    }
+    if (data.containsKey('tax_free_component')) {
+      context.handle(
+        _taxFreeComponentMeta,
+        taxFreeComponent.isAcceptableOrUnknown(
+          data['tax_free_component']!,
+          _taxFreeComponentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('taxable_component')) {
+      context.handle(
+        _taxableComponentMeta,
+        taxableComponent.isAcceptableOrUnknown(
+          data['taxable_component']!,
+          _taxableComponentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('is_active')) {
+      context.handle(
+        _isActiveMeta,
+        isActive.isAcceptableOrUnknown(data['is_active']!, _isActiveMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SuperAccountRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SuperAccountRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      memberId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}member_id'],
+      ),
+      fundName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}fund_name'],
+      )!,
+      accountName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_name'],
+      )!,
+      accountNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}account_number'],
+      ),
+      phase: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}phase'],
+      )!,
+      taxFreeComponent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}tax_free_component'],
+      ),
+      taxableComponent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}taxable_component'],
+      ),
+      isActive: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_active'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SuperAccountsTable createAlias(String alias) {
+    return $SuperAccountsTable(attachedDatabase, alias);
+  }
+}
+
+class SuperAccountRow extends DataClass implements Insertable<SuperAccountRow> {
+  final int id;
+  final int? memberId;
+  final String fundName;
+  final String accountName;
+  final String? accountNumber;
+
+  /// Account phase: `accumulation`, `ttr`, or `pension`.
+  final String phase;
+
+  /// Optional tax-free component balance (AUD) feeding Death Tax modelling.
+  final double? taxFreeComponent;
+
+  /// Optional taxable component balance (AUD) feeding Death Tax modelling.
+  final double? taxableComponent;
+  final bool isActive;
+  final String? notes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SuperAccountRow({
+    required this.id,
+    this.memberId,
+    required this.fundName,
+    required this.accountName,
+    this.accountNumber,
+    required this.phase,
+    this.taxFreeComponent,
+    this.taxableComponent,
+    required this.isActive,
+    this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    if (!nullToAbsent || memberId != null) {
+      map['member_id'] = Variable<int>(memberId);
+    }
+    map['fund_name'] = Variable<String>(fundName);
+    map['account_name'] = Variable<String>(accountName);
+    if (!nullToAbsent || accountNumber != null) {
+      map['account_number'] = Variable<String>(accountNumber);
+    }
+    map['phase'] = Variable<String>(phase);
+    if (!nullToAbsent || taxFreeComponent != null) {
+      map['tax_free_component'] = Variable<double>(taxFreeComponent);
+    }
+    if (!nullToAbsent || taxableComponent != null) {
+      map['taxable_component'] = Variable<double>(taxableComponent);
+    }
+    map['is_active'] = Variable<bool>(isActive);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SuperAccountsCompanion toCompanion(bool nullToAbsent) {
+    return SuperAccountsCompanion(
+      id: Value(id),
+      memberId: memberId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(memberId),
+      fundName: Value(fundName),
+      accountName: Value(accountName),
+      accountNumber: accountNumber == null && nullToAbsent
+          ? const Value.absent()
+          : Value(accountNumber),
+      phase: Value(phase),
+      taxFreeComponent: taxFreeComponent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(taxFreeComponent),
+      taxableComponent: taxableComponent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(taxableComponent),
+      isActive: Value(isActive),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SuperAccountRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SuperAccountRow(
+      id: serializer.fromJson<int>(json['id']),
+      memberId: serializer.fromJson<int?>(json['memberId']),
+      fundName: serializer.fromJson<String>(json['fundName']),
+      accountName: serializer.fromJson<String>(json['accountName']),
+      accountNumber: serializer.fromJson<String?>(json['accountNumber']),
+      phase: serializer.fromJson<String>(json['phase']),
+      taxFreeComponent: serializer.fromJson<double?>(json['taxFreeComponent']),
+      taxableComponent: serializer.fromJson<double?>(json['taxableComponent']),
+      isActive: serializer.fromJson<bool>(json['isActive']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'memberId': serializer.toJson<int?>(memberId),
+      'fundName': serializer.toJson<String>(fundName),
+      'accountName': serializer.toJson<String>(accountName),
+      'accountNumber': serializer.toJson<String?>(accountNumber),
+      'phase': serializer.toJson<String>(phase),
+      'taxFreeComponent': serializer.toJson<double?>(taxFreeComponent),
+      'taxableComponent': serializer.toJson<double?>(taxableComponent),
+      'isActive': serializer.toJson<bool>(isActive),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SuperAccountRow copyWith({
+    int? id,
+    Value<int?> memberId = const Value.absent(),
+    String? fundName,
+    String? accountName,
+    Value<String?> accountNumber = const Value.absent(),
+    String? phase,
+    Value<double?> taxFreeComponent = const Value.absent(),
+    Value<double?> taxableComponent = const Value.absent(),
+    bool? isActive,
+    Value<String?> notes = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SuperAccountRow(
+    id: id ?? this.id,
+    memberId: memberId.present ? memberId.value : this.memberId,
+    fundName: fundName ?? this.fundName,
+    accountName: accountName ?? this.accountName,
+    accountNumber: accountNumber.present
+        ? accountNumber.value
+        : this.accountNumber,
+    phase: phase ?? this.phase,
+    taxFreeComponent: taxFreeComponent.present
+        ? taxFreeComponent.value
+        : this.taxFreeComponent,
+    taxableComponent: taxableComponent.present
+        ? taxableComponent.value
+        : this.taxableComponent,
+    isActive: isActive ?? this.isActive,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SuperAccountRow copyWithCompanion(SuperAccountsCompanion data) {
+    return SuperAccountRow(
+      id: data.id.present ? data.id.value : this.id,
+      memberId: data.memberId.present ? data.memberId.value : this.memberId,
+      fundName: data.fundName.present ? data.fundName.value : this.fundName,
+      accountName: data.accountName.present
+          ? data.accountName.value
+          : this.accountName,
+      accountNumber: data.accountNumber.present
+          ? data.accountNumber.value
+          : this.accountNumber,
+      phase: data.phase.present ? data.phase.value : this.phase,
+      taxFreeComponent: data.taxFreeComponent.present
+          ? data.taxFreeComponent.value
+          : this.taxFreeComponent,
+      taxableComponent: data.taxableComponent.present
+          ? data.taxableComponent.value
+          : this.taxableComponent,
+      isActive: data.isActive.present ? data.isActive.value : this.isActive,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperAccountRow(')
+          ..write('id: $id, ')
+          ..write('memberId: $memberId, ')
+          ..write('fundName: $fundName, ')
+          ..write('accountName: $accountName, ')
+          ..write('accountNumber: $accountNumber, ')
+          ..write('phase: $phase, ')
+          ..write('taxFreeComponent: $taxFreeComponent, ')
+          ..write('taxableComponent: $taxableComponent, ')
+          ..write('isActive: $isActive, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    memberId,
+    fundName,
+    accountName,
+    accountNumber,
+    phase,
+    taxFreeComponent,
+    taxableComponent,
+    isActive,
+    notes,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SuperAccountRow &&
+          other.id == this.id &&
+          other.memberId == this.memberId &&
+          other.fundName == this.fundName &&
+          other.accountName == this.accountName &&
+          other.accountNumber == this.accountNumber &&
+          other.phase == this.phase &&
+          other.taxFreeComponent == this.taxFreeComponent &&
+          other.taxableComponent == this.taxableComponent &&
+          other.isActive == this.isActive &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SuperAccountsCompanion extends UpdateCompanion<SuperAccountRow> {
+  final Value<int> id;
+  final Value<int?> memberId;
+  final Value<String> fundName;
+  final Value<String> accountName;
+  final Value<String?> accountNumber;
+  final Value<String> phase;
+  final Value<double?> taxFreeComponent;
+  final Value<double?> taxableComponent;
+  final Value<bool> isActive;
+  final Value<String?> notes;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const SuperAccountsCompanion({
+    this.id = const Value.absent(),
+    this.memberId = const Value.absent(),
+    this.fundName = const Value.absent(),
+    this.accountName = const Value.absent(),
+    this.accountNumber = const Value.absent(),
+    this.phase = const Value.absent(),
+    this.taxFreeComponent = const Value.absent(),
+    this.taxableComponent = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  SuperAccountsCompanion.insert({
+    this.id = const Value.absent(),
+    this.memberId = const Value.absent(),
+    required String fundName,
+    required String accountName,
+    this.accountNumber = const Value.absent(),
+    this.phase = const Value.absent(),
+    this.taxFreeComponent = const Value.absent(),
+    this.taxableComponent = const Value.absent(),
+    this.isActive = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : fundName = Value(fundName),
+       accountName = Value(accountName);
+  static Insertable<SuperAccountRow> custom({
+    Expression<int>? id,
+    Expression<int>? memberId,
+    Expression<String>? fundName,
+    Expression<String>? accountName,
+    Expression<String>? accountNumber,
+    Expression<String>? phase,
+    Expression<double>? taxFreeComponent,
+    Expression<double>? taxableComponent,
+    Expression<bool>? isActive,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (memberId != null) 'member_id': memberId,
+      if (fundName != null) 'fund_name': fundName,
+      if (accountName != null) 'account_name': accountName,
+      if (accountNumber != null) 'account_number': accountNumber,
+      if (phase != null) 'phase': phase,
+      if (taxFreeComponent != null) 'tax_free_component': taxFreeComponent,
+      if (taxableComponent != null) 'taxable_component': taxableComponent,
+      if (isActive != null) 'is_active': isActive,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  SuperAccountsCompanion copyWith({
+    Value<int>? id,
+    Value<int?>? memberId,
+    Value<String>? fundName,
+    Value<String>? accountName,
+    Value<String?>? accountNumber,
+    Value<String>? phase,
+    Value<double?>? taxFreeComponent,
+    Value<double?>? taxableComponent,
+    Value<bool>? isActive,
+    Value<String?>? notes,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return SuperAccountsCompanion(
+      id: id ?? this.id,
+      memberId: memberId ?? this.memberId,
+      fundName: fundName ?? this.fundName,
+      accountName: accountName ?? this.accountName,
+      accountNumber: accountNumber ?? this.accountNumber,
+      phase: phase ?? this.phase,
+      taxFreeComponent: taxFreeComponent ?? this.taxFreeComponent,
+      taxableComponent: taxableComponent ?? this.taxableComponent,
+      isActive: isActive ?? this.isActive,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (memberId.present) {
+      map['member_id'] = Variable<int>(memberId.value);
+    }
+    if (fundName.present) {
+      map['fund_name'] = Variable<String>(fundName.value);
+    }
+    if (accountName.present) {
+      map['account_name'] = Variable<String>(accountName.value);
+    }
+    if (accountNumber.present) {
+      map['account_number'] = Variable<String>(accountNumber.value);
+    }
+    if (phase.present) {
+      map['phase'] = Variable<String>(phase.value);
+    }
+    if (taxFreeComponent.present) {
+      map['tax_free_component'] = Variable<double>(taxFreeComponent.value);
+    }
+    if (taxableComponent.present) {
+      map['taxable_component'] = Variable<double>(taxableComponent.value);
+    }
+    if (isActive.present) {
+      map['is_active'] = Variable<bool>(isActive.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperAccountsCompanion(')
+          ..write('id: $id, ')
+          ..write('memberId: $memberId, ')
+          ..write('fundName: $fundName, ')
+          ..write('accountName: $accountName, ')
+          ..write('accountNumber: $accountNumber, ')
+          ..write('phase: $phase, ')
+          ..write('taxFreeComponent: $taxFreeComponent, ')
+          ..write('taxableComponent: $taxableComponent, ')
+          ..write('isActive: $isActive, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SuperInvestmentAllocationsTable extends SuperInvestmentAllocations
+    with
+        TableInfo<
+          $SuperInvestmentAllocationsTable,
+          SuperInvestmentAllocationRow
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SuperInvestmentAllocationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<int> accountId = GeneratedColumn<int>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES super_accounts (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _effectiveDateMeta = const VerificationMeta(
+    'effectiveDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> effectiveDate =
+      GeneratedColumn<DateTime>(
+        'effective_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _categoryNameMeta = const VerificationMeta(
+    'categoryName',
+  );
+  @override
+  late final GeneratedColumn<String> categoryName = GeneratedColumn<String>(
+    'category_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _allocationPctMeta = const VerificationMeta(
+    'allocationPct',
+  );
+  @override
+  late final GeneratedColumn<double> allocationPct = GeneratedColumn<double>(
+    'allocation_pct',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    accountId,
+    effectiveDate,
+    categoryName,
+    allocationPct,
+    notes,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'super_investment_allocations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SuperInvestmentAllocationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('effective_date')) {
+      context.handle(
+        _effectiveDateMeta,
+        effectiveDate.isAcceptableOrUnknown(
+          data['effective_date']!,
+          _effectiveDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_effectiveDateMeta);
+    }
+    if (data.containsKey('category_name')) {
+      context.handle(
+        _categoryNameMeta,
+        categoryName.isAcceptableOrUnknown(
+          data['category_name']!,
+          _categoryNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_categoryNameMeta);
+    }
+    if (data.containsKey('allocation_pct')) {
+      context.handle(
+        _allocationPctMeta,
+        allocationPct.isAcceptableOrUnknown(
+          data['allocation_pct']!,
+          _allocationPctMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_allocationPctMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SuperInvestmentAllocationRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SuperInvestmentAllocationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}account_id'],
+      )!,
+      effectiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}effective_date'],
+      )!,
+      categoryName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}category_name'],
+      )!,
+      allocationPct: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}allocation_pct'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+    );
+  }
+
+  @override
+  $SuperInvestmentAllocationsTable createAlias(String alias) {
+    return $SuperInvestmentAllocationsTable(attachedDatabase, alias);
+  }
+}
+
+class SuperInvestmentAllocationRow extends DataClass
+    implements Insertable<SuperInvestmentAllocationRow> {
+  final int id;
+  final int accountId;
+  final DateTime effectiveDate;
+  final String categoryName;
+  final double allocationPct;
+  final String? notes;
+  const SuperInvestmentAllocationRow({
+    required this.id,
+    required this.accountId,
+    required this.effectiveDate,
+    required this.categoryName,
+    required this.allocationPct,
+    this.notes,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['account_id'] = Variable<int>(accountId);
+    map['effective_date'] = Variable<DateTime>(effectiveDate);
+    map['category_name'] = Variable<String>(categoryName);
+    map['allocation_pct'] = Variable<double>(allocationPct);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    return map;
+  }
+
+  SuperInvestmentAllocationsCompanion toCompanion(bool nullToAbsent) {
+    return SuperInvestmentAllocationsCompanion(
+      id: Value(id),
+      accountId: Value(accountId),
+      effectiveDate: Value(effectiveDate),
+      categoryName: Value(categoryName),
+      allocationPct: Value(allocationPct),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+    );
+  }
+
+  factory SuperInvestmentAllocationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SuperInvestmentAllocationRow(
+      id: serializer.fromJson<int>(json['id']),
+      accountId: serializer.fromJson<int>(json['accountId']),
+      effectiveDate: serializer.fromJson<DateTime>(json['effectiveDate']),
+      categoryName: serializer.fromJson<String>(json['categoryName']),
+      allocationPct: serializer.fromJson<double>(json['allocationPct']),
+      notes: serializer.fromJson<String?>(json['notes']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'accountId': serializer.toJson<int>(accountId),
+      'effectiveDate': serializer.toJson<DateTime>(effectiveDate),
+      'categoryName': serializer.toJson<String>(categoryName),
+      'allocationPct': serializer.toJson<double>(allocationPct),
+      'notes': serializer.toJson<String?>(notes),
+    };
+  }
+
+  SuperInvestmentAllocationRow copyWith({
+    int? id,
+    int? accountId,
+    DateTime? effectiveDate,
+    String? categoryName,
+    double? allocationPct,
+    Value<String?> notes = const Value.absent(),
+  }) => SuperInvestmentAllocationRow(
+    id: id ?? this.id,
+    accountId: accountId ?? this.accountId,
+    effectiveDate: effectiveDate ?? this.effectiveDate,
+    categoryName: categoryName ?? this.categoryName,
+    allocationPct: allocationPct ?? this.allocationPct,
+    notes: notes.present ? notes.value : this.notes,
+  );
+  SuperInvestmentAllocationRow copyWithCompanion(
+    SuperInvestmentAllocationsCompanion data,
+  ) {
+    return SuperInvestmentAllocationRow(
+      id: data.id.present ? data.id.value : this.id,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      effectiveDate: data.effectiveDate.present
+          ? data.effectiveDate.value
+          : this.effectiveDate,
+      categoryName: data.categoryName.present
+          ? data.categoryName.value
+          : this.categoryName,
+      allocationPct: data.allocationPct.present
+          ? data.allocationPct.value
+          : this.allocationPct,
+      notes: data.notes.present ? data.notes.value : this.notes,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperInvestmentAllocationRow(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('categoryName: $categoryName, ')
+          ..write('allocationPct: $allocationPct, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    accountId,
+    effectiveDate,
+    categoryName,
+    allocationPct,
+    notes,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SuperInvestmentAllocationRow &&
+          other.id == this.id &&
+          other.accountId == this.accountId &&
+          other.effectiveDate == this.effectiveDate &&
+          other.categoryName == this.categoryName &&
+          other.allocationPct == this.allocationPct &&
+          other.notes == this.notes);
+}
+
+class SuperInvestmentAllocationsCompanion
+    extends UpdateCompanion<SuperInvestmentAllocationRow> {
+  final Value<int> id;
+  final Value<int> accountId;
+  final Value<DateTime> effectiveDate;
+  final Value<String> categoryName;
+  final Value<double> allocationPct;
+  final Value<String?> notes;
+  const SuperInvestmentAllocationsCompanion({
+    this.id = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.effectiveDate = const Value.absent(),
+    this.categoryName = const Value.absent(),
+    this.allocationPct = const Value.absent(),
+    this.notes = const Value.absent(),
+  });
+  SuperInvestmentAllocationsCompanion.insert({
+    this.id = const Value.absent(),
+    required int accountId,
+    required DateTime effectiveDate,
+    required String categoryName,
+    required double allocationPct,
+    this.notes = const Value.absent(),
+  }) : accountId = Value(accountId),
+       effectiveDate = Value(effectiveDate),
+       categoryName = Value(categoryName),
+       allocationPct = Value(allocationPct);
+  static Insertable<SuperInvestmentAllocationRow> custom({
+    Expression<int>? id,
+    Expression<int>? accountId,
+    Expression<DateTime>? effectiveDate,
+    Expression<String>? categoryName,
+    Expression<double>? allocationPct,
+    Expression<String>? notes,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (accountId != null) 'account_id': accountId,
+      if (effectiveDate != null) 'effective_date': effectiveDate,
+      if (categoryName != null) 'category_name': categoryName,
+      if (allocationPct != null) 'allocation_pct': allocationPct,
+      if (notes != null) 'notes': notes,
+    });
+  }
+
+  SuperInvestmentAllocationsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? accountId,
+    Value<DateTime>? effectiveDate,
+    Value<String>? categoryName,
+    Value<double>? allocationPct,
+    Value<String?>? notes,
+  }) {
+    return SuperInvestmentAllocationsCompanion(
+      id: id ?? this.id,
+      accountId: accountId ?? this.accountId,
+      effectiveDate: effectiveDate ?? this.effectiveDate,
+      categoryName: categoryName ?? this.categoryName,
+      allocationPct: allocationPct ?? this.allocationPct,
+      notes: notes ?? this.notes,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<int>(accountId.value);
+    }
+    if (effectiveDate.present) {
+      map['effective_date'] = Variable<DateTime>(effectiveDate.value);
+    }
+    if (categoryName.present) {
+      map['category_name'] = Variable<String>(categoryName.value);
+    }
+    if (allocationPct.present) {
+      map['allocation_pct'] = Variable<double>(allocationPct.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperInvestmentAllocationsCompanion(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('categoryName: $categoryName, ')
+          ..write('allocationPct: $allocationPct, ')
+          ..write('notes: $notes')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SuperDeathNominationsTable extends SuperDeathNominations
+    with TableInfo<$SuperDeathNominationsTable, SuperDeathNominationRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SuperDeathNominationsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<int> accountId = GeneratedColumn<int>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES super_accounts (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _nominationTypeMeta = const VerificationMeta(
+    'nominationType',
+  );
+  @override
+  late final GeneratedColumn<String> nominationType = GeneratedColumn<String>(
+    'nomination_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _effectiveDateMeta = const VerificationMeta(
+    'effectiveDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> effectiveDate =
+      GeneratedColumn<DateTime>(
+        'effective_date',
+        aliasedName,
+        true,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _expiryDateMeta = const VerificationMeta(
+    'expiryDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> expiryDate = GeneratedColumn<DateTime>(
+    'expiry_date',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isCurrentMeta = const VerificationMeta(
+    'isCurrent',
+  );
+  @override
+  late final GeneratedColumn<bool> isCurrent = GeneratedColumn<bool>(
+    'is_current',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_current" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    accountId,
+    nominationType,
+    effectiveDate,
+    expiryDate,
+    isCurrent,
+    notes,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'super_death_nominations';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SuperDeathNominationRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('nomination_type')) {
+      context.handle(
+        _nominationTypeMeta,
+        nominationType.isAcceptableOrUnknown(
+          data['nomination_type']!,
+          _nominationTypeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_nominationTypeMeta);
+    }
+    if (data.containsKey('effective_date')) {
+      context.handle(
+        _effectiveDateMeta,
+        effectiveDate.isAcceptableOrUnknown(
+          data['effective_date']!,
+          _effectiveDateMeta,
+        ),
+      );
+    }
+    if (data.containsKey('expiry_date')) {
+      context.handle(
+        _expiryDateMeta,
+        expiryDate.isAcceptableOrUnknown(data['expiry_date']!, _expiryDateMeta),
+      );
+    }
+    if (data.containsKey('is_current')) {
+      context.handle(
+        _isCurrentMeta,
+        isCurrent.isAcceptableOrUnknown(data['is_current']!, _isCurrentMeta),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SuperDeathNominationRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SuperDeathNominationRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}account_id'],
+      )!,
+      nominationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nomination_type'],
+      )!,
+      effectiveDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}effective_date'],
+      ),
+      expiryDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}expiry_date'],
+      ),
+      isCurrent: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_current'],
+      )!,
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SuperDeathNominationsTable createAlias(String alias) {
+    return $SuperDeathNominationsTable(attachedDatabase, alias);
+  }
+}
+
+class SuperDeathNominationRow extends DataClass
+    implements Insertable<SuperDeathNominationRow> {
+  final int id;
+  final int accountId;
+
+  /// `bindingLapsing`, `bindingNonLapsing`, `nonBinding`,
+  /// `reversionaryPension`, or `none`.
+  final String nominationType;
+  final DateTime? effectiveDate;
+  final DateTime? expiryDate;
+  final bool isCurrent;
+  final String? notes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SuperDeathNominationRow({
+    required this.id,
+    required this.accountId,
+    required this.nominationType,
+    this.effectiveDate,
+    this.expiryDate,
+    required this.isCurrent,
+    this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['account_id'] = Variable<int>(accountId);
+    map['nomination_type'] = Variable<String>(nominationType);
+    if (!nullToAbsent || effectiveDate != null) {
+      map['effective_date'] = Variable<DateTime>(effectiveDate);
+    }
+    if (!nullToAbsent || expiryDate != null) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate);
+    }
+    map['is_current'] = Variable<bool>(isCurrent);
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SuperDeathNominationsCompanion toCompanion(bool nullToAbsent) {
+    return SuperDeathNominationsCompanion(
+      id: Value(id),
+      accountId: Value(accountId),
+      nominationType: Value(nominationType),
+      effectiveDate: effectiveDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(effectiveDate),
+      expiryDate: expiryDate == null && nullToAbsent
+          ? const Value.absent()
+          : Value(expiryDate),
+      isCurrent: Value(isCurrent),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SuperDeathNominationRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SuperDeathNominationRow(
+      id: serializer.fromJson<int>(json['id']),
+      accountId: serializer.fromJson<int>(json['accountId']),
+      nominationType: serializer.fromJson<String>(json['nominationType']),
+      effectiveDate: serializer.fromJson<DateTime?>(json['effectiveDate']),
+      expiryDate: serializer.fromJson<DateTime?>(json['expiryDate']),
+      isCurrent: serializer.fromJson<bool>(json['isCurrent']),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'accountId': serializer.toJson<int>(accountId),
+      'nominationType': serializer.toJson<String>(nominationType),
+      'effectiveDate': serializer.toJson<DateTime?>(effectiveDate),
+      'expiryDate': serializer.toJson<DateTime?>(expiryDate),
+      'isCurrent': serializer.toJson<bool>(isCurrent),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SuperDeathNominationRow copyWith({
+    int? id,
+    int? accountId,
+    String? nominationType,
+    Value<DateTime?> effectiveDate = const Value.absent(),
+    Value<DateTime?> expiryDate = const Value.absent(),
+    bool? isCurrent,
+    Value<String?> notes = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SuperDeathNominationRow(
+    id: id ?? this.id,
+    accountId: accountId ?? this.accountId,
+    nominationType: nominationType ?? this.nominationType,
+    effectiveDate: effectiveDate.present
+        ? effectiveDate.value
+        : this.effectiveDate,
+    expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
+    isCurrent: isCurrent ?? this.isCurrent,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SuperDeathNominationRow copyWithCompanion(
+    SuperDeathNominationsCompanion data,
+  ) {
+    return SuperDeathNominationRow(
+      id: data.id.present ? data.id.value : this.id,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      nominationType: data.nominationType.present
+          ? data.nominationType.value
+          : this.nominationType,
+      effectiveDate: data.effectiveDate.present
+          ? data.effectiveDate.value
+          : this.effectiveDate,
+      expiryDate: data.expiryDate.present
+          ? data.expiryDate.value
+          : this.expiryDate,
+      isCurrent: data.isCurrent.present ? data.isCurrent.value : this.isCurrent,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperDeathNominationRow(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('nominationType: $nominationType, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    accountId,
+    nominationType,
+    effectiveDate,
+    expiryDate,
+    isCurrent,
+    notes,
+    createdAt,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SuperDeathNominationRow &&
+          other.id == this.id &&
+          other.accountId == this.accountId &&
+          other.nominationType == this.nominationType &&
+          other.effectiveDate == this.effectiveDate &&
+          other.expiryDate == this.expiryDate &&
+          other.isCurrent == this.isCurrent &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SuperDeathNominationsCompanion
+    extends UpdateCompanion<SuperDeathNominationRow> {
+  final Value<int> id;
+  final Value<int> accountId;
+  final Value<String> nominationType;
+  final Value<DateTime?> effectiveDate;
+  final Value<DateTime?> expiryDate;
+  final Value<bool> isCurrent;
+  final Value<String?> notes;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const SuperDeathNominationsCompanion({
+    this.id = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.nominationType = const Value.absent(),
+    this.effectiveDate = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  SuperDeathNominationsCompanion.insert({
+    this.id = const Value.absent(),
+    required int accountId,
+    required String nominationType,
+    this.effectiveDate = const Value.absent(),
+    this.expiryDate = const Value.absent(),
+    this.isCurrent = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : accountId = Value(accountId),
+       nominationType = Value(nominationType);
+  static Insertable<SuperDeathNominationRow> custom({
+    Expression<int>? id,
+    Expression<int>? accountId,
+    Expression<String>? nominationType,
+    Expression<DateTime>? effectiveDate,
+    Expression<DateTime>? expiryDate,
+    Expression<bool>? isCurrent,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (accountId != null) 'account_id': accountId,
+      if (nominationType != null) 'nomination_type': nominationType,
+      if (effectiveDate != null) 'effective_date': effectiveDate,
+      if (expiryDate != null) 'expiry_date': expiryDate,
+      if (isCurrent != null) 'is_current': isCurrent,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  SuperDeathNominationsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? accountId,
+    Value<String>? nominationType,
+    Value<DateTime?>? effectiveDate,
+    Value<DateTime?>? expiryDate,
+    Value<bool>? isCurrent,
+    Value<String?>? notes,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return SuperDeathNominationsCompanion(
+      id: id ?? this.id,
+      accountId: accountId ?? this.accountId,
+      nominationType: nominationType ?? this.nominationType,
+      effectiveDate: effectiveDate ?? this.effectiveDate,
+      expiryDate: expiryDate ?? this.expiryDate,
+      isCurrent: isCurrent ?? this.isCurrent,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<int>(accountId.value);
+    }
+    if (nominationType.present) {
+      map['nomination_type'] = Variable<String>(nominationType.value);
+    }
+    if (effectiveDate.present) {
+      map['effective_date'] = Variable<DateTime>(effectiveDate.value);
+    }
+    if (expiryDate.present) {
+      map['expiry_date'] = Variable<DateTime>(expiryDate.value);
+    }
+    if (isCurrent.present) {
+      map['is_current'] = Variable<bool>(isCurrent.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperDeathNominationsCompanion(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('nominationType: $nominationType, ')
+          ..write('effectiveDate: $effectiveDate, ')
+          ..write('expiryDate: $expiryDate, ')
+          ..write('isCurrent: $isCurrent, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SuperNominationBeneficiariesTable extends SuperNominationBeneficiaries
+    with
+        TableInfo<
+          $SuperNominationBeneficiariesTable,
+          SuperNominationBeneficiaryRow
+        > {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SuperNominationBeneficiariesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nominationIdMeta = const VerificationMeta(
+    'nominationId',
+  );
+  @override
+  late final GeneratedColumn<int> nominationId = GeneratedColumn<int>(
+    'nomination_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES super_death_nominations (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _beneficiaryNameMeta = const VerificationMeta(
+    'beneficiaryName',
+  );
+  @override
+  late final GeneratedColumn<String> beneficiaryName = GeneratedColumn<String>(
+    'beneficiary_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _relationshipMeta = const VerificationMeta(
+    'relationship',
+  );
+  @override
+  late final GeneratedColumn<String> relationship = GeneratedColumn<String>(
+    'relationship',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _isTaxDependantMeta = const VerificationMeta(
+    'isTaxDependant',
+  );
+  @override
+  late final GeneratedColumn<bool> isTaxDependant = GeneratedColumn<bool>(
+    'is_tax_dependant',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_tax_dependant" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _allocationPctMeta = const VerificationMeta(
+    'allocationPct',
+  );
+  @override
+  late final GeneratedColumn<double> allocationPct = GeneratedColumn<double>(
+    'allocation_pct',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    nominationId,
+    beneficiaryName,
+    relationship,
+    isTaxDependant,
+    allocationPct,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'super_nomination_beneficiaries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SuperNominationBeneficiaryRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('nomination_id')) {
+      context.handle(
+        _nominationIdMeta,
+        nominationId.isAcceptableOrUnknown(
+          data['nomination_id']!,
+          _nominationIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_nominationIdMeta);
+    }
+    if (data.containsKey('beneficiary_name')) {
+      context.handle(
+        _beneficiaryNameMeta,
+        beneficiaryName.isAcceptableOrUnknown(
+          data['beneficiary_name']!,
+          _beneficiaryNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_beneficiaryNameMeta);
+    }
+    if (data.containsKey('relationship')) {
+      context.handle(
+        _relationshipMeta,
+        relationship.isAcceptableOrUnknown(
+          data['relationship']!,
+          _relationshipMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_relationshipMeta);
+    }
+    if (data.containsKey('is_tax_dependant')) {
+      context.handle(
+        _isTaxDependantMeta,
+        isTaxDependant.isAcceptableOrUnknown(
+          data['is_tax_dependant']!,
+          _isTaxDependantMeta,
+        ),
+      );
+    }
+    if (data.containsKey('allocation_pct')) {
+      context.handle(
+        _allocationPctMeta,
+        allocationPct.isAcceptableOrUnknown(
+          data['allocation_pct']!,
+          _allocationPctMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_allocationPctMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SuperNominationBeneficiaryRow map(
+    Map<String, dynamic> data, {
+    String? tablePrefix,
+  }) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SuperNominationBeneficiaryRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      nominationId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}nomination_id'],
+      )!,
+      beneficiaryName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}beneficiary_name'],
+      )!,
+      relationship: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}relationship'],
+      )!,
+      isTaxDependant: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_tax_dependant'],
+      )!,
+      allocationPct: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}allocation_pct'],
+      )!,
+    );
+  }
+
+  @override
+  $SuperNominationBeneficiariesTable createAlias(String alias) {
+    return $SuperNominationBeneficiariesTable(attachedDatabase, alias);
+  }
+}
+
+class SuperNominationBeneficiaryRow extends DataClass
+    implements Insertable<SuperNominationBeneficiaryRow> {
+  final int id;
+  final int nominationId;
+  final String beneficiaryName;
+
+  /// `spouse`, `child`, `financialDependant`, `interdependency`, or
+  /// `legalPersonalRepresentative`.
+  final String relationship;
+  final bool isTaxDependant;
+  final double allocationPct;
+  const SuperNominationBeneficiaryRow({
+    required this.id,
+    required this.nominationId,
+    required this.beneficiaryName,
+    required this.relationship,
+    required this.isTaxDependant,
+    required this.allocationPct,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['nomination_id'] = Variable<int>(nominationId);
+    map['beneficiary_name'] = Variable<String>(beneficiaryName);
+    map['relationship'] = Variable<String>(relationship);
+    map['is_tax_dependant'] = Variable<bool>(isTaxDependant);
+    map['allocation_pct'] = Variable<double>(allocationPct);
+    return map;
+  }
+
+  SuperNominationBeneficiariesCompanion toCompanion(bool nullToAbsent) {
+    return SuperNominationBeneficiariesCompanion(
+      id: Value(id),
+      nominationId: Value(nominationId),
+      beneficiaryName: Value(beneficiaryName),
+      relationship: Value(relationship),
+      isTaxDependant: Value(isTaxDependant),
+      allocationPct: Value(allocationPct),
+    );
+  }
+
+  factory SuperNominationBeneficiaryRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SuperNominationBeneficiaryRow(
+      id: serializer.fromJson<int>(json['id']),
+      nominationId: serializer.fromJson<int>(json['nominationId']),
+      beneficiaryName: serializer.fromJson<String>(json['beneficiaryName']),
+      relationship: serializer.fromJson<String>(json['relationship']),
+      isTaxDependant: serializer.fromJson<bool>(json['isTaxDependant']),
+      allocationPct: serializer.fromJson<double>(json['allocationPct']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'nominationId': serializer.toJson<int>(nominationId),
+      'beneficiaryName': serializer.toJson<String>(beneficiaryName),
+      'relationship': serializer.toJson<String>(relationship),
+      'isTaxDependant': serializer.toJson<bool>(isTaxDependant),
+      'allocationPct': serializer.toJson<double>(allocationPct),
+    };
+  }
+
+  SuperNominationBeneficiaryRow copyWith({
+    int? id,
+    int? nominationId,
+    String? beneficiaryName,
+    String? relationship,
+    bool? isTaxDependant,
+    double? allocationPct,
+  }) => SuperNominationBeneficiaryRow(
+    id: id ?? this.id,
+    nominationId: nominationId ?? this.nominationId,
+    beneficiaryName: beneficiaryName ?? this.beneficiaryName,
+    relationship: relationship ?? this.relationship,
+    isTaxDependant: isTaxDependant ?? this.isTaxDependant,
+    allocationPct: allocationPct ?? this.allocationPct,
+  );
+  SuperNominationBeneficiaryRow copyWithCompanion(
+    SuperNominationBeneficiariesCompanion data,
+  ) {
+    return SuperNominationBeneficiaryRow(
+      id: data.id.present ? data.id.value : this.id,
+      nominationId: data.nominationId.present
+          ? data.nominationId.value
+          : this.nominationId,
+      beneficiaryName: data.beneficiaryName.present
+          ? data.beneficiaryName.value
+          : this.beneficiaryName,
+      relationship: data.relationship.present
+          ? data.relationship.value
+          : this.relationship,
+      isTaxDependant: data.isTaxDependant.present
+          ? data.isTaxDependant.value
+          : this.isTaxDependant,
+      allocationPct: data.allocationPct.present
+          ? data.allocationPct.value
+          : this.allocationPct,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperNominationBeneficiaryRow(')
+          ..write('id: $id, ')
+          ..write('nominationId: $nominationId, ')
+          ..write('beneficiaryName: $beneficiaryName, ')
+          ..write('relationship: $relationship, ')
+          ..write('isTaxDependant: $isTaxDependant, ')
+          ..write('allocationPct: $allocationPct')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    nominationId,
+    beneficiaryName,
+    relationship,
+    isTaxDependant,
+    allocationPct,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SuperNominationBeneficiaryRow &&
+          other.id == this.id &&
+          other.nominationId == this.nominationId &&
+          other.beneficiaryName == this.beneficiaryName &&
+          other.relationship == this.relationship &&
+          other.isTaxDependant == this.isTaxDependant &&
+          other.allocationPct == this.allocationPct);
+}
+
+class SuperNominationBeneficiariesCompanion
+    extends UpdateCompanion<SuperNominationBeneficiaryRow> {
+  final Value<int> id;
+  final Value<int> nominationId;
+  final Value<String> beneficiaryName;
+  final Value<String> relationship;
+  final Value<bool> isTaxDependant;
+  final Value<double> allocationPct;
+  const SuperNominationBeneficiariesCompanion({
+    this.id = const Value.absent(),
+    this.nominationId = const Value.absent(),
+    this.beneficiaryName = const Value.absent(),
+    this.relationship = const Value.absent(),
+    this.isTaxDependant = const Value.absent(),
+    this.allocationPct = const Value.absent(),
+  });
+  SuperNominationBeneficiariesCompanion.insert({
+    this.id = const Value.absent(),
+    required int nominationId,
+    required String beneficiaryName,
+    required String relationship,
+    this.isTaxDependant = const Value.absent(),
+    required double allocationPct,
+  }) : nominationId = Value(nominationId),
+       beneficiaryName = Value(beneficiaryName),
+       relationship = Value(relationship),
+       allocationPct = Value(allocationPct);
+  static Insertable<SuperNominationBeneficiaryRow> custom({
+    Expression<int>? id,
+    Expression<int>? nominationId,
+    Expression<String>? beneficiaryName,
+    Expression<String>? relationship,
+    Expression<bool>? isTaxDependant,
+    Expression<double>? allocationPct,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (nominationId != null) 'nomination_id': nominationId,
+      if (beneficiaryName != null) 'beneficiary_name': beneficiaryName,
+      if (relationship != null) 'relationship': relationship,
+      if (isTaxDependant != null) 'is_tax_dependant': isTaxDependant,
+      if (allocationPct != null) 'allocation_pct': allocationPct,
+    });
+  }
+
+  SuperNominationBeneficiariesCompanion copyWith({
+    Value<int>? id,
+    Value<int>? nominationId,
+    Value<String>? beneficiaryName,
+    Value<String>? relationship,
+    Value<bool>? isTaxDependant,
+    Value<double>? allocationPct,
+  }) {
+    return SuperNominationBeneficiariesCompanion(
+      id: id ?? this.id,
+      nominationId: nominationId ?? this.nominationId,
+      beneficiaryName: beneficiaryName ?? this.beneficiaryName,
+      relationship: relationship ?? this.relationship,
+      isTaxDependant: isTaxDependant ?? this.isTaxDependant,
+      allocationPct: allocationPct ?? this.allocationPct,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (nominationId.present) {
+      map['nomination_id'] = Variable<int>(nominationId.value);
+    }
+    if (beneficiaryName.present) {
+      map['beneficiary_name'] = Variable<String>(beneficiaryName.value);
+    }
+    if (relationship.present) {
+      map['relationship'] = Variable<String>(relationship.value);
+    }
+    if (isTaxDependant.present) {
+      map['is_tax_dependant'] = Variable<bool>(isTaxDependant.value);
+    }
+    if (allocationPct.present) {
+      map['allocation_pct'] = Variable<double>(allocationPct.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperNominationBeneficiariesCompanion(')
+          ..write('id: $id, ')
+          ..write('nominationId: $nominationId, ')
+          ..write('beneficiaryName: $beneficiaryName, ')
+          ..write('relationship: $relationship, ')
+          ..write('isTaxDependant: $isTaxDependant, ')
+          ..write('allocationPct: $allocationPct')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SuperStatementsTable extends SuperStatements
+    with TableInfo<$SuperStatementsTable, SuperStatementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SuperStatementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _accountIdMeta = const VerificationMeta(
+    'accountId',
+  );
+  @override
+  late final GeneratedColumn<int> accountId = GeneratedColumn<int>(
+    'account_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES super_accounts (id) ON DELETE CASCADE',
+    ),
+  );
+  static const VerificationMeta _statementDateMeta = const VerificationMeta(
+    'statementDate',
+  );
+  @override
+  late final GeneratedColumn<DateTime> statementDate =
+      GeneratedColumn<DateTime>(
+        'statement_date',
+        aliasedName,
+        false,
+        type: DriftSqlType.dateTime,
+        requiredDuringInsert: true,
+      );
+  static const VerificationMeta _salaryAmountMeta = const VerificationMeta(
+    'salaryAmount',
+  );
+  @override
+  late final GeneratedColumn<double> salaryAmount = GeneratedColumn<double>(
+    'salary_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _openingBalanceMeta = const VerificationMeta(
+    'openingBalance',
+  );
+  @override
+  late final GeneratedColumn<double> openingBalance = GeneratedColumn<double>(
+    'opening_balance',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _paymentsInMeta = const VerificationMeta(
+    'paymentsIn',
+  );
+  @override
+  late final GeneratedColumn<double> paymentsIn = GeneratedColumn<double>(
+    'payments_in',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _employerSgInMeta = const VerificationMeta(
+    'employerSgIn',
+  );
+  @override
+  late final GeneratedColumn<double> employerSgIn = GeneratedColumn<double>(
+    'employer_sg_in',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _salarySacrificeInMeta = const VerificationMeta(
+    'salarySacrificeIn',
+  );
+  @override
+  late final GeneratedColumn<double> salarySacrificeIn =
+      GeneratedColumn<double>(
+        'salary_sacrifice_in',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _personalConcessionalInMeta =
+      const VerificationMeta('personalConcessionalIn');
+  @override
+  late final GeneratedColumn<double> personalConcessionalIn =
+      GeneratedColumn<double>(
+        'personal_concessional_in',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _personalNonConcessionalInMeta =
+      const VerificationMeta('personalNonConcessionalIn');
+  @override
+  late final GeneratedColumn<double> personalNonConcessionalIn =
+      GeneratedColumn<double>(
+        'personal_non_concessional_in',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _downsizerInMeta = const VerificationMeta(
+    'downsizerIn',
+  );
+  @override
+  late final GeneratedColumn<double> downsizerIn = GeneratedColumn<double>(
+    'downsizer_in',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _govCoContributionInMeta =
+      const VerificationMeta('govCoContributionIn');
+  @override
+  late final GeneratedColumn<double> govCoContributionIn =
+      GeneratedColumn<double>(
+        'gov_co_contribution_in',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _paymentsOutMeta = const VerificationMeta(
+    'paymentsOut',
+  );
+  @override
+  late final GeneratedColumn<double> paymentsOut = GeneratedColumn<double>(
+    'payments_out',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _insurancePremiumsMeta = const VerificationMeta(
+    'insurancePremiums',
+  );
+  @override
+  late final GeneratedColumn<double> insurancePremiums =
+      GeneratedColumn<double>(
+        'insurance_premiums',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _fixedCostsMeta = const VerificationMeta(
+    'fixedCosts',
+  );
+  @override
+  late final GeneratedColumn<double> fixedCosts = GeneratedColumn<double>(
+    'fixed_costs',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _netTaxMeta = const VerificationMeta('netTax');
+  @override
+  late final GeneratedColumn<double> netTax = GeneratedColumn<double>(
+    'net_tax',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0.0),
+  );
+  static const VerificationMeta _investmentEarningsMeta =
+      const VerificationMeta('investmentEarnings');
+  @override
+  late final GeneratedColumn<double> investmentEarnings =
+      GeneratedColumn<double>(
+        'investment_earnings',
+        aliasedName,
+        false,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+        defaultValue: const Constant(0.0),
+      );
+  static const VerificationMeta _withdrawalBenefitMeta = const VerificationMeta(
+    'withdrawalBenefit',
+  );
+  @override
+  late final GeneratedColumn<double> withdrawalBenefit =
+      GeneratedColumn<double>(
+        'withdrawal_benefit',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _deathBenefitMeta = const VerificationMeta(
+    'deathBenefit',
+  );
+  @override
+  late final GeneratedColumn<double> deathBenefit = GeneratedColumn<double>(
+    'death_benefit',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _tpdBenefitMeta = const VerificationMeta(
+    'tpdBenefit',
+  );
+  @override
+  late final GeneratedColumn<double> tpdBenefit = GeneratedColumn<double>(
+    'tpd_benefit',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deathInsuredAmountMeta =
+      const VerificationMeta('deathInsuredAmount');
+  @override
+  late final GeneratedColumn<double> deathInsuredAmount =
+      GeneratedColumn<double>(
+        'death_insured_amount',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _tpdInsuredAmountMeta = const VerificationMeta(
+    'tpdInsuredAmount',
+  );
+  @override
+  late final GeneratedColumn<double> tpdInsuredAmount = GeneratedColumn<double>(
+    'tpd_insured_amount',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _incomeProtectionBenefitMeta =
+      const VerificationMeta('incomeProtectionBenefit');
+  @override
+  late final GeneratedColumn<double> incomeProtectionBenefit =
+      GeneratedColumn<double>(
+        'income_protection_benefit',
+        aliasedName,
+        true,
+        type: DriftSqlType.double,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _incomeProtectionNotesMeta =
+      const VerificationMeta('incomeProtectionNotes');
+  @override
+  late final GeneratedColumn<String> incomeProtectionNotes =
+      GeneratedColumn<String>(
+        'income_protection_notes',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    accountId,
+    statementDate,
+    salaryAmount,
+    openingBalance,
+    paymentsIn,
+    employerSgIn,
+    salarySacrificeIn,
+    personalConcessionalIn,
+    personalNonConcessionalIn,
+    downsizerIn,
+    govCoContributionIn,
+    paymentsOut,
+    insurancePremiums,
+    fixedCosts,
+    netTax,
+    investmentEarnings,
+    withdrawalBenefit,
+    deathBenefit,
+    tpdBenefit,
+    deathInsuredAmount,
+    tpdInsuredAmount,
+    incomeProtectionBenefit,
+    incomeProtectionNotes,
+    notes,
+    createdAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'super_statements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SuperStatementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('account_id')) {
+      context.handle(
+        _accountIdMeta,
+        accountId.isAcceptableOrUnknown(data['account_id']!, _accountIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_accountIdMeta);
+    }
+    if (data.containsKey('statement_date')) {
+      context.handle(
+        _statementDateMeta,
+        statementDate.isAcceptableOrUnknown(
+          data['statement_date']!,
+          _statementDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_statementDateMeta);
+    }
+    if (data.containsKey('salary_amount')) {
+      context.handle(
+        _salaryAmountMeta,
+        salaryAmount.isAcceptableOrUnknown(
+          data['salary_amount']!,
+          _salaryAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('opening_balance')) {
+      context.handle(
+        _openingBalanceMeta,
+        openingBalance.isAcceptableOrUnknown(
+          data['opening_balance']!,
+          _openingBalanceMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payments_in')) {
+      context.handle(
+        _paymentsInMeta,
+        paymentsIn.isAcceptableOrUnknown(data['payments_in']!, _paymentsInMeta),
+      );
+    }
+    if (data.containsKey('employer_sg_in')) {
+      context.handle(
+        _employerSgInMeta,
+        employerSgIn.isAcceptableOrUnknown(
+          data['employer_sg_in']!,
+          _employerSgInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('salary_sacrifice_in')) {
+      context.handle(
+        _salarySacrificeInMeta,
+        salarySacrificeIn.isAcceptableOrUnknown(
+          data['salary_sacrifice_in']!,
+          _salarySacrificeInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('personal_concessional_in')) {
+      context.handle(
+        _personalConcessionalInMeta,
+        personalConcessionalIn.isAcceptableOrUnknown(
+          data['personal_concessional_in']!,
+          _personalConcessionalInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('personal_non_concessional_in')) {
+      context.handle(
+        _personalNonConcessionalInMeta,
+        personalNonConcessionalIn.isAcceptableOrUnknown(
+          data['personal_non_concessional_in']!,
+          _personalNonConcessionalInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('downsizer_in')) {
+      context.handle(
+        _downsizerInMeta,
+        downsizerIn.isAcceptableOrUnknown(
+          data['downsizer_in']!,
+          _downsizerInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('gov_co_contribution_in')) {
+      context.handle(
+        _govCoContributionInMeta,
+        govCoContributionIn.isAcceptableOrUnknown(
+          data['gov_co_contribution_in']!,
+          _govCoContributionInMeta,
+        ),
+      );
+    }
+    if (data.containsKey('payments_out')) {
+      context.handle(
+        _paymentsOutMeta,
+        paymentsOut.isAcceptableOrUnknown(
+          data['payments_out']!,
+          _paymentsOutMeta,
+        ),
+      );
+    }
+    if (data.containsKey('insurance_premiums')) {
+      context.handle(
+        _insurancePremiumsMeta,
+        insurancePremiums.isAcceptableOrUnknown(
+          data['insurance_premiums']!,
+          _insurancePremiumsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('fixed_costs')) {
+      context.handle(
+        _fixedCostsMeta,
+        fixedCosts.isAcceptableOrUnknown(data['fixed_costs']!, _fixedCostsMeta),
+      );
+    }
+    if (data.containsKey('net_tax')) {
+      context.handle(
+        _netTaxMeta,
+        netTax.isAcceptableOrUnknown(data['net_tax']!, _netTaxMeta),
+      );
+    }
+    if (data.containsKey('investment_earnings')) {
+      context.handle(
+        _investmentEarningsMeta,
+        investmentEarnings.isAcceptableOrUnknown(
+          data['investment_earnings']!,
+          _investmentEarningsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('withdrawal_benefit')) {
+      context.handle(
+        _withdrawalBenefitMeta,
+        withdrawalBenefit.isAcceptableOrUnknown(
+          data['withdrawal_benefit']!,
+          _withdrawalBenefitMeta,
+        ),
+      );
+    }
+    if (data.containsKey('death_benefit')) {
+      context.handle(
+        _deathBenefitMeta,
+        deathBenefit.isAcceptableOrUnknown(
+          data['death_benefit']!,
+          _deathBenefitMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tpd_benefit')) {
+      context.handle(
+        _tpdBenefitMeta,
+        tpdBenefit.isAcceptableOrUnknown(data['tpd_benefit']!, _tpdBenefitMeta),
+      );
+    }
+    if (data.containsKey('death_insured_amount')) {
+      context.handle(
+        _deathInsuredAmountMeta,
+        deathInsuredAmount.isAcceptableOrUnknown(
+          data['death_insured_amount']!,
+          _deathInsuredAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('tpd_insured_amount')) {
+      context.handle(
+        _tpdInsuredAmountMeta,
+        tpdInsuredAmount.isAcceptableOrUnknown(
+          data['tpd_insured_amount']!,
+          _tpdInsuredAmountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('income_protection_benefit')) {
+      context.handle(
+        _incomeProtectionBenefitMeta,
+        incomeProtectionBenefit.isAcceptableOrUnknown(
+          data['income_protection_benefit']!,
+          _incomeProtectionBenefitMeta,
+        ),
+      );
+    }
+    if (data.containsKey('income_protection_notes')) {
+      context.handle(
+        _incomeProtectionNotesMeta,
+        incomeProtectionNotes.isAcceptableOrUnknown(
+          data['income_protection_notes']!,
+          _incomeProtectionNotesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SuperStatementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SuperStatementRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      accountId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}account_id'],
+      )!,
+      statementDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}statement_date'],
+      )!,
+      salaryAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}salary_amount'],
+      ),
+      openingBalance: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}opening_balance'],
+      )!,
+      paymentsIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}payments_in'],
+      )!,
+      employerSgIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}employer_sg_in'],
+      ),
+      salarySacrificeIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}salary_sacrifice_in'],
+      ),
+      personalConcessionalIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}personal_concessional_in'],
+      ),
+      personalNonConcessionalIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}personal_non_concessional_in'],
+      ),
+      downsizerIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}downsizer_in'],
+      ),
+      govCoContributionIn: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}gov_co_contribution_in'],
+      ),
+      paymentsOut: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}payments_out'],
+      )!,
+      insurancePremiums: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}insurance_premiums'],
+      )!,
+      fixedCosts: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}fixed_costs'],
+      )!,
+      netTax: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}net_tax'],
+      )!,
+      investmentEarnings: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}investment_earnings'],
+      )!,
+      withdrawalBenefit: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}withdrawal_benefit'],
+      ),
+      deathBenefit: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}death_benefit'],
+      ),
+      tpdBenefit: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}tpd_benefit'],
+      ),
+      deathInsuredAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}death_insured_amount'],
+      ),
+      tpdInsuredAmount: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}tpd_insured_amount'],
+      ),
+      incomeProtectionBenefit: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}income_protection_benefit'],
+      ),
+      incomeProtectionNotes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}income_protection_notes'],
+      ),
+      notes: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}notes'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SuperStatementsTable createAlias(String alias) {
+    return $SuperStatementsTable(attachedDatabase, alias);
+  }
+}
+
+class SuperStatementRow extends DataClass
+    implements Insertable<SuperStatementRow> {
+  final int id;
+  final int accountId;
+  final DateTime statementDate;
+  final double? salaryAmount;
+  final double openingBalance;
+  final double paymentsIn;
+  final double? employerSgIn;
+  final double? salarySacrificeIn;
+  final double? personalConcessionalIn;
+  final double? personalNonConcessionalIn;
+  final double? downsizerIn;
+  final double? govCoContributionIn;
+  final double paymentsOut;
+  final double insurancePremiums;
+  final double fixedCosts;
+  final double netTax;
+  final double investmentEarnings;
+  final double? withdrawalBenefit;
+  final double? deathBenefit;
+  final double? tpdBenefit;
+  final double? deathInsuredAmount;
+  final double? tpdInsuredAmount;
+  final double? incomeProtectionBenefit;
+  final String? incomeProtectionNotes;
+  final String? notes;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  const SuperStatementRow({
+    required this.id,
+    required this.accountId,
+    required this.statementDate,
+    this.salaryAmount,
+    required this.openingBalance,
+    required this.paymentsIn,
+    this.employerSgIn,
+    this.salarySacrificeIn,
+    this.personalConcessionalIn,
+    this.personalNonConcessionalIn,
+    this.downsizerIn,
+    this.govCoContributionIn,
+    required this.paymentsOut,
+    required this.insurancePremiums,
+    required this.fixedCosts,
+    required this.netTax,
+    required this.investmentEarnings,
+    this.withdrawalBenefit,
+    this.deathBenefit,
+    this.tpdBenefit,
+    this.deathInsuredAmount,
+    this.tpdInsuredAmount,
+    this.incomeProtectionBenefit,
+    this.incomeProtectionNotes,
+    this.notes,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<int>(id);
+    map['account_id'] = Variable<int>(accountId);
+    map['statement_date'] = Variable<DateTime>(statementDate);
+    if (!nullToAbsent || salaryAmount != null) {
+      map['salary_amount'] = Variable<double>(salaryAmount);
+    }
+    map['opening_balance'] = Variable<double>(openingBalance);
+    map['payments_in'] = Variable<double>(paymentsIn);
+    if (!nullToAbsent || employerSgIn != null) {
+      map['employer_sg_in'] = Variable<double>(employerSgIn);
+    }
+    if (!nullToAbsent || salarySacrificeIn != null) {
+      map['salary_sacrifice_in'] = Variable<double>(salarySacrificeIn);
+    }
+    if (!nullToAbsent || personalConcessionalIn != null) {
+      map['personal_concessional_in'] = Variable<double>(
+        personalConcessionalIn,
+      );
+    }
+    if (!nullToAbsent || personalNonConcessionalIn != null) {
+      map['personal_non_concessional_in'] = Variable<double>(
+        personalNonConcessionalIn,
+      );
+    }
+    if (!nullToAbsent || downsizerIn != null) {
+      map['downsizer_in'] = Variable<double>(downsizerIn);
+    }
+    if (!nullToAbsent || govCoContributionIn != null) {
+      map['gov_co_contribution_in'] = Variable<double>(govCoContributionIn);
+    }
+    map['payments_out'] = Variable<double>(paymentsOut);
+    map['insurance_premiums'] = Variable<double>(insurancePremiums);
+    map['fixed_costs'] = Variable<double>(fixedCosts);
+    map['net_tax'] = Variable<double>(netTax);
+    map['investment_earnings'] = Variable<double>(investmentEarnings);
+    if (!nullToAbsent || withdrawalBenefit != null) {
+      map['withdrawal_benefit'] = Variable<double>(withdrawalBenefit);
+    }
+    if (!nullToAbsent || deathBenefit != null) {
+      map['death_benefit'] = Variable<double>(deathBenefit);
+    }
+    if (!nullToAbsent || tpdBenefit != null) {
+      map['tpd_benefit'] = Variable<double>(tpdBenefit);
+    }
+    if (!nullToAbsent || deathInsuredAmount != null) {
+      map['death_insured_amount'] = Variable<double>(deathInsuredAmount);
+    }
+    if (!nullToAbsent || tpdInsuredAmount != null) {
+      map['tpd_insured_amount'] = Variable<double>(tpdInsuredAmount);
+    }
+    if (!nullToAbsent || incomeProtectionBenefit != null) {
+      map['income_protection_benefit'] = Variable<double>(
+        incomeProtectionBenefit,
+      );
+    }
+    if (!nullToAbsent || incomeProtectionNotes != null) {
+      map['income_protection_notes'] = Variable<String>(incomeProtectionNotes);
+    }
+    if (!nullToAbsent || notes != null) {
+      map['notes'] = Variable<String>(notes);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SuperStatementsCompanion toCompanion(bool nullToAbsent) {
+    return SuperStatementsCompanion(
+      id: Value(id),
+      accountId: Value(accountId),
+      statementDate: Value(statementDate),
+      salaryAmount: salaryAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(salaryAmount),
+      openingBalance: Value(openingBalance),
+      paymentsIn: Value(paymentsIn),
+      employerSgIn: employerSgIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(employerSgIn),
+      salarySacrificeIn: salarySacrificeIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(salarySacrificeIn),
+      personalConcessionalIn: personalConcessionalIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(personalConcessionalIn),
+      personalNonConcessionalIn:
+          personalNonConcessionalIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(personalNonConcessionalIn),
+      downsizerIn: downsizerIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(downsizerIn),
+      govCoContributionIn: govCoContributionIn == null && nullToAbsent
+          ? const Value.absent()
+          : Value(govCoContributionIn),
+      paymentsOut: Value(paymentsOut),
+      insurancePremiums: Value(insurancePremiums),
+      fixedCosts: Value(fixedCosts),
+      netTax: Value(netTax),
+      investmentEarnings: Value(investmentEarnings),
+      withdrawalBenefit: withdrawalBenefit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(withdrawalBenefit),
+      deathBenefit: deathBenefit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deathBenefit),
+      tpdBenefit: tpdBenefit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tpdBenefit),
+      deathInsuredAmount: deathInsuredAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deathInsuredAmount),
+      tpdInsuredAmount: tpdInsuredAmount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(tpdInsuredAmount),
+      incomeProtectionBenefit: incomeProtectionBenefit == null && nullToAbsent
+          ? const Value.absent()
+          : Value(incomeProtectionBenefit),
+      incomeProtectionNotes: incomeProtectionNotes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(incomeProtectionNotes),
+      notes: notes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(notes),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SuperStatementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SuperStatementRow(
+      id: serializer.fromJson<int>(json['id']),
+      accountId: serializer.fromJson<int>(json['accountId']),
+      statementDate: serializer.fromJson<DateTime>(json['statementDate']),
+      salaryAmount: serializer.fromJson<double?>(json['salaryAmount']),
+      openingBalance: serializer.fromJson<double>(json['openingBalance']),
+      paymentsIn: serializer.fromJson<double>(json['paymentsIn']),
+      employerSgIn: serializer.fromJson<double?>(json['employerSgIn']),
+      salarySacrificeIn: serializer.fromJson<double?>(
+        json['salarySacrificeIn'],
+      ),
+      personalConcessionalIn: serializer.fromJson<double?>(
+        json['personalConcessionalIn'],
+      ),
+      personalNonConcessionalIn: serializer.fromJson<double?>(
+        json['personalNonConcessionalIn'],
+      ),
+      downsizerIn: serializer.fromJson<double?>(json['downsizerIn']),
+      govCoContributionIn: serializer.fromJson<double?>(
+        json['govCoContributionIn'],
+      ),
+      paymentsOut: serializer.fromJson<double>(json['paymentsOut']),
+      insurancePremiums: serializer.fromJson<double>(json['insurancePremiums']),
+      fixedCosts: serializer.fromJson<double>(json['fixedCosts']),
+      netTax: serializer.fromJson<double>(json['netTax']),
+      investmentEarnings: serializer.fromJson<double>(
+        json['investmentEarnings'],
+      ),
+      withdrawalBenefit: serializer.fromJson<double?>(
+        json['withdrawalBenefit'],
+      ),
+      deathBenefit: serializer.fromJson<double?>(json['deathBenefit']),
+      tpdBenefit: serializer.fromJson<double?>(json['tpdBenefit']),
+      deathInsuredAmount: serializer.fromJson<double?>(
+        json['deathInsuredAmount'],
+      ),
+      tpdInsuredAmount: serializer.fromJson<double?>(json['tpdInsuredAmount']),
+      incomeProtectionBenefit: serializer.fromJson<double?>(
+        json['incomeProtectionBenefit'],
+      ),
+      incomeProtectionNotes: serializer.fromJson<String?>(
+        json['incomeProtectionNotes'],
+      ),
+      notes: serializer.fromJson<String?>(json['notes']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<int>(id),
+      'accountId': serializer.toJson<int>(accountId),
+      'statementDate': serializer.toJson<DateTime>(statementDate),
+      'salaryAmount': serializer.toJson<double?>(salaryAmount),
+      'openingBalance': serializer.toJson<double>(openingBalance),
+      'paymentsIn': serializer.toJson<double>(paymentsIn),
+      'employerSgIn': serializer.toJson<double?>(employerSgIn),
+      'salarySacrificeIn': serializer.toJson<double?>(salarySacrificeIn),
+      'personalConcessionalIn': serializer.toJson<double?>(
+        personalConcessionalIn,
+      ),
+      'personalNonConcessionalIn': serializer.toJson<double?>(
+        personalNonConcessionalIn,
+      ),
+      'downsizerIn': serializer.toJson<double?>(downsizerIn),
+      'govCoContributionIn': serializer.toJson<double?>(govCoContributionIn),
+      'paymentsOut': serializer.toJson<double>(paymentsOut),
+      'insurancePremiums': serializer.toJson<double>(insurancePremiums),
+      'fixedCosts': serializer.toJson<double>(fixedCosts),
+      'netTax': serializer.toJson<double>(netTax),
+      'investmentEarnings': serializer.toJson<double>(investmentEarnings),
+      'withdrawalBenefit': serializer.toJson<double?>(withdrawalBenefit),
+      'deathBenefit': serializer.toJson<double?>(deathBenefit),
+      'tpdBenefit': serializer.toJson<double?>(tpdBenefit),
+      'deathInsuredAmount': serializer.toJson<double?>(deathInsuredAmount),
+      'tpdInsuredAmount': serializer.toJson<double?>(tpdInsuredAmount),
+      'incomeProtectionBenefit': serializer.toJson<double?>(
+        incomeProtectionBenefit,
+      ),
+      'incomeProtectionNotes': serializer.toJson<String?>(
+        incomeProtectionNotes,
+      ),
+      'notes': serializer.toJson<String?>(notes),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SuperStatementRow copyWith({
+    int? id,
+    int? accountId,
+    DateTime? statementDate,
+    Value<double?> salaryAmount = const Value.absent(),
+    double? openingBalance,
+    double? paymentsIn,
+    Value<double?> employerSgIn = const Value.absent(),
+    Value<double?> salarySacrificeIn = const Value.absent(),
+    Value<double?> personalConcessionalIn = const Value.absent(),
+    Value<double?> personalNonConcessionalIn = const Value.absent(),
+    Value<double?> downsizerIn = const Value.absent(),
+    Value<double?> govCoContributionIn = const Value.absent(),
+    double? paymentsOut,
+    double? insurancePremiums,
+    double? fixedCosts,
+    double? netTax,
+    double? investmentEarnings,
+    Value<double?> withdrawalBenefit = const Value.absent(),
+    Value<double?> deathBenefit = const Value.absent(),
+    Value<double?> tpdBenefit = const Value.absent(),
+    Value<double?> deathInsuredAmount = const Value.absent(),
+    Value<double?> tpdInsuredAmount = const Value.absent(),
+    Value<double?> incomeProtectionBenefit = const Value.absent(),
+    Value<String?> incomeProtectionNotes = const Value.absent(),
+    Value<String?> notes = const Value.absent(),
+    DateTime? createdAt,
+    DateTime? updatedAt,
+  }) => SuperStatementRow(
+    id: id ?? this.id,
+    accountId: accountId ?? this.accountId,
+    statementDate: statementDate ?? this.statementDate,
+    salaryAmount: salaryAmount.present ? salaryAmount.value : this.salaryAmount,
+    openingBalance: openingBalance ?? this.openingBalance,
+    paymentsIn: paymentsIn ?? this.paymentsIn,
+    employerSgIn: employerSgIn.present ? employerSgIn.value : this.employerSgIn,
+    salarySacrificeIn: salarySacrificeIn.present
+        ? salarySacrificeIn.value
+        : this.salarySacrificeIn,
+    personalConcessionalIn: personalConcessionalIn.present
+        ? personalConcessionalIn.value
+        : this.personalConcessionalIn,
+    personalNonConcessionalIn: personalNonConcessionalIn.present
+        ? personalNonConcessionalIn.value
+        : this.personalNonConcessionalIn,
+    downsizerIn: downsizerIn.present ? downsizerIn.value : this.downsizerIn,
+    govCoContributionIn: govCoContributionIn.present
+        ? govCoContributionIn.value
+        : this.govCoContributionIn,
+    paymentsOut: paymentsOut ?? this.paymentsOut,
+    insurancePremiums: insurancePremiums ?? this.insurancePremiums,
+    fixedCosts: fixedCosts ?? this.fixedCosts,
+    netTax: netTax ?? this.netTax,
+    investmentEarnings: investmentEarnings ?? this.investmentEarnings,
+    withdrawalBenefit: withdrawalBenefit.present
+        ? withdrawalBenefit.value
+        : this.withdrawalBenefit,
+    deathBenefit: deathBenefit.present ? deathBenefit.value : this.deathBenefit,
+    tpdBenefit: tpdBenefit.present ? tpdBenefit.value : this.tpdBenefit,
+    deathInsuredAmount: deathInsuredAmount.present
+        ? deathInsuredAmount.value
+        : this.deathInsuredAmount,
+    tpdInsuredAmount: tpdInsuredAmount.present
+        ? tpdInsuredAmount.value
+        : this.tpdInsuredAmount,
+    incomeProtectionBenefit: incomeProtectionBenefit.present
+        ? incomeProtectionBenefit.value
+        : this.incomeProtectionBenefit,
+    incomeProtectionNotes: incomeProtectionNotes.present
+        ? incomeProtectionNotes.value
+        : this.incomeProtectionNotes,
+    notes: notes.present ? notes.value : this.notes,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SuperStatementRow copyWithCompanion(SuperStatementsCompanion data) {
+    return SuperStatementRow(
+      id: data.id.present ? data.id.value : this.id,
+      accountId: data.accountId.present ? data.accountId.value : this.accountId,
+      statementDate: data.statementDate.present
+          ? data.statementDate.value
+          : this.statementDate,
+      salaryAmount: data.salaryAmount.present
+          ? data.salaryAmount.value
+          : this.salaryAmount,
+      openingBalance: data.openingBalance.present
+          ? data.openingBalance.value
+          : this.openingBalance,
+      paymentsIn: data.paymentsIn.present
+          ? data.paymentsIn.value
+          : this.paymentsIn,
+      employerSgIn: data.employerSgIn.present
+          ? data.employerSgIn.value
+          : this.employerSgIn,
+      salarySacrificeIn: data.salarySacrificeIn.present
+          ? data.salarySacrificeIn.value
+          : this.salarySacrificeIn,
+      personalConcessionalIn: data.personalConcessionalIn.present
+          ? data.personalConcessionalIn.value
+          : this.personalConcessionalIn,
+      personalNonConcessionalIn: data.personalNonConcessionalIn.present
+          ? data.personalNonConcessionalIn.value
+          : this.personalNonConcessionalIn,
+      downsizerIn: data.downsizerIn.present
+          ? data.downsizerIn.value
+          : this.downsizerIn,
+      govCoContributionIn: data.govCoContributionIn.present
+          ? data.govCoContributionIn.value
+          : this.govCoContributionIn,
+      paymentsOut: data.paymentsOut.present
+          ? data.paymentsOut.value
+          : this.paymentsOut,
+      insurancePremiums: data.insurancePremiums.present
+          ? data.insurancePremiums.value
+          : this.insurancePremiums,
+      fixedCosts: data.fixedCosts.present
+          ? data.fixedCosts.value
+          : this.fixedCosts,
+      netTax: data.netTax.present ? data.netTax.value : this.netTax,
+      investmentEarnings: data.investmentEarnings.present
+          ? data.investmentEarnings.value
+          : this.investmentEarnings,
+      withdrawalBenefit: data.withdrawalBenefit.present
+          ? data.withdrawalBenefit.value
+          : this.withdrawalBenefit,
+      deathBenefit: data.deathBenefit.present
+          ? data.deathBenefit.value
+          : this.deathBenefit,
+      tpdBenefit: data.tpdBenefit.present
+          ? data.tpdBenefit.value
+          : this.tpdBenefit,
+      deathInsuredAmount: data.deathInsuredAmount.present
+          ? data.deathInsuredAmount.value
+          : this.deathInsuredAmount,
+      tpdInsuredAmount: data.tpdInsuredAmount.present
+          ? data.tpdInsuredAmount.value
+          : this.tpdInsuredAmount,
+      incomeProtectionBenefit: data.incomeProtectionBenefit.present
+          ? data.incomeProtectionBenefit.value
+          : this.incomeProtectionBenefit,
+      incomeProtectionNotes: data.incomeProtectionNotes.present
+          ? data.incomeProtectionNotes.value
+          : this.incomeProtectionNotes,
+      notes: data.notes.present ? data.notes.value : this.notes,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperStatementRow(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('statementDate: $statementDate, ')
+          ..write('salaryAmount: $salaryAmount, ')
+          ..write('openingBalance: $openingBalance, ')
+          ..write('paymentsIn: $paymentsIn, ')
+          ..write('employerSgIn: $employerSgIn, ')
+          ..write('salarySacrificeIn: $salarySacrificeIn, ')
+          ..write('personalConcessionalIn: $personalConcessionalIn, ')
+          ..write('personalNonConcessionalIn: $personalNonConcessionalIn, ')
+          ..write('downsizerIn: $downsizerIn, ')
+          ..write('govCoContributionIn: $govCoContributionIn, ')
+          ..write('paymentsOut: $paymentsOut, ')
+          ..write('insurancePremiums: $insurancePremiums, ')
+          ..write('fixedCosts: $fixedCosts, ')
+          ..write('netTax: $netTax, ')
+          ..write('investmentEarnings: $investmentEarnings, ')
+          ..write('withdrawalBenefit: $withdrawalBenefit, ')
+          ..write('deathBenefit: $deathBenefit, ')
+          ..write('tpdBenefit: $tpdBenefit, ')
+          ..write('deathInsuredAmount: $deathInsuredAmount, ')
+          ..write('tpdInsuredAmount: $tpdInsuredAmount, ')
+          ..write('incomeProtectionBenefit: $incomeProtectionBenefit, ')
+          ..write('incomeProtectionNotes: $incomeProtectionNotes, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    accountId,
+    statementDate,
+    salaryAmount,
+    openingBalance,
+    paymentsIn,
+    employerSgIn,
+    salarySacrificeIn,
+    personalConcessionalIn,
+    personalNonConcessionalIn,
+    downsizerIn,
+    govCoContributionIn,
+    paymentsOut,
+    insurancePremiums,
+    fixedCosts,
+    netTax,
+    investmentEarnings,
+    withdrawalBenefit,
+    deathBenefit,
+    tpdBenefit,
+    deathInsuredAmount,
+    tpdInsuredAmount,
+    incomeProtectionBenefit,
+    incomeProtectionNotes,
+    notes,
+    createdAt,
+    updatedAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SuperStatementRow &&
+          other.id == this.id &&
+          other.accountId == this.accountId &&
+          other.statementDate == this.statementDate &&
+          other.salaryAmount == this.salaryAmount &&
+          other.openingBalance == this.openingBalance &&
+          other.paymentsIn == this.paymentsIn &&
+          other.employerSgIn == this.employerSgIn &&
+          other.salarySacrificeIn == this.salarySacrificeIn &&
+          other.personalConcessionalIn == this.personalConcessionalIn &&
+          other.personalNonConcessionalIn == this.personalNonConcessionalIn &&
+          other.downsizerIn == this.downsizerIn &&
+          other.govCoContributionIn == this.govCoContributionIn &&
+          other.paymentsOut == this.paymentsOut &&
+          other.insurancePremiums == this.insurancePremiums &&
+          other.fixedCosts == this.fixedCosts &&
+          other.netTax == this.netTax &&
+          other.investmentEarnings == this.investmentEarnings &&
+          other.withdrawalBenefit == this.withdrawalBenefit &&
+          other.deathBenefit == this.deathBenefit &&
+          other.tpdBenefit == this.tpdBenefit &&
+          other.deathInsuredAmount == this.deathInsuredAmount &&
+          other.tpdInsuredAmount == this.tpdInsuredAmount &&
+          other.incomeProtectionBenefit == this.incomeProtectionBenefit &&
+          other.incomeProtectionNotes == this.incomeProtectionNotes &&
+          other.notes == this.notes &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SuperStatementsCompanion extends UpdateCompanion<SuperStatementRow> {
+  final Value<int> id;
+  final Value<int> accountId;
+  final Value<DateTime> statementDate;
+  final Value<double?> salaryAmount;
+  final Value<double> openingBalance;
+  final Value<double> paymentsIn;
+  final Value<double?> employerSgIn;
+  final Value<double?> salarySacrificeIn;
+  final Value<double?> personalConcessionalIn;
+  final Value<double?> personalNonConcessionalIn;
+  final Value<double?> downsizerIn;
+  final Value<double?> govCoContributionIn;
+  final Value<double> paymentsOut;
+  final Value<double> insurancePremiums;
+  final Value<double> fixedCosts;
+  final Value<double> netTax;
+  final Value<double> investmentEarnings;
+  final Value<double?> withdrawalBenefit;
+  final Value<double?> deathBenefit;
+  final Value<double?> tpdBenefit;
+  final Value<double?> deathInsuredAmount;
+  final Value<double?> tpdInsuredAmount;
+  final Value<double?> incomeProtectionBenefit;
+  final Value<String?> incomeProtectionNotes;
+  final Value<String?> notes;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  const SuperStatementsCompanion({
+    this.id = const Value.absent(),
+    this.accountId = const Value.absent(),
+    this.statementDate = const Value.absent(),
+    this.salaryAmount = const Value.absent(),
+    this.openingBalance = const Value.absent(),
+    this.paymentsIn = const Value.absent(),
+    this.employerSgIn = const Value.absent(),
+    this.salarySacrificeIn = const Value.absent(),
+    this.personalConcessionalIn = const Value.absent(),
+    this.personalNonConcessionalIn = const Value.absent(),
+    this.downsizerIn = const Value.absent(),
+    this.govCoContributionIn = const Value.absent(),
+    this.paymentsOut = const Value.absent(),
+    this.insurancePremiums = const Value.absent(),
+    this.fixedCosts = const Value.absent(),
+    this.netTax = const Value.absent(),
+    this.investmentEarnings = const Value.absent(),
+    this.withdrawalBenefit = const Value.absent(),
+    this.deathBenefit = const Value.absent(),
+    this.tpdBenefit = const Value.absent(),
+    this.deathInsuredAmount = const Value.absent(),
+    this.tpdInsuredAmount = const Value.absent(),
+    this.incomeProtectionBenefit = const Value.absent(),
+    this.incomeProtectionNotes = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  });
+  SuperStatementsCompanion.insert({
+    this.id = const Value.absent(),
+    required int accountId,
+    required DateTime statementDate,
+    this.salaryAmount = const Value.absent(),
+    this.openingBalance = const Value.absent(),
+    this.paymentsIn = const Value.absent(),
+    this.employerSgIn = const Value.absent(),
+    this.salarySacrificeIn = const Value.absent(),
+    this.personalConcessionalIn = const Value.absent(),
+    this.personalNonConcessionalIn = const Value.absent(),
+    this.downsizerIn = const Value.absent(),
+    this.govCoContributionIn = const Value.absent(),
+    this.paymentsOut = const Value.absent(),
+    this.insurancePremiums = const Value.absent(),
+    this.fixedCosts = const Value.absent(),
+    this.netTax = const Value.absent(),
+    this.investmentEarnings = const Value.absent(),
+    this.withdrawalBenefit = const Value.absent(),
+    this.deathBenefit = const Value.absent(),
+    this.tpdBenefit = const Value.absent(),
+    this.deathInsuredAmount = const Value.absent(),
+    this.tpdInsuredAmount = const Value.absent(),
+    this.incomeProtectionBenefit = const Value.absent(),
+    this.incomeProtectionNotes = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+  }) : accountId = Value(accountId),
+       statementDate = Value(statementDate);
+  static Insertable<SuperStatementRow> custom({
+    Expression<int>? id,
+    Expression<int>? accountId,
+    Expression<DateTime>? statementDate,
+    Expression<double>? salaryAmount,
+    Expression<double>? openingBalance,
+    Expression<double>? paymentsIn,
+    Expression<double>? employerSgIn,
+    Expression<double>? salarySacrificeIn,
+    Expression<double>? personalConcessionalIn,
+    Expression<double>? personalNonConcessionalIn,
+    Expression<double>? downsizerIn,
+    Expression<double>? govCoContributionIn,
+    Expression<double>? paymentsOut,
+    Expression<double>? insurancePremiums,
+    Expression<double>? fixedCosts,
+    Expression<double>? netTax,
+    Expression<double>? investmentEarnings,
+    Expression<double>? withdrawalBenefit,
+    Expression<double>? deathBenefit,
+    Expression<double>? tpdBenefit,
+    Expression<double>? deathInsuredAmount,
+    Expression<double>? tpdInsuredAmount,
+    Expression<double>? incomeProtectionBenefit,
+    Expression<String>? incomeProtectionNotes,
+    Expression<String>? notes,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (accountId != null) 'account_id': accountId,
+      if (statementDate != null) 'statement_date': statementDate,
+      if (salaryAmount != null) 'salary_amount': salaryAmount,
+      if (openingBalance != null) 'opening_balance': openingBalance,
+      if (paymentsIn != null) 'payments_in': paymentsIn,
+      if (employerSgIn != null) 'employer_sg_in': employerSgIn,
+      if (salarySacrificeIn != null) 'salary_sacrifice_in': salarySacrificeIn,
+      if (personalConcessionalIn != null)
+        'personal_concessional_in': personalConcessionalIn,
+      if (personalNonConcessionalIn != null)
+        'personal_non_concessional_in': personalNonConcessionalIn,
+      if (downsizerIn != null) 'downsizer_in': downsizerIn,
+      if (govCoContributionIn != null)
+        'gov_co_contribution_in': govCoContributionIn,
+      if (paymentsOut != null) 'payments_out': paymentsOut,
+      if (insurancePremiums != null) 'insurance_premiums': insurancePremiums,
+      if (fixedCosts != null) 'fixed_costs': fixedCosts,
+      if (netTax != null) 'net_tax': netTax,
+      if (investmentEarnings != null) 'investment_earnings': investmentEarnings,
+      if (withdrawalBenefit != null) 'withdrawal_benefit': withdrawalBenefit,
+      if (deathBenefit != null) 'death_benefit': deathBenefit,
+      if (tpdBenefit != null) 'tpd_benefit': tpdBenefit,
+      if (deathInsuredAmount != null)
+        'death_insured_amount': deathInsuredAmount,
+      if (tpdInsuredAmount != null) 'tpd_insured_amount': tpdInsuredAmount,
+      if (incomeProtectionBenefit != null)
+        'income_protection_benefit': incomeProtectionBenefit,
+      if (incomeProtectionNotes != null)
+        'income_protection_notes': incomeProtectionNotes,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+    });
+  }
+
+  SuperStatementsCompanion copyWith({
+    Value<int>? id,
+    Value<int>? accountId,
+    Value<DateTime>? statementDate,
+    Value<double?>? salaryAmount,
+    Value<double>? openingBalance,
+    Value<double>? paymentsIn,
+    Value<double?>? employerSgIn,
+    Value<double?>? salarySacrificeIn,
+    Value<double?>? personalConcessionalIn,
+    Value<double?>? personalNonConcessionalIn,
+    Value<double?>? downsizerIn,
+    Value<double?>? govCoContributionIn,
+    Value<double>? paymentsOut,
+    Value<double>? insurancePremiums,
+    Value<double>? fixedCosts,
+    Value<double>? netTax,
+    Value<double>? investmentEarnings,
+    Value<double?>? withdrawalBenefit,
+    Value<double?>? deathBenefit,
+    Value<double?>? tpdBenefit,
+    Value<double?>? deathInsuredAmount,
+    Value<double?>? tpdInsuredAmount,
+    Value<double?>? incomeProtectionBenefit,
+    Value<String?>? incomeProtectionNotes,
+    Value<String?>? notes,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+  }) {
+    return SuperStatementsCompanion(
+      id: id ?? this.id,
+      accountId: accountId ?? this.accountId,
+      statementDate: statementDate ?? this.statementDate,
+      salaryAmount: salaryAmount ?? this.salaryAmount,
+      openingBalance: openingBalance ?? this.openingBalance,
+      paymentsIn: paymentsIn ?? this.paymentsIn,
+      employerSgIn: employerSgIn ?? this.employerSgIn,
+      salarySacrificeIn: salarySacrificeIn ?? this.salarySacrificeIn,
+      personalConcessionalIn:
+          personalConcessionalIn ?? this.personalConcessionalIn,
+      personalNonConcessionalIn:
+          personalNonConcessionalIn ?? this.personalNonConcessionalIn,
+      downsizerIn: downsizerIn ?? this.downsizerIn,
+      govCoContributionIn: govCoContributionIn ?? this.govCoContributionIn,
+      paymentsOut: paymentsOut ?? this.paymentsOut,
+      insurancePremiums: insurancePremiums ?? this.insurancePremiums,
+      fixedCosts: fixedCosts ?? this.fixedCosts,
+      netTax: netTax ?? this.netTax,
+      investmentEarnings: investmentEarnings ?? this.investmentEarnings,
+      withdrawalBenefit: withdrawalBenefit ?? this.withdrawalBenefit,
+      deathBenefit: deathBenefit ?? this.deathBenefit,
+      tpdBenefit: tpdBenefit ?? this.tpdBenefit,
+      deathInsuredAmount: deathInsuredAmount ?? this.deathInsuredAmount,
+      tpdInsuredAmount: tpdInsuredAmount ?? this.tpdInsuredAmount,
+      incomeProtectionBenefit:
+          incomeProtectionBenefit ?? this.incomeProtectionBenefit,
+      incomeProtectionNotes:
+          incomeProtectionNotes ?? this.incomeProtectionNotes,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (accountId.present) {
+      map['account_id'] = Variable<int>(accountId.value);
+    }
+    if (statementDate.present) {
+      map['statement_date'] = Variable<DateTime>(statementDate.value);
+    }
+    if (salaryAmount.present) {
+      map['salary_amount'] = Variable<double>(salaryAmount.value);
+    }
+    if (openingBalance.present) {
+      map['opening_balance'] = Variable<double>(openingBalance.value);
+    }
+    if (paymentsIn.present) {
+      map['payments_in'] = Variable<double>(paymentsIn.value);
+    }
+    if (employerSgIn.present) {
+      map['employer_sg_in'] = Variable<double>(employerSgIn.value);
+    }
+    if (salarySacrificeIn.present) {
+      map['salary_sacrifice_in'] = Variable<double>(salarySacrificeIn.value);
+    }
+    if (personalConcessionalIn.present) {
+      map['personal_concessional_in'] = Variable<double>(
+        personalConcessionalIn.value,
+      );
+    }
+    if (personalNonConcessionalIn.present) {
+      map['personal_non_concessional_in'] = Variable<double>(
+        personalNonConcessionalIn.value,
+      );
+    }
+    if (downsizerIn.present) {
+      map['downsizer_in'] = Variable<double>(downsizerIn.value);
+    }
+    if (govCoContributionIn.present) {
+      map['gov_co_contribution_in'] = Variable<double>(
+        govCoContributionIn.value,
+      );
+    }
+    if (paymentsOut.present) {
+      map['payments_out'] = Variable<double>(paymentsOut.value);
+    }
+    if (insurancePremiums.present) {
+      map['insurance_premiums'] = Variable<double>(insurancePremiums.value);
+    }
+    if (fixedCosts.present) {
+      map['fixed_costs'] = Variable<double>(fixedCosts.value);
+    }
+    if (netTax.present) {
+      map['net_tax'] = Variable<double>(netTax.value);
+    }
+    if (investmentEarnings.present) {
+      map['investment_earnings'] = Variable<double>(investmentEarnings.value);
+    }
+    if (withdrawalBenefit.present) {
+      map['withdrawal_benefit'] = Variable<double>(withdrawalBenefit.value);
+    }
+    if (deathBenefit.present) {
+      map['death_benefit'] = Variable<double>(deathBenefit.value);
+    }
+    if (tpdBenefit.present) {
+      map['tpd_benefit'] = Variable<double>(tpdBenefit.value);
+    }
+    if (deathInsuredAmount.present) {
+      map['death_insured_amount'] = Variable<double>(deathInsuredAmount.value);
+    }
+    if (tpdInsuredAmount.present) {
+      map['tpd_insured_amount'] = Variable<double>(tpdInsuredAmount.value);
+    }
+    if (incomeProtectionBenefit.present) {
+      map['income_protection_benefit'] = Variable<double>(
+        incomeProtectionBenefit.value,
+      );
+    }
+    if (incomeProtectionNotes.present) {
+      map['income_protection_notes'] = Variable<String>(
+        incomeProtectionNotes.value,
+      );
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SuperStatementsCompanion(')
+          ..write('id: $id, ')
+          ..write('accountId: $accountId, ')
+          ..write('statementDate: $statementDate, ')
+          ..write('salaryAmount: $salaryAmount, ')
+          ..write('openingBalance: $openingBalance, ')
+          ..write('paymentsIn: $paymentsIn, ')
+          ..write('employerSgIn: $employerSgIn, ')
+          ..write('salarySacrificeIn: $salarySacrificeIn, ')
+          ..write('personalConcessionalIn: $personalConcessionalIn, ')
+          ..write('personalNonConcessionalIn: $personalNonConcessionalIn, ')
+          ..write('downsizerIn: $downsizerIn, ')
+          ..write('govCoContributionIn: $govCoContributionIn, ')
+          ..write('paymentsOut: $paymentsOut, ')
+          ..write('insurancePremiums: $insurancePremiums, ')
+          ..write('fixedCosts: $fixedCosts, ')
+          ..write('netTax: $netTax, ')
+          ..write('investmentEarnings: $investmentEarnings, ')
+          ..write('withdrawalBenefit: $withdrawalBenefit, ')
+          ..write('deathBenefit: $deathBenefit, ')
+          ..write('tpdBenefit: $tpdBenefit, ')
+          ..write('deathInsuredAmount: $deathInsuredAmount, ')
+          ..write('tpdInsuredAmount: $tpdInsuredAmount, ')
+          ..write('incomeProtectionBenefit: $incomeProtectionBenefit, ')
+          ..write('incomeProtectionNotes: $incomeProtectionNotes, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -13169,10 +16936,23 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $ElectricityBillPeriodsTable electricityBillPeriods =
       $ElectricityBillPeriodsTable(this);
+  late final $SuperAccountsTable superAccounts = $SuperAccountsTable(this);
+  late final $SuperInvestmentAllocationsTable superInvestmentAllocations =
+      $SuperInvestmentAllocationsTable(this);
+  late final $SuperDeathNominationsTable superDeathNominations =
+      $SuperDeathNominationsTable(this);
+  late final $SuperNominationBeneficiariesTable superNominationBeneficiaries =
+      $SuperNominationBeneficiariesTable(this);
+  late final $SuperStatementsTable superStatements = $SuperStatementsTable(
+    this,
+  );
   late final IncomeExpenseDao incomeExpenseDao = IncomeExpenseDao(
     this as AppDatabase,
   );
   late final ElectricityDao electricityDao = ElectricityDao(
+    this as AppDatabase,
+  );
+  late final SuperannuationDao superannuationDao = SuperannuationDao(
     this as AppDatabase,
   );
   @override
@@ -13202,6 +16982,11 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     transactions,
     electricityBills,
     electricityBillPeriods,
+    superAccounts,
+    superInvestmentAllocations,
+    superDeathNominations,
+    superNominationBeneficiaries,
+    superStatements,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -13350,6 +17135,45 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       result: [
         TableUpdate('electricity_bill_periods', kind: UpdateKind.delete),
       ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'members',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('super_accounts', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'super_accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('super_investment_allocations', kind: UpdateKind.delete),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'super_accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('super_death_nominations', kind: UpdateKind.delete)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'super_death_nominations',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [
+        TableUpdate('super_nomination_beneficiaries', kind: UpdateKind.delete),
+      ],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'super_accounts',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('super_statements', kind: UpdateKind.delete)],
     ),
   ]);
 }
@@ -13755,6 +17579,24 @@ final class $$MembersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SuperAccountsTable, List<SuperAccountRow>>
+  _superAccountsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.superAccounts,
+    aliasName: 'members__id__super_accounts__member_id',
+  );
+
+  $$SuperAccountsTableProcessedTableManager get superAccountsRefs {
+    final manager = $$SuperAccountsTableTableManager(
+      $_db,
+      $_db.superAccounts,
+    ).filter((f) => f.memberId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_superAccountsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$MembersTableFilterComposer
@@ -13835,6 +17677,31 @@ class $$MembersTableFilterComposer
           }) => $$LongevityAssessmentsTableFilterComposer(
             $db: $db,
             $table: $db.longevityAssessments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> superAccountsRefs(
+    Expression<bool> Function($$SuperAccountsTableFilterComposer f) f,
+  ) {
+    final $$SuperAccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.memberId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.superAccounts,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -13988,6 +17855,31 @@ class $$MembersTableAnnotationComposer
         );
     return f(composer);
   }
+
+  Expression<T> superAccountsRefs<T extends Object>(
+    Expression<T> Function($$SuperAccountsTableAnnotationComposer a) f,
+  ) {
+    final $$SuperAccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.memberId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$MembersTableTableManager
@@ -14006,6 +17898,7 @@ class $$MembersTableTableManager
           PrefetchHooks Function({
             bool householdId,
             bool longevityAssessmentsRefs,
+            bool superAccountsRefs,
           })
         > {
   $$MembersTableTableManager(_$AppDatabase db, $MembersTable table)
@@ -14064,11 +17957,16 @@ class $$MembersTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({householdId = false, longevityAssessmentsRefs = false}) {
+              ({
+                householdId = false,
+                longevityAssessmentsRefs = false,
+                superAccountsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (longevityAssessmentsRefs) db.longevityAssessments,
+                    if (superAccountsRefs) db.superAccounts,
                   ],
                   addJoins:
                       <
@@ -14122,6 +18020,26 @@ class $$MembersTableTableManager
                           referencedColumn: 'member_id',
                           typedResults: items,
                         ),
+                      if (superAccountsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MemberRow,
+                          $MembersTable,
+                          SuperAccountRow,
+                          $SuperAccountsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MembersTableReferences
+                              ._superAccountsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MembersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).superAccountsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'member_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -14142,7 +18060,11 @@ typedef $$MembersTableProcessedTableManager =
       $$MembersTableUpdateCompanionBuilder,
       (MemberRow, $$MembersTableReferences),
       MemberRow,
-      PrefetchHooks Function({bool householdId, bool longevityAssessmentsRefs})
+      PrefetchHooks Function({
+        bool householdId,
+        bool longevityAssessmentsRefs,
+        bool superAccountsRefs,
+      })
     >;
 typedef $$RegulatoryRateTablesTableCreateCompanionBuilder =
     RegulatoryRateTablesCompanion Function({
@@ -25052,6 +28974,2824 @@ typedef $$ElectricityBillPeriodsTableProcessedTableManager =
       ElectricityBillPeriodRow,
       PrefetchHooks Function({bool billId})
     >;
+typedef $$SuperAccountsTableCreateCompanionBuilder =
+    SuperAccountsCompanion Function({
+      Value<int> id,
+      Value<int?> memberId,
+      required String fundName,
+      required String accountName,
+      Value<String?> accountNumber,
+      Value<String> phase,
+      Value<double?> taxFreeComponent,
+      Value<double?> taxableComponent,
+      Value<bool> isActive,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+typedef $$SuperAccountsTableUpdateCompanionBuilder =
+    SuperAccountsCompanion Function({
+      Value<int> id,
+      Value<int?> memberId,
+      Value<String> fundName,
+      Value<String> accountName,
+      Value<String?> accountNumber,
+      Value<String> phase,
+      Value<double?> taxFreeComponent,
+      Value<double?> taxableComponent,
+      Value<bool> isActive,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$SuperAccountsTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $SuperAccountsTable, SuperAccountRow> {
+  $$SuperAccountsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $MembersTable _memberIdTable(_$AppDatabase db) =>
+      db.members.createAlias('super_accounts__member_id__members__id');
+
+  $$MembersTableProcessedTableManager? get memberId {
+    final $_column = $_itemColumn<int>('member_id');
+    if ($_column == null) return null;
+    final manager = $$MembersTableTableManager(
+      $_db,
+      $_db.members,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_memberIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SuperInvestmentAllocationsTable,
+    List<SuperInvestmentAllocationRow>
+  >
+  _superInvestmentAllocationsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.superInvestmentAllocations,
+        aliasName:
+            'super_accounts__id__super_investment_allocations__account_id',
+      );
+
+  $$SuperInvestmentAllocationsTableProcessedTableManager
+  get superInvestmentAllocationsRefs {
+    final manager = $$SuperInvestmentAllocationsTableTableManager(
+      $_db,
+      $_db.superInvestmentAllocations,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _superInvestmentAllocationsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SuperDeathNominationsTable,
+    List<SuperDeathNominationRow>
+  >
+  _superDeathNominationsRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.superDeathNominations,
+        aliasName: 'super_accounts__id__super_death_nominations__account_id',
+      );
+
+  $$SuperDeathNominationsTableProcessedTableManager
+  get superDeathNominationsRefs {
+    final manager = $$SuperDeathNominationsTableTableManager(
+      $_db,
+      $_db.superDeathNominations,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _superDeathNominationsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$SuperStatementsTable, List<SuperStatementRow>>
+  _superStatementsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.superStatements,
+    aliasName: 'super_accounts__id__super_statements__account_id',
+  );
+
+  $$SuperStatementsTableProcessedTableManager get superStatementsRefs {
+    final manager = $$SuperStatementsTableTableManager(
+      $_db,
+      $_db.superStatements,
+    ).filter((f) => f.accountId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _superStatementsRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$SuperAccountsTableFilterComposer
+    extends Composer<_$AppDatabase, $SuperAccountsTable> {
+  $$SuperAccountsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fundName => $composableBuilder(
+    column: $table.fundName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get phase => $composableBuilder(
+    column: $table.phase,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get taxFreeComponent => $composableBuilder(
+    column: $table.taxFreeComponent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get taxableComponent => $composableBuilder(
+    column: $table.taxableComponent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MembersTableFilterComposer get memberId {
+    final $$MembersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableFilterComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> superInvestmentAllocationsRefs(
+    Expression<bool> Function($$SuperInvestmentAllocationsTableFilterComposer f)
+    f,
+  ) {
+    final $$SuperInvestmentAllocationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superInvestmentAllocations,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperInvestmentAllocationsTableFilterComposer(
+                $db: $db,
+                $table: $db.superInvestmentAllocations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> superDeathNominationsRefs(
+    Expression<bool> Function($$SuperDeathNominationsTableFilterComposer f) f,
+  ) {
+    final $$SuperDeathNominationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superDeathNominations,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperDeathNominationsTableFilterComposer(
+                $db: $db,
+                $table: $db.superDeathNominations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<bool> superStatementsRefs(
+    Expression<bool> Function($$SuperStatementsTableFilterComposer f) f,
+  ) {
+    final $$SuperStatementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.superStatements,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperStatementsTableFilterComposer(
+            $db: $db,
+            $table: $db.superStatements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SuperAccountsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SuperAccountsTable> {
+  $$SuperAccountsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fundName => $composableBuilder(
+    column: $table.fundName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get phase => $composableBuilder(
+    column: $table.phase,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get taxFreeComponent => $composableBuilder(
+    column: $table.taxFreeComponent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get taxableComponent => $composableBuilder(
+    column: $table.taxableComponent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isActive => $composableBuilder(
+    column: $table.isActive,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MembersTableOrderingComposer get memberId {
+    final $$MembersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableOrderingComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperAccountsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SuperAccountsTable> {
+  $$SuperAccountsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get fundName =>
+      $composableBuilder(column: $table.fundName, builder: (column) => column);
+
+  GeneratedColumn<String> get accountName => $composableBuilder(
+    column: $table.accountName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get accountNumber => $composableBuilder(
+    column: $table.accountNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get phase =>
+      $composableBuilder(column: $table.phase, builder: (column) => column);
+
+  GeneratedColumn<double> get taxFreeComponent => $composableBuilder(
+    column: $table.taxFreeComponent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get taxableComponent => $composableBuilder(
+    column: $table.taxableComponent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isActive =>
+      $composableBuilder(column: $table.isActive, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$MembersTableAnnotationComposer get memberId {
+    final $$MembersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.memberId,
+      referencedTable: $db.members,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MembersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.members,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> superInvestmentAllocationsRefs<T extends Object>(
+    Expression<T> Function(
+      $$SuperInvestmentAllocationsTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$SuperInvestmentAllocationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superInvestmentAllocations,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperInvestmentAllocationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.superInvestmentAllocations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> superDeathNominationsRefs<T extends Object>(
+    Expression<T> Function($$SuperDeathNominationsTableAnnotationComposer a) f,
+  ) {
+    final $$SuperDeathNominationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superDeathNominations,
+          getReferencedColumn: (t) => t.accountId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperDeathNominationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.superDeathNominations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+
+  Expression<T> superStatementsRefs<T extends Object>(
+    Expression<T> Function($$SuperStatementsTableAnnotationComposer a) f,
+  ) {
+    final $$SuperStatementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.superStatements,
+      getReferencedColumn: (t) => t.accountId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperStatementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.superStatements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SuperAccountsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SuperAccountsTable,
+          SuperAccountRow,
+          $$SuperAccountsTableFilterComposer,
+          $$SuperAccountsTableOrderingComposer,
+          $$SuperAccountsTableAnnotationComposer,
+          $$SuperAccountsTableCreateCompanionBuilder,
+          $$SuperAccountsTableUpdateCompanionBuilder,
+          (SuperAccountRow, $$SuperAccountsTableReferences),
+          SuperAccountRow,
+          PrefetchHooks Function({
+            bool memberId,
+            bool superInvestmentAllocationsRefs,
+            bool superDeathNominationsRefs,
+            bool superStatementsRefs,
+          })
+        > {
+  $$SuperAccountsTableTableManager(_$AppDatabase db, $SuperAccountsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SuperAccountsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SuperAccountsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SuperAccountsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                Value<String> fundName = const Value.absent(),
+                Value<String> accountName = const Value.absent(),
+                Value<String?> accountNumber = const Value.absent(),
+                Value<String> phase = const Value.absent(),
+                Value<double?> taxFreeComponent = const Value.absent(),
+                Value<double?> taxableComponent = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperAccountsCompanion(
+                id: id,
+                memberId: memberId,
+                fundName: fundName,
+                accountName: accountName,
+                accountNumber: accountNumber,
+                phase: phase,
+                taxFreeComponent: taxFreeComponent,
+                taxableComponent: taxableComponent,
+                isActive: isActive,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int?> memberId = const Value.absent(),
+                required String fundName,
+                required String accountName,
+                Value<String?> accountNumber = const Value.absent(),
+                Value<String> phase = const Value.absent(),
+                Value<double?> taxFreeComponent = const Value.absent(),
+                Value<double?> taxableComponent = const Value.absent(),
+                Value<bool> isActive = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperAccountsCompanion.insert(
+                id: id,
+                memberId: memberId,
+                fundName: fundName,
+                accountName: accountName,
+                accountNumber: accountNumber,
+                phase: phase,
+                taxFreeComponent: taxFreeComponent,
+                taxableComponent: taxableComponent,
+                isActive: isActive,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SuperAccountsTable, SuperAccountRow>(table),
+                  $$SuperAccountsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                memberId = false,
+                superInvestmentAllocationsRefs = false,
+                superDeathNominationsRefs = false,
+                superStatementsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (superInvestmentAllocationsRefs)
+                      db.superInvestmentAllocations,
+                    if (superDeathNominationsRefs) db.superDeathNominations,
+                    if (superStatementsRefs) db.superStatements,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (memberId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.memberId,
+                            referencedTable: $$SuperAccountsTableReferences
+                                ._memberIdTable(db),
+                            referencedColumn: $$SuperAccountsTableReferences
+                                ._memberIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (superInvestmentAllocationsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SuperAccountRow,
+                          $SuperAccountsTable,
+                          SuperInvestmentAllocationRow,
+                          $SuperInvestmentAllocationsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$SuperAccountsTableReferences
+                              ._superInvestmentAllocationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SuperAccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).superInvestmentAllocationsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'account_id',
+                          typedResults: items,
+                        ),
+                      if (superDeathNominationsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SuperAccountRow,
+                          $SuperAccountsTable,
+                          SuperDeathNominationRow,
+                          $SuperDeathNominationsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$SuperAccountsTableReferences
+                              ._superDeathNominationsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SuperAccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).superDeathNominationsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'account_id',
+                          typedResults: items,
+                        ),
+                      if (superStatementsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SuperAccountRow,
+                          $SuperAccountsTable,
+                          SuperStatementRow,
+                          $SuperStatementsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$SuperAccountsTableReferences
+                              ._superStatementsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SuperAccountsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).superStatementsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'account_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SuperAccountsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SuperAccountsTable,
+      SuperAccountRow,
+      $$SuperAccountsTableFilterComposer,
+      $$SuperAccountsTableOrderingComposer,
+      $$SuperAccountsTableAnnotationComposer,
+      $$SuperAccountsTableCreateCompanionBuilder,
+      $$SuperAccountsTableUpdateCompanionBuilder,
+      (SuperAccountRow, $$SuperAccountsTableReferences),
+      SuperAccountRow,
+      PrefetchHooks Function({
+        bool memberId,
+        bool superInvestmentAllocationsRefs,
+        bool superDeathNominationsRefs,
+        bool superStatementsRefs,
+      })
+    >;
+typedef $$SuperInvestmentAllocationsTableCreateCompanionBuilder =
+    SuperInvestmentAllocationsCompanion Function({
+      Value<int> id,
+      required int accountId,
+      required DateTime effectiveDate,
+      required String categoryName,
+      required double allocationPct,
+      Value<String?> notes,
+    });
+typedef $$SuperInvestmentAllocationsTableUpdateCompanionBuilder =
+    SuperInvestmentAllocationsCompanion Function({
+      Value<int> id,
+      Value<int> accountId,
+      Value<DateTime> effectiveDate,
+      Value<String> categoryName,
+      Value<double> allocationPct,
+      Value<String?> notes,
+    });
+
+final class $$SuperInvestmentAllocationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $SuperInvestmentAllocationsTable,
+          SuperInvestmentAllocationRow
+        > {
+  $$SuperInvestmentAllocationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SuperAccountsTable _accountIdTable(_$AppDatabase db) =>
+      db.superAccounts.createAlias(
+        'super_investment_allocations__account_id__super_accounts__id',
+      );
+
+  $$SuperAccountsTableProcessedTableManager get accountId {
+    final $_column = $_itemColumn<int>('account_id')!;
+
+    final manager = $$SuperAccountsTableTableManager(
+      $_db,
+      $_db.superAccounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SuperInvestmentAllocationsTableFilterComposer
+    extends Composer<_$AppDatabase, $SuperInvestmentAllocationsTable> {
+  $$SuperInvestmentAllocationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SuperAccountsTableFilterComposer get accountId {
+    final $$SuperAccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperInvestmentAllocationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SuperInvestmentAllocationsTable> {
+  $$SuperInvestmentAllocationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SuperAccountsTableOrderingComposer get accountId {
+    final $$SuperAccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperInvestmentAllocationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SuperInvestmentAllocationsTable> {
+  $$SuperInvestmentAllocationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get categoryName => $composableBuilder(
+    column: $table.categoryName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  $$SuperAccountsTableAnnotationComposer get accountId {
+    final $$SuperAccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperInvestmentAllocationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SuperInvestmentAllocationsTable,
+          SuperInvestmentAllocationRow,
+          $$SuperInvestmentAllocationsTableFilterComposer,
+          $$SuperInvestmentAllocationsTableOrderingComposer,
+          $$SuperInvestmentAllocationsTableAnnotationComposer,
+          $$SuperInvestmentAllocationsTableCreateCompanionBuilder,
+          $$SuperInvestmentAllocationsTableUpdateCompanionBuilder,
+          (
+            SuperInvestmentAllocationRow,
+            $$SuperInvestmentAllocationsTableReferences,
+          ),
+          SuperInvestmentAllocationRow,
+          PrefetchHooks Function({bool accountId})
+        > {
+  $$SuperInvestmentAllocationsTableTableManager(
+    _$AppDatabase db,
+    $SuperInvestmentAllocationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SuperInvestmentAllocationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SuperInvestmentAllocationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SuperInvestmentAllocationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> accountId = const Value.absent(),
+                Value<DateTime> effectiveDate = const Value.absent(),
+                Value<String> categoryName = const Value.absent(),
+                Value<double> allocationPct = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+              }) => SuperInvestmentAllocationsCompanion(
+                id: id,
+                accountId: accountId,
+                effectiveDate: effectiveDate,
+                categoryName: categoryName,
+                allocationPct: allocationPct,
+                notes: notes,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int accountId,
+                required DateTime effectiveDate,
+                required String categoryName,
+                required double allocationPct,
+                Value<String?> notes = const Value.absent(),
+              }) => SuperInvestmentAllocationsCompanion.insert(
+                id: id,
+                accountId: accountId,
+                effectiveDate: effectiveDate,
+                categoryName: categoryName,
+                allocationPct: allocationPct,
+                notes: notes,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SuperInvestmentAllocationsTable,
+                    SuperInvestmentAllocationRow
+                  >(table),
+                  $$SuperInvestmentAllocationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({accountId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (accountId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.accountId,
+                        referencedTable:
+                            $$SuperInvestmentAllocationsTableReferences
+                                ._accountIdTable(db),
+                        referencedColumn:
+                            $$SuperInvestmentAllocationsTableReferences
+                                ._accountIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SuperInvestmentAllocationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SuperInvestmentAllocationsTable,
+      SuperInvestmentAllocationRow,
+      $$SuperInvestmentAllocationsTableFilterComposer,
+      $$SuperInvestmentAllocationsTableOrderingComposer,
+      $$SuperInvestmentAllocationsTableAnnotationComposer,
+      $$SuperInvestmentAllocationsTableCreateCompanionBuilder,
+      $$SuperInvestmentAllocationsTableUpdateCompanionBuilder,
+      (
+        SuperInvestmentAllocationRow,
+        $$SuperInvestmentAllocationsTableReferences,
+      ),
+      SuperInvestmentAllocationRow,
+      PrefetchHooks Function({bool accountId})
+    >;
+typedef $$SuperDeathNominationsTableCreateCompanionBuilder =
+    SuperDeathNominationsCompanion Function({
+      Value<int> id,
+      required int accountId,
+      required String nominationType,
+      Value<DateTime?> effectiveDate,
+      Value<DateTime?> expiryDate,
+      Value<bool> isCurrent,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+typedef $$SuperDeathNominationsTableUpdateCompanionBuilder =
+    SuperDeathNominationsCompanion Function({
+      Value<int> id,
+      Value<int> accountId,
+      Value<String> nominationType,
+      Value<DateTime?> effectiveDate,
+      Value<DateTime?> expiryDate,
+      Value<bool> isCurrent,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$SuperDeathNominationsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $SuperDeathNominationsTable,
+          SuperDeathNominationRow
+        > {
+  $$SuperDeathNominationsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SuperAccountsTable _accountIdTable(_$AppDatabase db) => db
+      .superAccounts
+      .createAlias('super_death_nominations__account_id__super_accounts__id');
+
+  $$SuperAccountsTableProcessedTableManager get accountId {
+    final $_column = $_itemColumn<int>('account_id')!;
+
+    final manager = $$SuperAccountsTableTableManager(
+      $_db,
+      $_db.superAccounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<
+    $SuperNominationBeneficiariesTable,
+    List<SuperNominationBeneficiaryRow>
+  >
+  _superNominationBeneficiariesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.superNominationBeneficiaries,
+        aliasName: 'super_death_nominations__id__super_nomination_beneficiaries__nomination_id',
+      );
+
+  $$SuperNominationBeneficiariesTableProcessedTableManager
+  get superNominationBeneficiariesRefs {
+    final manager = $$SuperNominationBeneficiariesTableTableManager(
+      $_db,
+      $_db.superNominationBeneficiaries,
+    ).filter((f) => f.nominationId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _superNominationBeneficiariesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$SuperDeathNominationsTableFilterComposer
+    extends Composer<_$AppDatabase, $SuperDeathNominationsTable> {
+  $$SuperDeathNominationsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nominationType => $composableBuilder(
+    column: $table.nominationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SuperAccountsTableFilterComposer get accountId {
+    final $$SuperAccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> superNominationBeneficiariesRefs(
+    Expression<bool> Function(
+      $$SuperNominationBeneficiariesTableFilterComposer f,
+    )
+    f,
+  ) {
+    final $$SuperNominationBeneficiariesTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superNominationBeneficiaries,
+          getReferencedColumn: (t) => t.nominationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperNominationBeneficiariesTableFilterComposer(
+                $db: $db,
+                $table: $db.superNominationBeneficiaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$SuperDeathNominationsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SuperDeathNominationsTable> {
+  $$SuperDeathNominationsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get nominationType => $composableBuilder(
+    column: $table.nominationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isCurrent => $composableBuilder(
+    column: $table.isCurrent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SuperAccountsTableOrderingComposer get accountId {
+    final $$SuperAccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperDeathNominationsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SuperDeathNominationsTable> {
+  $$SuperDeathNominationsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get nominationType => $composableBuilder(
+    column: $table.nominationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get effectiveDate => $composableBuilder(
+    column: $table.effectiveDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get expiryDate => $composableBuilder(
+    column: $table.expiryDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isCurrent =>
+      $composableBuilder(column: $table.isCurrent, builder: (column) => column);
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$SuperAccountsTableAnnotationComposer get accountId {
+    final $$SuperAccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> superNominationBeneficiariesRefs<T extends Object>(
+    Expression<T> Function(
+      $$SuperNominationBeneficiariesTableAnnotationComposer a,
+    )
+    f,
+  ) {
+    final $$SuperNominationBeneficiariesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.superNominationBeneficiaries,
+          getReferencedColumn: (t) => t.nominationId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperNominationBeneficiariesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.superNominationBeneficiaries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
+}
+
+class $$SuperDeathNominationsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SuperDeathNominationsTable,
+          SuperDeathNominationRow,
+          $$SuperDeathNominationsTableFilterComposer,
+          $$SuperDeathNominationsTableOrderingComposer,
+          $$SuperDeathNominationsTableAnnotationComposer,
+          $$SuperDeathNominationsTableCreateCompanionBuilder,
+          $$SuperDeathNominationsTableUpdateCompanionBuilder,
+          (SuperDeathNominationRow, $$SuperDeathNominationsTableReferences),
+          SuperDeathNominationRow,
+          PrefetchHooks Function({
+            bool accountId,
+            bool superNominationBeneficiariesRefs,
+          })
+        > {
+  $$SuperDeathNominationsTableTableManager(
+    _$AppDatabase db,
+    $SuperDeathNominationsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SuperDeathNominationsTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SuperDeathNominationsTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SuperDeathNominationsTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> accountId = const Value.absent(),
+                Value<String> nominationType = const Value.absent(),
+                Value<DateTime?> effectiveDate = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperDeathNominationsCompanion(
+                id: id,
+                accountId: accountId,
+                nominationType: nominationType,
+                effectiveDate: effectiveDate,
+                expiryDate: expiryDate,
+                isCurrent: isCurrent,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int accountId,
+                required String nominationType,
+                Value<DateTime?> effectiveDate = const Value.absent(),
+                Value<DateTime?> expiryDate = const Value.absent(),
+                Value<bool> isCurrent = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperDeathNominationsCompanion.insert(
+                id: id,
+                accountId: accountId,
+                nominationType: nominationType,
+                effectiveDate: effectiveDate,
+                expiryDate: expiryDate,
+                isCurrent: isCurrent,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SuperDeathNominationsTable,
+                    SuperDeathNominationRow
+                  >(table),
+                  $$SuperDeathNominationsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({accountId = false, superNominationBeneficiariesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (superNominationBeneficiariesRefs)
+                      db.superNominationBeneficiaries,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (accountId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.accountId,
+                            referencedTable:
+                                $$SuperDeathNominationsTableReferences
+                                    ._accountIdTable(db),
+                            referencedColumn:
+                                $$SuperDeathNominationsTableReferences
+                                    ._accountIdTable(db)
+                                    .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (superNominationBeneficiariesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          SuperDeathNominationRow,
+                          $SuperDeathNominationsTable,
+                          SuperNominationBeneficiaryRow,
+                          $SuperNominationBeneficiariesTable
+                        >(
+                          currentTable: table,
+                          referencedTable:
+                              $$SuperDeathNominationsTableReferences
+                                  ._superNominationBeneficiariesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SuperDeathNominationsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).superNominationBeneficiariesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'nomination_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SuperDeathNominationsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SuperDeathNominationsTable,
+      SuperDeathNominationRow,
+      $$SuperDeathNominationsTableFilterComposer,
+      $$SuperDeathNominationsTableOrderingComposer,
+      $$SuperDeathNominationsTableAnnotationComposer,
+      $$SuperDeathNominationsTableCreateCompanionBuilder,
+      $$SuperDeathNominationsTableUpdateCompanionBuilder,
+      (SuperDeathNominationRow, $$SuperDeathNominationsTableReferences),
+      SuperDeathNominationRow,
+      PrefetchHooks Function({
+        bool accountId,
+        bool superNominationBeneficiariesRefs,
+      })
+    >;
+typedef $$SuperNominationBeneficiariesTableCreateCompanionBuilder =
+    SuperNominationBeneficiariesCompanion Function({
+      Value<int> id,
+      required int nominationId,
+      required String beneficiaryName,
+      required String relationship,
+      Value<bool> isTaxDependant,
+      required double allocationPct,
+    });
+typedef $$SuperNominationBeneficiariesTableUpdateCompanionBuilder =
+    SuperNominationBeneficiariesCompanion Function({
+      Value<int> id,
+      Value<int> nominationId,
+      Value<String> beneficiaryName,
+      Value<String> relationship,
+      Value<bool> isTaxDependant,
+      Value<double> allocationPct,
+    });
+
+final class $$SuperNominationBeneficiariesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $SuperNominationBeneficiariesTable,
+          SuperNominationBeneficiaryRow
+        > {
+  $$SuperNominationBeneficiariesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SuperDeathNominationsTable _nominationIdTable(_$AppDatabase db) =>
+      db.superDeathNominations.createAlias(
+        'super_nomination_beneficiaries__nomination_id__super_death_nominations__id',
+      );
+
+  $$SuperDeathNominationsTableProcessedTableManager get nominationId {
+    final $_column = $_itemColumn<int>('nomination_id')!;
+
+    final manager = $$SuperDeathNominationsTableTableManager(
+      $_db,
+      $_db.superDeathNominations,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_nominationIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SuperNominationBeneficiariesTableFilterComposer
+    extends Composer<_$AppDatabase, $SuperNominationBeneficiariesTable> {
+  $$SuperNominationBeneficiariesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get beneficiaryName => $composableBuilder(
+    column: $table.beneficiaryName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get relationship => $composableBuilder(
+    column: $table.relationship,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isTaxDependant => $composableBuilder(
+    column: $table.isTaxDependant,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SuperDeathNominationsTableFilterComposer get nominationId {
+    final $$SuperDeathNominationsTableFilterComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.nominationId,
+          referencedTable: $db.superDeathNominations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperDeathNominationsTableFilterComposer(
+                $db: $db,
+                $table: $db.superDeathNominations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$SuperNominationBeneficiariesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SuperNominationBeneficiariesTable> {
+  $$SuperNominationBeneficiariesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get beneficiaryName => $composableBuilder(
+    column: $table.beneficiaryName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get relationship => $composableBuilder(
+    column: $table.relationship,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isTaxDependant => $composableBuilder(
+    column: $table.isTaxDependant,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SuperDeathNominationsTableOrderingComposer get nominationId {
+    final $$SuperDeathNominationsTableOrderingComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.nominationId,
+          referencedTable: $db.superDeathNominations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperDeathNominationsTableOrderingComposer(
+                $db: $db,
+                $table: $db.superDeathNominations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$SuperNominationBeneficiariesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SuperNominationBeneficiariesTable> {
+  $$SuperNominationBeneficiariesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get beneficiaryName => $composableBuilder(
+    column: $table.beneficiaryName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get relationship => $composableBuilder(
+    column: $table.relationship,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get isTaxDependant => $composableBuilder(
+    column: $table.isTaxDependant,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get allocationPct => $composableBuilder(
+    column: $table.allocationPct,
+    builder: (column) => column,
+  );
+
+  $$SuperDeathNominationsTableAnnotationComposer get nominationId {
+    final $$SuperDeathNominationsTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.nominationId,
+          referencedTable: $db.superDeathNominations,
+          getReferencedColumn: (t) => t.id,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$SuperDeathNominationsTableAnnotationComposer(
+                $db: $db,
+                $table: $db.superDeathNominations,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return composer;
+  }
+}
+
+class $$SuperNominationBeneficiariesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SuperNominationBeneficiariesTable,
+          SuperNominationBeneficiaryRow,
+          $$SuperNominationBeneficiariesTableFilterComposer,
+          $$SuperNominationBeneficiariesTableOrderingComposer,
+          $$SuperNominationBeneficiariesTableAnnotationComposer,
+          $$SuperNominationBeneficiariesTableCreateCompanionBuilder,
+          $$SuperNominationBeneficiariesTableUpdateCompanionBuilder,
+          (
+            SuperNominationBeneficiaryRow,
+            $$SuperNominationBeneficiariesTableReferences,
+          ),
+          SuperNominationBeneficiaryRow,
+          PrefetchHooks Function({bool nominationId})
+        > {
+  $$SuperNominationBeneficiariesTableTableManager(
+    _$AppDatabase db,
+    $SuperNominationBeneficiariesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SuperNominationBeneficiariesTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer: () =>
+              $$SuperNominationBeneficiariesTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer: () =>
+              $$SuperNominationBeneficiariesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> nominationId = const Value.absent(),
+                Value<String> beneficiaryName = const Value.absent(),
+                Value<String> relationship = const Value.absent(),
+                Value<bool> isTaxDependant = const Value.absent(),
+                Value<double> allocationPct = const Value.absent(),
+              }) => SuperNominationBeneficiariesCompanion(
+                id: id,
+                nominationId: nominationId,
+                beneficiaryName: beneficiaryName,
+                relationship: relationship,
+                isTaxDependant: isTaxDependant,
+                allocationPct: allocationPct,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int nominationId,
+                required String beneficiaryName,
+                required String relationship,
+                Value<bool> isTaxDependant = const Value.absent(),
+                required double allocationPct,
+              }) => SuperNominationBeneficiariesCompanion.insert(
+                id: id,
+                nominationId: nominationId,
+                beneficiaryName: beneficiaryName,
+                relationship: relationship,
+                isTaxDependant: isTaxDependant,
+                allocationPct: allocationPct,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<
+                    $SuperNominationBeneficiariesTable,
+                    SuperNominationBeneficiaryRow
+                  >(table),
+                  $$SuperNominationBeneficiariesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({nominationId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (nominationId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.nominationId,
+                        referencedTable:
+                            $$SuperNominationBeneficiariesTableReferences
+                                ._nominationIdTable(db),
+                        referencedColumn:
+                            $$SuperNominationBeneficiariesTableReferences
+                                ._nominationIdTable(db)
+                                .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SuperNominationBeneficiariesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SuperNominationBeneficiariesTable,
+      SuperNominationBeneficiaryRow,
+      $$SuperNominationBeneficiariesTableFilterComposer,
+      $$SuperNominationBeneficiariesTableOrderingComposer,
+      $$SuperNominationBeneficiariesTableAnnotationComposer,
+      $$SuperNominationBeneficiariesTableCreateCompanionBuilder,
+      $$SuperNominationBeneficiariesTableUpdateCompanionBuilder,
+      (
+        SuperNominationBeneficiaryRow,
+        $$SuperNominationBeneficiariesTableReferences,
+      ),
+      SuperNominationBeneficiaryRow,
+      PrefetchHooks Function({bool nominationId})
+    >;
+typedef $$SuperStatementsTableCreateCompanionBuilder =
+    SuperStatementsCompanion Function({
+      Value<int> id,
+      required int accountId,
+      required DateTime statementDate,
+      Value<double?> salaryAmount,
+      Value<double> openingBalance,
+      Value<double> paymentsIn,
+      Value<double?> employerSgIn,
+      Value<double?> salarySacrificeIn,
+      Value<double?> personalConcessionalIn,
+      Value<double?> personalNonConcessionalIn,
+      Value<double?> downsizerIn,
+      Value<double?> govCoContributionIn,
+      Value<double> paymentsOut,
+      Value<double> insurancePremiums,
+      Value<double> fixedCosts,
+      Value<double> netTax,
+      Value<double> investmentEarnings,
+      Value<double?> withdrawalBenefit,
+      Value<double?> deathBenefit,
+      Value<double?> tpdBenefit,
+      Value<double?> deathInsuredAmount,
+      Value<double?> tpdInsuredAmount,
+      Value<double?> incomeProtectionBenefit,
+      Value<String?> incomeProtectionNotes,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+typedef $$SuperStatementsTableUpdateCompanionBuilder =
+    SuperStatementsCompanion Function({
+      Value<int> id,
+      Value<int> accountId,
+      Value<DateTime> statementDate,
+      Value<double?> salaryAmount,
+      Value<double> openingBalance,
+      Value<double> paymentsIn,
+      Value<double?> employerSgIn,
+      Value<double?> salarySacrificeIn,
+      Value<double?> personalConcessionalIn,
+      Value<double?> personalNonConcessionalIn,
+      Value<double?> downsizerIn,
+      Value<double?> govCoContributionIn,
+      Value<double> paymentsOut,
+      Value<double> insurancePremiums,
+      Value<double> fixedCosts,
+      Value<double> netTax,
+      Value<double> investmentEarnings,
+      Value<double?> withdrawalBenefit,
+      Value<double?> deathBenefit,
+      Value<double?> tpdBenefit,
+      Value<double?> deathInsuredAmount,
+      Value<double?> tpdInsuredAmount,
+      Value<double?> incomeProtectionBenefit,
+      Value<String?> incomeProtectionNotes,
+      Value<String?> notes,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+    });
+
+final class $$SuperStatementsTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $SuperStatementsTable,
+          SuperStatementRow
+        > {
+  $$SuperStatementsTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $SuperAccountsTable _accountIdTable(_$AppDatabase db) => db
+      .superAccounts
+      .createAlias('super_statements__account_id__super_accounts__id');
+
+  $$SuperAccountsTableProcessedTableManager get accountId {
+    final $_column = $_itemColumn<int>('account_id')!;
+
+    final manager = $$SuperAccountsTableTableManager(
+      $_db,
+      $_db.superAccounts,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_accountIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SuperStatementsTableFilterComposer
+    extends Composer<_$AppDatabase, $SuperStatementsTable> {
+  $$SuperStatementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get statementDate => $composableBuilder(
+    column: $table.statementDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get salaryAmount => $composableBuilder(
+    column: $table.salaryAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get openingBalance => $composableBuilder(
+    column: $table.openingBalance,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get paymentsIn => $composableBuilder(
+    column: $table.paymentsIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get employerSgIn => $composableBuilder(
+    column: $table.employerSgIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get salarySacrificeIn => $composableBuilder(
+    column: $table.salarySacrificeIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get personalConcessionalIn => $composableBuilder(
+    column: $table.personalConcessionalIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get personalNonConcessionalIn => $composableBuilder(
+    column: $table.personalNonConcessionalIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get downsizerIn => $composableBuilder(
+    column: $table.downsizerIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get govCoContributionIn => $composableBuilder(
+    column: $table.govCoContributionIn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get paymentsOut => $composableBuilder(
+    column: $table.paymentsOut,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get insurancePremiums => $composableBuilder(
+    column: $table.insurancePremiums,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get fixedCosts => $composableBuilder(
+    column: $table.fixedCosts,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get netTax => $composableBuilder(
+    column: $table.netTax,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get investmentEarnings => $composableBuilder(
+    column: $table.investmentEarnings,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get withdrawalBenefit => $composableBuilder(
+    column: $table.withdrawalBenefit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get deathBenefit => $composableBuilder(
+    column: $table.deathBenefit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get tpdBenefit => $composableBuilder(
+    column: $table.tpdBenefit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get deathInsuredAmount => $composableBuilder(
+    column: $table.deathInsuredAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get tpdInsuredAmount => $composableBuilder(
+    column: $table.tpdInsuredAmount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get incomeProtectionBenefit => $composableBuilder(
+    column: $table.incomeProtectionBenefit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get incomeProtectionNotes => $composableBuilder(
+    column: $table.incomeProtectionNotes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SuperAccountsTableFilterComposer get accountId {
+    final $$SuperAccountsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableFilterComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperStatementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SuperStatementsTable> {
+  $$SuperStatementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get statementDate => $composableBuilder(
+    column: $table.statementDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get salaryAmount => $composableBuilder(
+    column: $table.salaryAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get openingBalance => $composableBuilder(
+    column: $table.openingBalance,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get paymentsIn => $composableBuilder(
+    column: $table.paymentsIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get employerSgIn => $composableBuilder(
+    column: $table.employerSgIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get salarySacrificeIn => $composableBuilder(
+    column: $table.salarySacrificeIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get personalConcessionalIn => $composableBuilder(
+    column: $table.personalConcessionalIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get personalNonConcessionalIn => $composableBuilder(
+    column: $table.personalNonConcessionalIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get downsizerIn => $composableBuilder(
+    column: $table.downsizerIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get govCoContributionIn => $composableBuilder(
+    column: $table.govCoContributionIn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get paymentsOut => $composableBuilder(
+    column: $table.paymentsOut,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get insurancePremiums => $composableBuilder(
+    column: $table.insurancePremiums,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get fixedCosts => $composableBuilder(
+    column: $table.fixedCosts,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get netTax => $composableBuilder(
+    column: $table.netTax,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get investmentEarnings => $composableBuilder(
+    column: $table.investmentEarnings,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get withdrawalBenefit => $composableBuilder(
+    column: $table.withdrawalBenefit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get deathBenefit => $composableBuilder(
+    column: $table.deathBenefit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get tpdBenefit => $composableBuilder(
+    column: $table.tpdBenefit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get deathInsuredAmount => $composableBuilder(
+    column: $table.deathInsuredAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get tpdInsuredAmount => $composableBuilder(
+    column: $table.tpdInsuredAmount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get incomeProtectionBenefit => $composableBuilder(
+    column: $table.incomeProtectionBenefit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get incomeProtectionNotes => $composableBuilder(
+    column: $table.incomeProtectionNotes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SuperAccountsTableOrderingComposer get accountId {
+    final $$SuperAccountsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableOrderingComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperStatementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SuperStatementsTable> {
+  $$SuperStatementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get statementDate => $composableBuilder(
+    column: $table.statementDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get salaryAmount => $composableBuilder(
+    column: $table.salaryAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get openingBalance => $composableBuilder(
+    column: $table.openingBalance,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get paymentsIn => $composableBuilder(
+    column: $table.paymentsIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get employerSgIn => $composableBuilder(
+    column: $table.employerSgIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get salarySacrificeIn => $composableBuilder(
+    column: $table.salarySacrificeIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get personalConcessionalIn => $composableBuilder(
+    column: $table.personalConcessionalIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get personalNonConcessionalIn => $composableBuilder(
+    column: $table.personalNonConcessionalIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get downsizerIn => $composableBuilder(
+    column: $table.downsizerIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get govCoContributionIn => $composableBuilder(
+    column: $table.govCoContributionIn,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get paymentsOut => $composableBuilder(
+    column: $table.paymentsOut,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get insurancePremiums => $composableBuilder(
+    column: $table.insurancePremiums,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get fixedCosts => $composableBuilder(
+    column: $table.fixedCosts,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get netTax =>
+      $composableBuilder(column: $table.netTax, builder: (column) => column);
+
+  GeneratedColumn<double> get investmentEarnings => $composableBuilder(
+    column: $table.investmentEarnings,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get withdrawalBenefit => $composableBuilder(
+    column: $table.withdrawalBenefit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get deathBenefit => $composableBuilder(
+    column: $table.deathBenefit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get tpdBenefit => $composableBuilder(
+    column: $table.tpdBenefit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get deathInsuredAmount => $composableBuilder(
+    column: $table.deathInsuredAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get tpdInsuredAmount => $composableBuilder(
+    column: $table.tpdInsuredAmount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get incomeProtectionBenefit => $composableBuilder(
+    column: $table.incomeProtectionBenefit,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get incomeProtectionNotes => $composableBuilder(
+    column: $table.incomeProtectionNotes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$SuperAccountsTableAnnotationComposer get accountId {
+    final $$SuperAccountsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.accountId,
+      referencedTable: $db.superAccounts,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SuperAccountsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.superAccounts,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SuperStatementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SuperStatementsTable,
+          SuperStatementRow,
+          $$SuperStatementsTableFilterComposer,
+          $$SuperStatementsTableOrderingComposer,
+          $$SuperStatementsTableAnnotationComposer,
+          $$SuperStatementsTableCreateCompanionBuilder,
+          $$SuperStatementsTableUpdateCompanionBuilder,
+          (SuperStatementRow, $$SuperStatementsTableReferences),
+          SuperStatementRow,
+          PrefetchHooks Function({bool accountId})
+        > {
+  $$SuperStatementsTableTableManager(
+    _$AppDatabase db,
+    $SuperStatementsTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SuperStatementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SuperStatementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SuperStatementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> accountId = const Value.absent(),
+                Value<DateTime> statementDate = const Value.absent(),
+                Value<double?> salaryAmount = const Value.absent(),
+                Value<double> openingBalance = const Value.absent(),
+                Value<double> paymentsIn = const Value.absent(),
+                Value<double?> employerSgIn = const Value.absent(),
+                Value<double?> salarySacrificeIn = const Value.absent(),
+                Value<double?> personalConcessionalIn = const Value.absent(),
+                Value<double?> personalNonConcessionalIn = const Value.absent(),
+                Value<double?> downsizerIn = const Value.absent(),
+                Value<double?> govCoContributionIn = const Value.absent(),
+                Value<double> paymentsOut = const Value.absent(),
+                Value<double> insurancePremiums = const Value.absent(),
+                Value<double> fixedCosts = const Value.absent(),
+                Value<double> netTax = const Value.absent(),
+                Value<double> investmentEarnings = const Value.absent(),
+                Value<double?> withdrawalBenefit = const Value.absent(),
+                Value<double?> deathBenefit = const Value.absent(),
+                Value<double?> tpdBenefit = const Value.absent(),
+                Value<double?> deathInsuredAmount = const Value.absent(),
+                Value<double?> tpdInsuredAmount = const Value.absent(),
+                Value<double?> incomeProtectionBenefit = const Value.absent(),
+                Value<String?> incomeProtectionNotes = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperStatementsCompanion(
+                id: id,
+                accountId: accountId,
+                statementDate: statementDate,
+                salaryAmount: salaryAmount,
+                openingBalance: openingBalance,
+                paymentsIn: paymentsIn,
+                employerSgIn: employerSgIn,
+                salarySacrificeIn: salarySacrificeIn,
+                personalConcessionalIn: personalConcessionalIn,
+                personalNonConcessionalIn: personalNonConcessionalIn,
+                downsizerIn: downsizerIn,
+                govCoContributionIn: govCoContributionIn,
+                paymentsOut: paymentsOut,
+                insurancePremiums: insurancePremiums,
+                fixedCosts: fixedCosts,
+                netTax: netTax,
+                investmentEarnings: investmentEarnings,
+                withdrawalBenefit: withdrawalBenefit,
+                deathBenefit: deathBenefit,
+                tpdBenefit: tpdBenefit,
+                deathInsuredAmount: deathInsuredAmount,
+                tpdInsuredAmount: tpdInsuredAmount,
+                incomeProtectionBenefit: incomeProtectionBenefit,
+                incomeProtectionNotes: incomeProtectionNotes,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int accountId,
+                required DateTime statementDate,
+                Value<double?> salaryAmount = const Value.absent(),
+                Value<double> openingBalance = const Value.absent(),
+                Value<double> paymentsIn = const Value.absent(),
+                Value<double?> employerSgIn = const Value.absent(),
+                Value<double?> salarySacrificeIn = const Value.absent(),
+                Value<double?> personalConcessionalIn = const Value.absent(),
+                Value<double?> personalNonConcessionalIn = const Value.absent(),
+                Value<double?> downsizerIn = const Value.absent(),
+                Value<double?> govCoContributionIn = const Value.absent(),
+                Value<double> paymentsOut = const Value.absent(),
+                Value<double> insurancePremiums = const Value.absent(),
+                Value<double> fixedCosts = const Value.absent(),
+                Value<double> netTax = const Value.absent(),
+                Value<double> investmentEarnings = const Value.absent(),
+                Value<double?> withdrawalBenefit = const Value.absent(),
+                Value<double?> deathBenefit = const Value.absent(),
+                Value<double?> tpdBenefit = const Value.absent(),
+                Value<double?> deathInsuredAmount = const Value.absent(),
+                Value<double?> tpdInsuredAmount = const Value.absent(),
+                Value<double?> incomeProtectionBenefit = const Value.absent(),
+                Value<String?> incomeProtectionNotes = const Value.absent(),
+                Value<String?> notes = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+              }) => SuperStatementsCompanion.insert(
+                id: id,
+                accountId: accountId,
+                statementDate: statementDate,
+                salaryAmount: salaryAmount,
+                openingBalance: openingBalance,
+                paymentsIn: paymentsIn,
+                employerSgIn: employerSgIn,
+                salarySacrificeIn: salarySacrificeIn,
+                personalConcessionalIn: personalConcessionalIn,
+                personalNonConcessionalIn: personalNonConcessionalIn,
+                downsizerIn: downsizerIn,
+                govCoContributionIn: govCoContributionIn,
+                paymentsOut: paymentsOut,
+                insurancePremiums: insurancePremiums,
+                fixedCosts: fixedCosts,
+                netTax: netTax,
+                investmentEarnings: investmentEarnings,
+                withdrawalBenefit: withdrawalBenefit,
+                deathBenefit: deathBenefit,
+                tpdBenefit: tpdBenefit,
+                deathInsuredAmount: deathInsuredAmount,
+                tpdInsuredAmount: tpdInsuredAmount,
+                incomeProtectionBenefit: incomeProtectionBenefit,
+                incomeProtectionNotes: incomeProtectionNotes,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SuperStatementsTable, SuperStatementRow>(table),
+                  $$SuperStatementsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({accountId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (accountId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.accountId,
+                        referencedTable: $$SuperStatementsTableReferences
+                            ._accountIdTable(db),
+                        referencedColumn: $$SuperStatementsTableReferences
+                            ._accountIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$SuperStatementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SuperStatementsTable,
+      SuperStatementRow,
+      $$SuperStatementsTableFilterComposer,
+      $$SuperStatementsTableOrderingComposer,
+      $$SuperStatementsTableAnnotationComposer,
+      $$SuperStatementsTableCreateCompanionBuilder,
+      $$SuperStatementsTableUpdateCompanionBuilder,
+      (SuperStatementRow, $$SuperStatementsTableReferences),
+      SuperStatementRow,
+      PrefetchHooks Function({bool accountId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -25106,4 +31846,22 @@ class $AppDatabaseManager {
         _db,
         _db.electricityBillPeriods,
       );
+  $$SuperAccountsTableTableManager get superAccounts =>
+      $$SuperAccountsTableTableManager(_db, _db.superAccounts);
+  $$SuperInvestmentAllocationsTableTableManager
+  get superInvestmentAllocations =>
+      $$SuperInvestmentAllocationsTableTableManager(
+        _db,
+        _db.superInvestmentAllocations,
+      );
+  $$SuperDeathNominationsTableTableManager get superDeathNominations =>
+      $$SuperDeathNominationsTableTableManager(_db, _db.superDeathNominations);
+  $$SuperNominationBeneficiariesTableTableManager
+  get superNominationBeneficiaries =>
+      $$SuperNominationBeneficiariesTableTableManager(
+        _db,
+        _db.superNominationBeneficiaries,
+      );
+  $$SuperStatementsTableTableManager get superStatements =>
+      $$SuperStatementsTableTableManager(_db, _db.superStatements);
 }

@@ -571,6 +571,86 @@
           "url": "https://www.aer.gov.au/consumers/my-energy-bill"
         }
       ]
+    },
+    {
+      "id": "super_binding_nomination",
+      "term": "Binding vs Non-Binding Death Nominations & Reversionary Pensions",
+      "category": "Superannuation",
+      "shortSummary": "Controls how your superannuation balance and death insurance are paid when you pass away, and why 3-year lapsing binding nominations must be renewed.",
+      "detailedExplanation": "Superannuation does not automatically form part of your estate under a will. A valid Binding Death Benefit Nomination legally directs the fund trustee to pay eligible SIS dependants (or your Legal Personal Representative) in the exact percentages you specify. Many Australian funds offer Binding Lapsing nominations that expire every 3 years unless renewed, while some offer Binding Non-Lapsing nominations or Reversionary Pensions for account-based pension streams.",
+      "links": [
+        {
+          "label": "Super Death Benefits",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/individuals-and-families/super-for-individuals-and-families/super/withdrawing-and-using-your-super/super-death-benefits"
+        },
+        {
+          "label": "Who Gets Your Super When You Die",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/how-super-works/super-death-benefits"
+        }
+      ]
+    },
+    {
+      "id": "super_investment_categories",
+      "term": "Superannuation Investment Categories & Asset Allocation",
+      "category": "Superannuation",
+      "shortSummary": "Tracks how your super balance is invested across High Growth, Growth, Balanced, Conservative, Indexed, or Cash options over time.",
+      "detailedExplanation": "Choosing an investment strategy balances long-term growth against volatility as you approach and move through retirement. Recording effective-dated investment allocations (summing to 100%) lets you compare historical statement returns against shifts in your risk profile.",
+      "links": [
+        {
+          "label": "Super Investment Options",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/how-super-works/super-investment-options"
+        }
+      ]
+    },
+    {
+      "id": "super_accumulation_vs_pension",
+      "term": "Accumulation, Transition to Retirement (TTR) & Account-Based Pension",
+      "category": "Superannuation",
+      "shortSummary": "The three Australian superannuation phases determining contribution eligibility, earnings tax (15% vs 0%), and minimum annual drawdowns.",
+      "detailedExplanation": "In Accumulation phase, investment earnings are generally taxed up to 15% inside super and you can continue contributing within caps. Transition to Retirement (TTR) allows limited pension access once you reach preservation age while still working. Once you meet a condition of release and commence a retirement-phase Account-Based Pension (up to your Transfer Balance Cap), earnings are tax-free and ATO minimum annual drawdown rates apply.",
+      "links": [
+        {
+          "label": "Account-Based Pensions & TTR",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/retirement-income/account-based-pensions"
+        },
+        {
+          "label": "Payments from Super",
+          "source": "Australian Taxation Office (ATO)",
+          "url": "https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super"
+        }
+      ]
+    },
+    {
+      "id": "super_insurance_tpd_ip",
+      "term": "Insurance Through Super (Death, TPD & Income Protection)",
+      "category": "Superannuation",
+      "shortSummary": "Compares Death, Total & Permanent Disablement (TPD), and Income Protection cover held inside super against annual premium drag on your balance.",
+      "detailedExplanation": "Many Australian super funds provide default or tailored Death, TPD, and Income Protection insurance paid directly from your super balance. Tracking insured amounts alongside annual insurance premiums and fixed administration fees helps you verify that cover remains appropriate as your balance grows and debt falls.",
+      "links": [
+        {
+          "label": "Insurance Through Super",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/how-super-works/insurance-through-super"
+        }
+      ]
+    },
+    {
+      "id": "super_return_before_after_costs",
+      "term": "Super Investment Return % Before vs After Costs",
+      "category": "Superannuation",
+      "shortSummary": "Measures gross investment performance against net performance after deducting insurance premiums, fixed administration fees, and net tax.",
+      "detailedExplanation": "RetireMate calculates Return % Before Costs as (Investment Earnings / Opening Balance) × 100 and Return % After Costs as ((Insurance Premiums + Fixed Costs + Net Tax + Investment Earnings) / Opening Balance) × 100. Comparing both lines on the dynamic chart reveals how much fees, insurance, and tax reduce your compounding rate over time.",
+      "links": [
+        {
+          "label": "Super Fees & Costs",
+          "source": "MoneySmart (ASIC)",
+          "url": "https://moneysmart.gov.au/how-super-works/super-fees"
+        }
+      ]
     }
   ]
 }

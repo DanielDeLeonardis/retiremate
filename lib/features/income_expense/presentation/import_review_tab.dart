@@ -399,13 +399,13 @@ class _ImportReviewTabState extends ConsumerState<ImportReviewTab> {
                           ),
                         ],
                       ),
-                      const SizedBox(height: 16),
+                      const SizedBox(height: 18),
                       ImportStepHeader(
                         stepNumber: '1',
                         title: l10n.incExpStep1Title,
                         hint: l10n.incExpStep1Hint,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 20),
                       Wrap(
                         spacing: 12,
                         runSpacing: 10,
@@ -454,13 +454,13 @@ class _ImportReviewTabState extends ConsumerState<ImportReviewTab> {
                           child: Text(_lastNabBanner!),
                         ),
                       ],
-                      const Divider(height: 28),
+                      const Divider(height: 36),
                       ImportStepHeader(
                         stepNumber: '2',
                         title: l10n.incExpStep2Title,
                         hint: l10n.incExpStep2Hint,
                       ),
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 20),
                       if (activePeriod == null)
                         Container(
                           width: double.infinity,
@@ -644,7 +644,7 @@ class _LegacyOptionTile extends StatelessWidget {
               color: scheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: 12),
+          const SizedBox(height: 18),
           action,
         ],
       ),

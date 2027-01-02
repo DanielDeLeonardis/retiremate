@@ -85,7 +85,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
 | **1.2** | Time Module | **Completed** *(Schemas v2–v3)* | `FR-TIME-01` – `FR-TIME-03` | `SC-01` |
 | **1.3** | Income & Expense Tracker + Bank ETL | **Completed** *(Schemas v4–v5 + Pass 2)* | `FR-REV-01` – `FR-REV-06` | `SC-04`, `SC-05` |
 | **1.4** | Electricity Usage & Expense Tracker | **Completed** *(Schema v6 + Pass 3)* | `FR-ELC-01` – `FR-ELC-02` | `SC-11` |
-| **1.5** | Superannuation Tracker | Planned *(Schema v7)* | `FR-SUP-01` – `FR-SUP-03` | `SC-02` |
+| **1.5** | Superannuation Tracker | **Completed** *(Schema v7 + Pass 4)* | `FR-SUP-01` – `FR-SUP-03` | `SC-02` |
 | **1.6** | Share Tracker | Planned *(Schema v8)* | `FR-SHR-01` – `FR-SHR-04` | `SC-03` |
 | **1.7** | Budget Tracker | Planned *(Schema v9)* | `FR-BUD-01` – `FR-BUD-04` | `SC-06` |
 | **1.8** | Assets & Liability Tracker | Planned *(Schema v10)* | `FR-AL-01` – `FR-AL-02` | `SC-07` |
@@ -127,7 +127,7 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - `BundledRegulatoryRatesProvider` loading versioned Australian statutory tables (`11` tables across ABS, ATO, Services Australia, RBA, ASFA effective through `2027`) with effective-date lookup and Dashboard staleness check.
 5. **Adaptive Navigation Shell & l10n:**
    - Configure `l10n.yaml` + `lib/l10n/app_en_AU.arb` (`dd/MM/yyyy`, AUD currency helpers).
-   - Responsive scaffold (BottomNavigationBar on Compact, NavigationRail on Medium/Expanded) hosting Dashboard (with live Current FY cash flow & horizon cards), Time, Money (Available vs Upcoming sub-modules), Glossary/Help, and Settings (Profile, Members, Appearance Light/Dark/System theme, Backup/Restore, Regulatory Rates).
+   - Responsive scaffold (BottomNavigationBar on Compact, NavigationRail on Medium/Expanded) hosting Dashboard (with live **Current FY Cash Flow**, **Superannuation**, **Current FY Electricity**, Household Profile/Horizon, and Statutory Schedules cards), Time, Money (Available vs Upcoming sub-modules), Glossary/Help, and Settings (Profile, Members, Appearance Light/Dark/System theme, Backup/Restore with local data summary across all modules, Regulatory Rates).
 6. **In-App Help & Glossary Framework:**
    - `BundledHelpContentProvider` with structured glossary terms and curated HTTPS Australian URLs (`assets/data/help_glossary_en_AU.json`).
    - Reusable `HelpInfoButton`, `HelpArticleDialog`, external-link launcher (`ExternalLinkLauncher` via `url_launcher`), and searchable **Australian Retirement Glossary** screen with category filters and result count.
@@ -252,16 +252,16 @@ Every sub-phase below must satisfy these baseline gates in addition to its sub-p
    - Historical importer for `Superannuation Statement Summary.xlsx` (`Detail` worksheet) and CSV.
    - Riverpod provider exposing latest balance per super account to Assets & Liabilities Tracker and Cash Flow Simulator.
 3. **UI, Charts, Help & Docs:**
-   - Super Accounts dashboard (phase, current investment category split, nomination status badge & expiry alert).
-   - Statement Detail table & entry form.
-   - **Dynamic Metric Chart:** dropdown/multi-select picker allowing the user to graph **any** statement metric over time (Closing Balance, Insurance Premiums, Fixed Costs, Net Tax, Salary, Investment Earnings, Return % Before/After Costs, Death/TPD Benefits) with date-range and account filters.
-   - Contextual `?` help + Glossary (*Binding vs Non-Binding Nomination*, *Reversionary Pension*, *Accumulation vs Pension Phase*, *TPD*, *Concessional Contributions*) + ATO/MoneySmart links + User Guide & screenshots.
+   - Super Accounts dashboard backed by memoised `superAccountsViewDataProvider` (phase, Tax-Free/Taxable chips, Inactive account badge & filter, current investment category split + expandable Strategy History with delete, nomination status badge, `+3 yrs` expiry sync/validation, expiry alert, and Non-Tax Dependant indicators).
+   - Frozen-column `SuperStatementsGrid` (with Year filter, Newest/Oldest sort toggle, row-notes & variance tooltips, CSV/Unicode PDF/Excel exports) and `SuperStatementDialog` (live Closing Balance & Return % preview, duplicate-date warning, Withdrawal variance warning, and optional contribution breakdown sum helper).
+   - **Dynamic Metric Chart:** multi-select picker allowing the user to graph **any** of **21** `$` or `%` statement metrics over time (Closing Balance, Withdrawal Benefit, Salary, Payments In/Out, Insurance Premiums, Fixed Costs, Net Tax, Investment Earnings, Cumulative Payments In/Earnings, Death/TPD/Income Protection Benefits, Return % Before/After Costs, Balance Growth %, All-Time Avg %, Rolling Avg %, CAGR %, Salary Growth %) with `All / 3Y / 5Y / 10Y` date-range and account filters.
+   - Contextual `?` help + Glossary (*Binding vs Non-Binding Nomination*, *Investment Categories*, *Accumulation vs Pension Phase*, *Insurance Inside Super (Death, TPD & Income Protection)*, *Return Before vs After Costs*) + ATO/MoneySmart links + User Guide & screenshots.
 
 #### Sub-Phase 1.5 Success Criteria
-- [ ] Importing `Superannuation Statement Summary.xlsx` reproduces Closing Balance, `% Before Costs`, `% After Costs`, Cumulative Payments In, and Cumulative Earnings for every historical row within `<= $0.01`.
-- [ ] Investment category history and binding death nominations (with beneficiary splits and 3-year lapsing expiry warnings) validate and persist in 3NF.
-- [ ] Dynamic metric graph accurately plots any selected field across date filters and accounts.
-- [ ] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
+- [x] Importing `Superannuation Statement Summary.xlsx` reproduces Closing Balance, `% Before Costs`, `% After Costs`, Cumulative Payments In, and Cumulative Earnings for every historical row within `<= $0.01`.
+- [x] Investment category history and binding death nominations (with beneficiary splits and 3-year lapsing expiry warnings) validate and persist in 3NF.
+- [x] Dynamic metric graph accurately plots any selected field across date filters and accounts.
+- [x] Universal DoD met (>= 90% coverage, 0 analyzer warnings, l10n, help/links, screenshots).
 
 ---
 

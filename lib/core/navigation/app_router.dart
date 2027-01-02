@@ -7,6 +7,7 @@ import '../../features/glossary/presentation/glossary_screen.dart';
 import '../../features/income_expense/presentation/income_expense_screen.dart';
 import '../../features/money/presentation/money_hub_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
+import '../../features/superannuation/presentation/superannuation_screen.dart';
 import '../../features/time/presentation/time_screen.dart';
 import 'adaptive_shell.dart';
 
@@ -17,6 +18,7 @@ abstract final class AppRoutes {
   static const String money = '/money';
   static const String incomeExpense = '/money/income-expense';
   static const String electricity = '/money/electricity';
+  static const String superannuation = '/money/superannuation';
   static const String glossary = '/glossary';
   static const String settings = '/settings';
 }
@@ -68,6 +70,10 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.dashboard}) {
                   GoRoute(
                     path: 'electricity',
                     builder: (context, state) => const ElectricityScreen(),
+                  ),
+                  GoRoute(
+                    path: 'superannuation',
+                    builder: (context, state) => const SuperannuationScreen(),
                   ),
                 ],
               ),

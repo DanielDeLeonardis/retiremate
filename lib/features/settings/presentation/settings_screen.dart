@@ -16,6 +16,7 @@ import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../electricity/application/electricity_providers.dart';
 import '../../income_expense/application/income_expense_providers.dart';
+import '../../superannuation/application/superannuation_providers.dart';
 import '../../time/application/time_providers.dart';
 
 /// Streams the ISO-8601 timestamp of the last exported JSON backup (`TD-48`).
@@ -241,6 +242,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
         ref.watch(longevityAssessmentsProvider).valueOrNull?.length ?? 0;
     final electricityBillsCount =
         ref.watch(electricityBillsWithPeriodsProvider).valueOrNull?.length ?? 0;
+    final superSummary = ref.watch(superHubSummaryProvider).valueOrNull;
+    final superAccountsCount = superSummary?.totalAccountCount ?? 0;
+    final superStatementsCount = superSummary?.statementCount ?? 0;
     final themeMode = ref.watch(themeModeProvider);
     final household = householdAsync.valueOrNull;
 
@@ -522,6 +526,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                             transactionsCount,
                             snapshotsCount,
                             electricityBillsCount,
+                            superAccountsCount,
+                            superStatementsCount,
                           ),
                           key: const Key('settings_local_data_summary'),
                           style: Theme.of(context)

@@ -1,7 +1,6 @@
 {
   "@@locale": "en_AU",
   "appTitle": "RetireMate",
-  "appSubtitle": "Australian Retirement Planning & Management",
   "disclaimerBanner": "Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.",
   "navDashboard": "Dashboard",
   "navTime": "Time",
@@ -450,7 +449,6 @@
       }
     }
   },
-  "commonRetry": "Retry",
   "incExpTitle": "Income & Expense Tracker",
   "incExpTabLedger": "Transactions",
   "incExpTabImport": "Import & Review",
@@ -898,7 +896,7 @@
   "incExpRefSortMostTxns": "Most Transactions",
   "incExpRefSortUnused": "Unused First",
   "incExpShowClosedAccounts": "Show closed accounts",
-  "dashboardCashFlowCardTitle": "Current Financial Year Cash Flow",
+  "dashboardCashFlowCardTitle": "Current FY Cash Flow",
   "dashboardCashFlowEmpty": "No transactions recorded for {fyLabel} yet.",
   "@dashboardCashFlowEmpty": {
     "placeholders": {
@@ -942,12 +940,14 @@
     }
   },
   "settingsNoBackupYet": "No JSON backup exported yet.",
-  "settingsLocalDataSummary": "{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}}",
+  "settingsLocalDataSummary": "{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}} • {superAccounts, plural, =1{1 super account} other{{superAccounts} super accounts}} • {superStatements, plural, =1{1 super statement} other{{superStatements} super statements}}",
   "@settingsLocalDataSummary": {
     "placeholders": {
       "transactions": { "type": "int" },
       "snapshots": { "type": "int" },
-      "bills": { "type": "int" }
+      "bills": { "type": "int" },
+      "superAccounts": { "type": "int" },
+      "superStatements": { "type": "int" }
     }
   },
   "moneyElecLiveSummary": "{count, plural, =0{No bills recorded yet} =1{1 bill} other{{count} bills}} • Net Cost: {net}",
@@ -1130,5 +1130,319 @@
     "placeholders": {
       "notes": { "type": "String" }
     }
-  }
+  },
+  "moneySuperLiveSummary": "{count, plural, =0{No accounts recorded yet} =1{1 account} other{{count} accounts}} • Balance: {balance}",
+  "@moneySuperLiveSummary": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "balance": { "type": "String" }
+    }
+  },
+  "superTabAccounts": "Accounts & Nominations",
+  "superTabStatements": "Statements",
+  "superTabCharts": "Dynamic Charts",
+  "superAddAccount": "Add Super Account",
+  "superEditAccount": "Edit Super Account",
+  "superDeleteAccount": "Delete Super Account",
+  "superAccountSaved": "Superannuation account saved.",
+  "superAccountDeleted": "Superannuation account deleted.",
+  "superNoAccounts": "No superannuation accounts recorded yet. Add an account to track balances, investment categories, binding death nominations, and historical statements.",
+  "superKpiTotalBalance": "Total Super Balance",
+  "superKpiActiveAccounts": "Active Accounts",
+  "superKpiStatements": "Statements",
+  "superKpiNominationAlerts": "Nomination Alerts",
+  "superPhaseAccumulation": "Accumulation",
+  "superPhaseTtr": "Transition to Retirement (TTR)",
+  "superPhasePension": "Account-Based Pension",
+  "superFieldFundName": "Super Fund Name",
+  "superFieldAccountName": "Account Name",
+  "superFieldAccountNumber": "Member / Account Number (optional)",
+  "superFieldMember": "Household Member (optional)",
+  "superFieldMemberUnassigned": "Unassigned",
+  "superFieldPhase": "Account Phase",
+  "superFieldTaxFree": "Tax-Free Component ($, optional)",
+  "superFieldTaxable": "Taxable Component ($, optional)",
+  "superFieldActive": "Active Account",
+  "superFieldNotes": "Notes (optional)",
+  "superStrategyTitle": "Investment Category",
+  "superStrategyManage": "Update Strategy",
+  "superStrategyHistory": "Strategy History",
+  "superStrategyNone": "No investment category recorded yet.",
+  "superStrategyEffectiveDate": "Effective Date (dd/MM/yyyy)",
+  "superStrategyAddRow": "Add Option",
+  "superStrategyCategoryLabel": "Investment Option",
+  "superStrategyPctLabel": "Allocation (%)",
+  "superStrategyTotalLabel": "Total Allocation: {pct}%",
+  "@superStrategyTotalLabel": {
+    "placeholders": {
+      "pct": { "type": "String" }
+    }
+  },
+  "superStrategyValidationTotal": "Investment allocations must sum to exactly 100%.",
+  "superStrategySaved": "Investment strategy saved.",
+  "superStrategyEffectiveCaption": "Effective {date}",
+  "@superStrategyEffectiveCaption": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "superNomTitle": "Death Benefit Nomination",
+  "superNomManage": "Manage Nomination",
+  "superNomTypeLabel": "Nomination Type",
+  "superNomTypeBindingLapsing": "Binding (Lapsing — 3 Years)",
+  "superNomTypeBindingNonLapsing": "Binding (Non-Lapsing)",
+  "superNomTypeNonBinding": "Non-Binding",
+  "superNomTypeReversionary": "Reversionary Pension",
+  "superNomTypeNone": "No Nomination",
+  "superNomEffectiveDate": "Signed / Effective Date (dd/MM/yyyy)",
+  "superNomExpiryDate": "Expiry Date (dd/MM/yyyy)",
+  "superNomBeneficiariesTitle": "Nominated Beneficiaries",
+  "superNomAddBeneficiary": "Add Beneficiary",
+  "superNomBeneficiaryName": "Beneficiary Name",
+  "superNomRelationship": "Relationship",
+  "superNomRelSpouse": "Spouse / Partner",
+  "superNomRelChild": "Child",
+  "superNomRelFinancial": "Financial Dependant",
+  "superNomRelInterdependency": "Interdependency",
+  "superNomRelLpr": "Legal Personal Representative (Estate)",
+  "superNomTaxDependant": "Tax Dependant",
+  "superNomNonTaxDependant": "Non-Tax Dependant",
+  "superNomValidationTotal": "Beneficiary allocations must sum to exactly 100%.",
+  "superNomSaved": "Death benefit nomination saved.",
+  "superNomStatusMissing": "No valid nomination recorded",
+  "superNomStatusExpired": "Expired {days} days ago — renew immediately",
+  "@superNomStatusExpired": {
+    "placeholders": {
+      "days": { "type": "int" }
+    }
+  },
+  "superNomStatusExpiringSoon": "Expires in {days} days ({date})",
+  "@superNomStatusExpiringSoon": {
+    "placeholders": {
+      "days": { "type": "int" },
+      "date": { "type": "String" }
+    }
+  },
+  "superNomStatusValidUntil": "Valid until {date}",
+  "@superNomStatusValidUntil": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "superNomStatusActive": "Active nomination",
+  "superLatestBalanceCaption": "Latest balance ({date})",
+  "@superLatestBalanceCaption": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "superNoStatementsYet": "No statements recorded for this account yet. Add a statement or import Superannuation Statement Summary.xlsx.",
+  "superAddStatement": "Add Statement",
+  "superEditStatement": "Edit Statement",
+  "superDeleteStatement": "Delete Statement",
+  "superStatementSaved": "Superannuation statement saved.",
+  "superStatementDeleted": "Superannuation statement deleted.",
+  "superImportXlsx": "Import Summary.xlsx",
+  "superImportCsv": "Import CSV",
+  "superImportResult": "Imported {imported} of {read} superannuation statements ({skipped} skipped).",
+  "@superImportResult": {
+    "placeholders": {
+      "imported": { "type": "int" },
+      "read": { "type": "int" },
+      "skipped": { "type": "int" }
+    }
+  },
+  "superSelectAccountLabel": "Super Account",
+  "superRollingWindowLabel": "Rolling Avg",
+  "superRollingYearsOption": "{years}-Period Avg",
+  "@superRollingYearsOption": {
+    "placeholders": {
+      "years": { "type": "int" }
+    }
+  },
+  "superStatementDateField": "Statement Date (dd/MM/yyyy)",
+  "superSectionCoreBalances": "Balances, Contributions & Costs",
+  "superSectionContributions": "Optional Contribution Breakdown ($)",
+  "superSectionInsurance": "Death, TPD & Income Protection Benefits ($)",
+  "superOutflowHelper": "Payments Out, Insurance Premiums, and Fixed Costs are stored as negative outflows; Net Tax and Investment Earnings accept positive or negative values.",
+  "superFieldSalary": "Reported Salary ($)",
+  "superFieldOpening": "Opening Balance ($)",
+  "superFieldPaymentsIn": "Total Payments In ($)",
+  "superFieldEmployerSg": "Employer SG ($)",
+  "superFieldSalSac": "Salary Sacrifice ($)",
+  "superFieldPersConc": "Personal Concessional ($)",
+  "superFieldPersNonConc": "Personal Non-Concessional ($)",
+  "superFieldDownsizer": "Downsizer Contribution ($)",
+  "superFieldGovCo": "Gov Co-Contribution ($)",
+  "superFieldPaymentsOut": "Payments Out (-$)",
+  "superFieldInsurance": "Insurance Premiums (-$)",
+  "superFieldFixedCosts": "Fixed Costs / Admin Fees (-$)",
+  "superFieldNetTax": "Net Tax ($)",
+  "superFieldEarnings": "Investment Earnings ($)",
+  "superFieldWithdrawal": "Withdrawal Benefit ($, optional)",
+  "superFieldDeathBenefit": "Death Benefit ($)",
+  "superFieldTpdBenefit": "TPD Benefit ($)",
+  "superFieldDeathInsured": "Death Insured Amount ($)",
+  "superFieldTpdInsured": "TPD Insured Amount ($)",
+  "superFieldIncomeProtection": "Income Protection Payable ($)",
+  "superFieldIpNotes": "Income Protection Notes (waiting / benefit period)",
+  "superLiveClosingPreview": "Computed Closing: {closing} • Before Costs: {beforePct} • After Costs: {afterPct}",
+  "@superLiveClosingPreview": {
+    "placeholders": {
+      "closing": { "type": "String" },
+      "beforePct": { "type": "String" },
+      "afterPct": { "type": "String" }
+    }
+  },
+  "superReconciliationWarning": "Closing Balance differs from Reported Withdrawal Benefit by {variance}.",
+  "@superReconciliationWarning": {
+    "placeholders": {
+      "variance": { "type": "String" }
+    }
+  },
+  "superColDate": "Statement Date",
+  "superColOpening": "Opening Bal",
+  "superColPaymentsIn": "Payments In",
+  "superColPaymentsOut": "Payments Out",
+  "superColInsurance": "Insurance",
+  "superColFixedCosts": "Fixed Costs",
+  "superColNetTax": "Net Tax",
+  "superColEarnings": "Earnings",
+  "superColClosing": "Closing Bal",
+  "superColWithdrawal": "Withdrawal Ben",
+  "superColBeforeCosts": "% Before Costs",
+  "superColAfterCosts": "% After Costs",
+  "superColSalary": "Salary",
+  "superColSalaryPct": "Salary % Inc",
+  "superColBalPct": "Bal % Inc",
+  "superColAvgPct": "Avg % Inc",
+  "superColRollingPct": "Rolling Avg %",
+  "superColCagr": "CAGR %",
+  "superColCumulIn": "Cumul. In",
+  "superColCumulEarnings": "Cumul. Earnings",
+  "superColDeathBenefit": "Death Benefit",
+  "superColTpdBenefit": "TPD Benefit",
+  "superColIncomeProtection": "Income Prot.",
+  "superExportTitle": "Superannuation Statement Summary",
+  "superExportSubtitle": "{fund} — {account}",
+  "@superExportSubtitle": {
+    "placeholders": {
+      "fund": { "type": "String" },
+      "account": { "type": "String" }
+    }
+  },
+  "superChartTitle": "Dynamic Superannuation Metric Chart",
+  "superChartSubtitle": "Select one or more dollar ($) or percentage (%) metrics to compare over time.",
+  "superChartNoData": "Add or import at least one statement to view dynamic superannuation charts.",
+  "superChartDollarMetrics": "Dollar Metrics ($)",
+  "superChartPercentMetrics": "Return & Growth Metrics (%)",
+  "superChartRangeAll": "All",
+  "superChartRange3y": "3Y",
+  "superChartRange5y": "5Y",
+  "superChartRange10y": "10Y",
+  "superMetricClosingBalance": "Closing Balance",
+  "superMetricWithdrawalBenefit": "Withdrawal Benefit",
+  "superMetricSalary": "Salary",
+  "superMetricPaymentsIn": "Payments In",
+  "superMetricPaymentsOut": "Payments Out",
+  "superMetricInsurance": "Insurance Premiums",
+  "superMetricFixedCosts": "Fixed Costs",
+  "superMetricNetTax": "Net Tax",
+  "superMetricEarnings": "Investment Earnings",
+  "superMetricCumulIn": "Cumulative Payments In",
+  "superMetricCumulEarnings": "Cumulative Earnings",
+  "superMetricDeathBenefit": "Death Benefit",
+  "superMetricTpdBenefit": "TPD Benefit",
+  "superMetricIncomeProtection": "Income Protection",
+  "superMetricReturnBefore": "Return % Before Costs",
+  "superMetricReturnAfter": "Return % After Costs",
+  "superMetricBalanceGrowth": "Balance Growth %",
+  "superMetricAllTimeAvg": "All-Time Avg %",
+  "superMetricRollingAvg": "Rolling Avg %",
+  "superMetricCagr": "CAGR %",
+  "superMetricSalaryGrowth": "Salary Growth %",
+  "superInactiveBadge": "Inactive",
+  "superShowInactiveAccounts": "Show inactive accounts",
+  "superChipTaxFree": "Tax-Free: {amount}",
+  "@superChipTaxFree": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "superChipTaxable": "Taxable: {amount}",
+  "@superChipTaxable": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "superNomExpiryBeforeEffective": "Expiry date must be on or after effective date.",
+  "superNomSyncThreeYears": "Set +3 yrs",
+  "superStrategyDuplicateCategory": "Each investment category can only appear once.",
+  "superStrategyDeleted": "Investment strategy deleted.",
+  "superStmtDuplicateDateWarning": "A statement dated {date} already exists for this account. Saving will add another entry on the same date.",
+  "@superStmtDuplicateDateWarning": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "superStmtApplyBreakdown": "Use breakdown sum ({amount})",
+  "@superStmtApplyBreakdown": {
+    "placeholders": {
+      "amount": { "type": "String" }
+    }
+  },
+  "superStmtBreakdownMismatch": "Breakdown totals {breakdown}, which differs from Payments In ({paymentsIn}).",
+  "@superStmtBreakdownMismatch": {
+    "placeholders": {
+      "breakdown": { "type": "String" },
+      "paymentsIn": { "type": "String" }
+    }
+  },
+  "superStmtSortNewest": "Newest first",
+  "superStmtSortOldest": "Oldest first",
+  "superStmtAllYears": "All Years",
+  "superEmptyImportHint": "Add your first superannuation account to enter statements or import historical rows from Superannuation Statement Summary.xlsx or CSV.",
+  "dashboardSuperCardTitle": "Superannuation",
+  "dashboardSuperEmpty": "No superannuation accounts recorded yet.",
+  "dashboardSuperAccountsSummary": "{accounts, plural, =1{1 account} other{{accounts} accounts}} • {statements, plural, =0{0 statements} =1{1 statement} other{{statements} statements}}",
+  "@dashboardSuperAccountsSummary": {
+    "placeholders": {
+      "accounts": { "type": "int" },
+      "statements": { "type": "int" }
+    }
+  },
+  "dashboardSuperNominationAlerts": "{count, plural, =1{1 nomination alert} other{{count} nomination alerts}}",
+  "@dashboardSuperNominationAlerts": {
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "dashboardSuperNominationsOk": "Nominations up to date",
+  "dashboardSuperLastStatement": "Last statement: {date}",
+  "@dashboardSuperLastStatement": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "dashboardElectricityCardTitle": "Electricity Usage & Cost",
+  "dashboardElectricityFyEmpty": "No electricity bills recorded for {fyLabel} yet.",
+  "@dashboardElectricityFyEmpty": {
+    "placeholders": {
+      "fyLabel": { "type": "String" }
+    }
+  },
+  "dashboardElectricityFyBillsSummary": "{count, plural, =1{1 bill in {fyLabel}} other{{count} bills in {fyLabel}}}",
+  "@dashboardElectricityFyBillsSummary": {
+    "placeholders": {
+      "count": { "type": "int" },
+      "fyLabel": { "type": "String" }
+    }
+  },
+  "dashboardElectricityLastBillEnd": "Last bill end: {date}",
+  "@dashboardElectricityLastBillEnd": {
+    "placeholders": {
+      "date": { "type": "String" }
+    }
+  },
+  "dashboardOpenElectricity": "Electricity Tracker"
 }

@@ -5,6 +5,7 @@ import 'backup/backup_codec.dart';
 import 'backup/core_backup_codec.dart';
 import 'backup/electricity_backup_codec.dart';
 import 'backup/income_expense_backup_codec.dart';
+import 'backup/superannuation_backup_codec.dart';
 import 'backup/time_backup_codec.dart';
 
 export 'backup/backup_codec.dart' show BackupFormatException;
@@ -22,10 +23,11 @@ class DatabaseBackupService {
       TimeBackupCodec(),
       IncomeExpenseBackupCodec(),
       ElectricityBackupCodec(),
+      SuperannuationBackupCodec(),
     ],
   });
 
-  static const int currentBackupVersion = 6;
+  static const int currentBackupVersion = 7;
 
   final AppDatabase _db;
 

@@ -8,6 +8,8 @@ import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/database/database_providers.dart';
 import 'package:retiremate/core/navigation/app_router.dart';
 import 'package:retiremate/core/widgets/help_info_button.dart';
+import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
+import 'package:retiremate/features/superannuation/domain/superannuation_models.dart';
 import 'package:retiremate/l10n/generated/app_localizations.dart';
 
 import '../helpers/test_app_harness.dart';
@@ -95,9 +97,23 @@ void main() {
       expect(rail.extended, isTrue);
       expect(find.text('RetireMate'), findsOneWidget);
 
-      // Renders live Current Financial Year Cash Flow card (`TD-41`).
+      // Renders live Current Financial Year Cash Flow, Superannuation &
+      // Electricity overview cards.
       expect(find.byKey(const Key('dashboard_cash_flow_card')), findsOneWidget);
       expect(find.textContaining('No transactions recorded'), findsOneWidget);
+      expect(find.byKey(const Key('dashboard_super_card')), findsOneWidget);
+      expect(
+        find.text('No superannuation accounts recorded yet.'),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const Key('dashboard_electricity_card')),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('No electricity bills recorded for'),
+        findsOneWidget,
+      );
 
       // Tapping Planning Horizon ActionChip navigates to Time screen.
       final horizonChip = find.byKey(const Key('dashboard_horizon_chip'));
@@ -108,6 +124,110 @@ void main() {
 
       await disposeRetireMateTestApp(tester, db);
     });
+
+    testWidgets(
+      'displays populated Superannuation & Electricity Dashboard overviews and navigates cleanly',
+      (tester) async {
+        final db = AppDatabase(NativeDatabase.memory());
+        final accId = await db.superannuationDao.saveAccount(
+          const SuperAccountInput(
+            fundName: 'AustralianSuper',
+            accountName: 'Accumulation',
+            phase: SuperAccountPhase.accumulation,
+          ),
+        );
+        await db.superannuationDao.saveNomination(
+          SuperNominationInput(
+            accountId: accId,
+            nominationType: SuperNominationType.bindingNonLapsing,
+            effectiveDate: DateTime(2025, 1, 1),
+            beneficiaries: const [
+              SuperBeneficiaryInput(
+                beneficiaryName: 'Jordan',
+                relationship: SuperBeneficiaryRelationship.spouse,
+                isTaxDependant: true,
+                allocationPct: 100.0,
+              ),
+            ],
+          ),
+        );
+        await db.superannuationDao.saveStatement(
+          SuperStatementInput(
+            accountId: accId,
+            statementDate: DateTime(2026, 6, 30),
+            openingBalance: 400000.0,
+            paymentsIn: 25000.0,
+            investmentEarnings: 35000.0,
+          ),
+        );
+        // Prior-FY bill (FY 2026) — must NOT be included in current-FY (FY 2027) totals.
+        await db.electricityDao.saveBill(
+          ElectricityBillInput(
+            startDate: DateTime(2026, 4, 1),
+            endDate: DateTime(2026, 6, 30),
+            peakAmount: 300.0,
+            offPeakAmount: 120.0,
+            dailySupplyAmount: 100.0,
+            solarExportAmount: -80.0,
+          ),
+        );
+        // Current-FY bill (FY 2027: 1 July 2026 – 30 September 2026).
+        await db.electricityDao.saveBill(
+          ElectricityBillInput(
+            startDate: DateTime(2026, 7, 1),
+            endDate: DateTime(2026, 9, 30),
+            peakAmount: 250.0,
+            offPeakAmount: 110.0,
+            dailySupplyAmount: 90.0,
+            solarExportAmount: -60.0,
+          ),
+        );
+
+        tester.view.physicalSize = const Size(1280, 960);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.resetPhysicalSize);
+
+        await tester.pumpWidget(
+          buildRetireMateTestApp(db: db, fixedNow: DateTime(2026, 7, 1)),
+        );
+        await tester.pumpAndSettle();
+
+        expect(find.text('\$460,000.00'), findsOneWidget);
+        expect(find.text('1 account • 1 statement'), findsOneWidget);
+        expect(find.text('Last statement: 30/06/2026'), findsOneWidget);
+        expect(find.text('Nominations up to date'), findsOneWidget);
+        // Current FY 2027 only: $250 + $110 + $90 - $60 = $390.00 (excludes prior-FY $440.00).
+        expect(find.text('\$390.00'), findsOneWidget);
+        expect(find.text('1 bill in 30 June 2027'), findsOneWidget);
+        expect(find.text('Last bill end: 30/09/2026'), findsOneWidget);
+        expect(find.textContaining('Solar Export: -\$60.00'), findsOneWidget);
+
+        // Navigate directly from Dashboard card to Superannuation Tracker.
+        final superBtn = find.byKey(const Key('dashboard_open_super_button'));
+        await tester.ensureVisible(superBtn);
+        await tester.tap(superBtn);
+        await tester.pumpAndSettle();
+        expect(find.text('Accounts & Nominations'), findsOneWidget);
+
+        // Return to Dashboard and navigate directly to Electricity Tracker.
+        await tester.tap(
+          find.descendant(
+            of: find.byType(NavigationRail),
+            matching: find.text('Dashboard'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final elecBtn = find.byKey(
+          const Key('dashboard_open_electricity_button'),
+        );
+        await tester.ensureVisible(elecBtn);
+        await tester.tap(elecBtn);
+        await tester.pumpAndSettle();
+        expect(find.text('FY Summary'), findsOneWidget);
+
+        await disposeRetireMateTestApp(tester, db);
+      },
+    );
   });
 
   group('Contextual Help & Glossary', () {
