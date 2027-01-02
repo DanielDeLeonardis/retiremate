@@ -103,12 +103,6 @@ abstract class AppLocalizations {
   /// **'RetireMate'**
   String get appTitle;
 
-  /// No description provided for @appSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Australian Retirement Planning & Management'**
-  String get appSubtitle;
-
   /// No description provided for @disclaimerBanner.
   ///
   /// In en, this message translates to:
@@ -1362,12 +1356,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong: {message}'**
   String commonError(String message);
-
-  /// No description provided for @commonRetry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get commonRetry;
 
   /// No description provided for @incExpTitle.
   ///
@@ -2836,7 +2824,7 @@ abstract class AppLocalizations {
   /// No description provided for @dashboardCashFlowCardTitle.
   ///
   /// In en, this message translates to:
-  /// **'Current Financial Year Cash Flow'**
+  /// **'Current FY Cash Flow'**
   String get dashboardCashFlowCardTitle;
 
   /// No description provided for @dashboardCashFlowEmpty.
@@ -2902,8 +2890,14 @@ abstract class AppLocalizations {
   /// No description provided for @settingsLocalDataSummary.
   ///
   /// In en, this message translates to:
-  /// **'{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}}'**
-  String settingsLocalDataSummary(int transactions, int snapshots, int bills);
+  /// **'{transactions, plural, =1{1 transaction} other{{transactions} transactions}} • {snapshots, plural, =1{1 longevity snapshot} other{{snapshots} longevity snapshots}} • {bills, plural, =1{1 electricity bill} other{{bills} electricity bills}} • {superAccounts, plural, =1{1 super account} other{{superAccounts} super accounts}} • {superStatements, plural, =1{1 super statement} other{{superStatements} super statements}}'**
+  String settingsLocalDataSummary(
+    int transactions,
+    int snapshots,
+    int bills,
+    int superAccounts,
+    int superStatements,
+  );
 
   /// No description provided for @moneyElecLiveSummary.
   ///
@@ -3547,6 +3541,1144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Bill notes: {notes}'**
   String elecNotesTooltip(String notes);
+
+  /// No description provided for @moneySuperLiveSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No accounts recorded yet} =1{1 account} other{{count} accounts}} • Balance: {balance}'**
+  String moneySuperLiveSummary(int count, String balance);
+
+  /// No description provided for @superTabAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts & Nominations'**
+  String get superTabAccounts;
+
+  /// No description provided for @superTabStatements.
+  ///
+  /// In en, this message translates to:
+  /// **'Statements'**
+  String get superTabStatements;
+
+  /// No description provided for @superTabCharts.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic Charts'**
+  String get superTabCharts;
+
+  /// No description provided for @superAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Super Account'**
+  String get superAddAccount;
+
+  /// No description provided for @superEditAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Super Account'**
+  String get superEditAccount;
+
+  /// No description provided for @superDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Super Account'**
+  String get superDeleteAccount;
+
+  /// No description provided for @superAccountSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation account saved.'**
+  String get superAccountSaved;
+
+  /// No description provided for @superAccountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation account deleted.'**
+  String get superAccountDeleted;
+
+  /// No description provided for @superNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'No superannuation accounts recorded yet. Add an account to track balances, investment categories, binding death nominations, and historical statements.'**
+  String get superNoAccounts;
+
+  /// No description provided for @superKpiTotalBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Super Balance'**
+  String get superKpiTotalBalance;
+
+  /// No description provided for @superKpiActiveAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Accounts'**
+  String get superKpiActiveAccounts;
+
+  /// No description provided for @superKpiStatements.
+  ///
+  /// In en, this message translates to:
+  /// **'Statements'**
+  String get superKpiStatements;
+
+  /// No description provided for @superKpiNominationAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Nomination Alerts'**
+  String get superKpiNominationAlerts;
+
+  /// No description provided for @superPhaseAccumulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Accumulation'**
+  String get superPhaseAccumulation;
+
+  /// No description provided for @superPhaseTtr.
+  ///
+  /// In en, this message translates to:
+  /// **'Transition to Retirement (TTR)'**
+  String get superPhaseTtr;
+
+  /// No description provided for @superPhasePension.
+  ///
+  /// In en, this message translates to:
+  /// **'Account-Based Pension'**
+  String get superPhasePension;
+
+  /// No description provided for @superFieldFundName.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Fund Name'**
+  String get superFieldFundName;
+
+  /// No description provided for @superFieldAccountName.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Name'**
+  String get superFieldAccountName;
+
+  /// No description provided for @superFieldAccountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Member / Account Number (optional)'**
+  String get superFieldAccountNumber;
+
+  /// No description provided for @superFieldMember.
+  ///
+  /// In en, this message translates to:
+  /// **'Household Member (optional)'**
+  String get superFieldMember;
+
+  /// No description provided for @superFieldMemberUnassigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned'**
+  String get superFieldMemberUnassigned;
+
+  /// No description provided for @superFieldPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Phase'**
+  String get superFieldPhase;
+
+  /// No description provided for @superFieldTaxFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax-Free Component (\$, optional)'**
+  String get superFieldTaxFree;
+
+  /// No description provided for @superFieldTaxable.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable Component (\$, optional)'**
+  String get superFieldTaxable;
+
+  /// No description provided for @superFieldActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Account'**
+  String get superFieldActive;
+
+  /// No description provided for @superFieldNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes (optional)'**
+  String get superFieldNotes;
+
+  /// No description provided for @superStrategyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Category'**
+  String get superStrategyTitle;
+
+  /// No description provided for @superStrategyManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Strategy'**
+  String get superStrategyManage;
+
+  /// No description provided for @superStrategyHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Strategy History'**
+  String get superStrategyHistory;
+
+  /// No description provided for @superStrategyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No investment category recorded yet.'**
+  String get superStrategyNone;
+
+  /// No description provided for @superStrategyEffectiveDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective Date (dd/MM/yyyy)'**
+  String get superStrategyEffectiveDate;
+
+  /// No description provided for @superStrategyAddRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Option'**
+  String get superStrategyAddRow;
+
+  /// No description provided for @superStrategyCategoryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Option'**
+  String get superStrategyCategoryLabel;
+
+  /// No description provided for @superStrategyPctLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocation (%)'**
+  String get superStrategyPctLabel;
+
+  /// No description provided for @superStrategyTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Allocation: {pct}%'**
+  String superStrategyTotalLabel(String pct);
+
+  /// No description provided for @superStrategyValidationTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment allocations must sum to exactly 100%.'**
+  String get superStrategyValidationTotal;
+
+  /// No description provided for @superStrategySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment strategy saved.'**
+  String get superStrategySaved;
+
+  /// No description provided for @superStrategyEffectiveCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective {date}'**
+  String superStrategyEffectiveCaption(String date);
+
+  /// No description provided for @superNomTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Benefit Nomination'**
+  String get superNomTitle;
+
+  /// No description provided for @superNomManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage Nomination'**
+  String get superNomManage;
+
+  /// No description provided for @superNomTypeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nomination Type'**
+  String get superNomTypeLabel;
+
+  /// No description provided for @superNomTypeBindingLapsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Binding (Lapsing — 3 Years)'**
+  String get superNomTypeBindingLapsing;
+
+  /// No description provided for @superNomTypeBindingNonLapsing.
+  ///
+  /// In en, this message translates to:
+  /// **'Binding (Non-Lapsing)'**
+  String get superNomTypeBindingNonLapsing;
+
+  /// No description provided for @superNomTypeNonBinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Binding'**
+  String get superNomTypeNonBinding;
+
+  /// No description provided for @superNomTypeReversionary.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversionary Pension'**
+  String get superNomTypeReversionary;
+
+  /// No description provided for @superNomTypeNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No Nomination'**
+  String get superNomTypeNone;
+
+  /// No description provided for @superNomEffectiveDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed / Effective Date (dd/MM/yyyy)'**
+  String get superNomEffectiveDate;
+
+  /// No description provided for @superNomExpiryDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry Date (dd/MM/yyyy)'**
+  String get superNomExpiryDate;
+
+  /// No description provided for @superNomBeneficiariesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominated Beneficiaries'**
+  String get superNomBeneficiariesTitle;
+
+  /// No description provided for @superNomAddBeneficiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Beneficiary'**
+  String get superNomAddBeneficiary;
+
+  /// No description provided for @superNomBeneficiaryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary Name'**
+  String get superNomBeneficiaryName;
+
+  /// No description provided for @superNomRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'Relationship'**
+  String get superNomRelationship;
+
+  /// No description provided for @superNomRelSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse / Partner'**
+  String get superNomRelSpouse;
+
+  /// No description provided for @superNomRelChild.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get superNomRelChild;
+
+  /// No description provided for @superNomRelFinancial.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial Dependant'**
+  String get superNomRelFinancial;
+
+  /// No description provided for @superNomRelInterdependency.
+  ///
+  /// In en, this message translates to:
+  /// **'Interdependency'**
+  String get superNomRelInterdependency;
+
+  /// No description provided for @superNomRelLpr.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal Personal Representative (Estate)'**
+  String get superNomRelLpr;
+
+  /// No description provided for @superNomTaxDependant.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Dependant'**
+  String get superNomTaxDependant;
+
+  /// No description provided for @superNomNonTaxDependant.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-Tax Dependant'**
+  String get superNomNonTaxDependant;
+
+  /// No description provided for @superNomValidationTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary allocations must sum to exactly 100%.'**
+  String get superNomValidationTotal;
+
+  /// No description provided for @superNomSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Death benefit nomination saved.'**
+  String get superNomSaved;
+
+  /// No description provided for @superNomStatusMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'No valid nomination recorded'**
+  String get superNomStatusMissing;
+
+  /// No description provided for @superNomStatusExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired {days} days ago — renew immediately'**
+  String superNomStatusExpired(int days);
+
+  /// No description provided for @superNomStatusExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires in {days} days ({date})'**
+  String superNomStatusExpiringSoon(int days, String date);
+
+  /// No description provided for @superNomStatusValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String superNomStatusValidUntil(String date);
+
+  /// No description provided for @superNomStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active nomination'**
+  String get superNomStatusActive;
+
+  /// No description provided for @superLatestBalanceCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest balance ({date})'**
+  String superLatestBalanceCaption(String date);
+
+  /// No description provided for @superNoStatementsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No statements recorded for this account yet. Add a statement or import Superannuation Statement Summary.xlsx.'**
+  String get superNoStatementsYet;
+
+  /// No description provided for @superAddStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Statement'**
+  String get superAddStatement;
+
+  /// No description provided for @superEditStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Statement'**
+  String get superEditStatement;
+
+  /// No description provided for @superDeleteStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Statement'**
+  String get superDeleteStatement;
+
+  /// No description provided for @superStatementSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation statement saved.'**
+  String get superStatementSaved;
+
+  /// No description provided for @superStatementDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation statement deleted.'**
+  String get superStatementDeleted;
+
+  /// No description provided for @superImportXlsx.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Summary.xlsx'**
+  String get superImportXlsx;
+
+  /// No description provided for @superImportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get superImportCsv;
+
+  /// No description provided for @superImportResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {imported} of {read} superannuation statements ({skipped} skipped).'**
+  String superImportResult(int imported, int read, int skipped);
+
+  /// No description provided for @superSelectAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Super Account'**
+  String get superSelectAccountLabel;
+
+  /// No description provided for @superRollingWindowLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling Avg'**
+  String get superRollingWindowLabel;
+
+  /// No description provided for @superRollingYearsOption.
+  ///
+  /// In en, this message translates to:
+  /// **'{years}-Period Avg'**
+  String superRollingYearsOption(int years);
+
+  /// No description provided for @superStatementDateField.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement Date (dd/MM/yyyy)'**
+  String get superStatementDateField;
+
+  /// No description provided for @superSectionCoreBalances.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances, Contributions & Costs'**
+  String get superSectionCoreBalances;
+
+  /// No description provided for @superSectionContributions.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Contribution Breakdown (\$)'**
+  String get superSectionContributions;
+
+  /// No description provided for @superSectionInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Death, TPD & Income Protection Benefits (\$)'**
+  String get superSectionInsurance;
+
+  /// No description provided for @superOutflowHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments Out, Insurance Premiums, and Fixed Costs are stored as negative outflows; Net Tax and Investment Earnings accept positive or negative values.'**
+  String get superOutflowHelper;
+
+  /// No description provided for @superFieldSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported Salary (\$)'**
+  String get superFieldSalary;
+
+  /// No description provided for @superFieldOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Balance (\$)'**
+  String get superFieldOpening;
+
+  /// No description provided for @superFieldPaymentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Payments In (\$)'**
+  String get superFieldPaymentsIn;
+
+  /// No description provided for @superFieldEmployerSg.
+  ///
+  /// In en, this message translates to:
+  /// **'Employer SG (\$)'**
+  String get superFieldEmployerSg;
+
+  /// No description provided for @superFieldSalSac.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary Sacrifice (\$)'**
+  String get superFieldSalSac;
+
+  /// No description provided for @superFieldPersConc.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Concessional (\$)'**
+  String get superFieldPersConc;
+
+  /// No description provided for @superFieldPersNonConc.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal Non-Concessional (\$)'**
+  String get superFieldPersNonConc;
+
+  /// No description provided for @superFieldDownsizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Downsizer Contribution (\$)'**
+  String get superFieldDownsizer;
+
+  /// No description provided for @superFieldGovCo.
+  ///
+  /// In en, this message translates to:
+  /// **'Gov Co-Contribution (\$)'**
+  String get superFieldGovCo;
+
+  /// No description provided for @superFieldPaymentsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments Out (-\$)'**
+  String get superFieldPaymentsOut;
+
+  /// No description provided for @superFieldInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Premiums (-\$)'**
+  String get superFieldInsurance;
+
+  /// No description provided for @superFieldFixedCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Costs / Admin Fees (-\$)'**
+  String get superFieldFixedCosts;
+
+  /// No description provided for @superFieldNetTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Tax (\$)'**
+  String get superFieldNetTax;
+
+  /// No description provided for @superFieldEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Earnings (\$)'**
+  String get superFieldEarnings;
+
+  /// No description provided for @superFieldWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal Benefit (\$, optional)'**
+  String get superFieldWithdrawal;
+
+  /// No description provided for @superFieldDeathBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Benefit (\$)'**
+  String get superFieldDeathBenefit;
+
+  /// No description provided for @superFieldTpdBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'TPD Benefit (\$)'**
+  String get superFieldTpdBenefit;
+
+  /// No description provided for @superFieldDeathInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Insured Amount (\$)'**
+  String get superFieldDeathInsured;
+
+  /// No description provided for @superFieldTpdInsured.
+  ///
+  /// In en, this message translates to:
+  /// **'TPD Insured Amount (\$)'**
+  String get superFieldTpdInsured;
+
+  /// No description provided for @superFieldIncomeProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Protection Payable (\$)'**
+  String get superFieldIncomeProtection;
+
+  /// No description provided for @superFieldIpNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Protection Notes (waiting / benefit period)'**
+  String get superFieldIpNotes;
+
+  /// No description provided for @superLiveClosingPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Computed Closing: {closing} • Before Costs: {beforePct} • After Costs: {afterPct}'**
+  String superLiveClosingPreview(
+    String closing,
+    String beforePct,
+    String afterPct,
+  );
+
+  /// No description provided for @superReconciliationWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing Balance differs from Reported Withdrawal Benefit by {variance}.'**
+  String superReconciliationWarning(String variance);
+
+  /// No description provided for @superColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement Date'**
+  String get superColDate;
+
+  /// No description provided for @superColOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Bal'**
+  String get superColOpening;
+
+  /// No description provided for @superColPaymentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments In'**
+  String get superColPaymentsIn;
+
+  /// No description provided for @superColPaymentsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments Out'**
+  String get superColPaymentsOut;
+
+  /// No description provided for @superColInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance'**
+  String get superColInsurance;
+
+  /// No description provided for @superColFixedCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Costs'**
+  String get superColFixedCosts;
+
+  /// No description provided for @superColNetTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Tax'**
+  String get superColNetTax;
+
+  /// No description provided for @superColEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get superColEarnings;
+
+  /// No description provided for @superColClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing Bal'**
+  String get superColClosing;
+
+  /// No description provided for @superColWithdrawal.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal Ben'**
+  String get superColWithdrawal;
+
+  /// No description provided for @superColBeforeCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'% Before Costs'**
+  String get superColBeforeCosts;
+
+  /// No description provided for @superColAfterCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'% After Costs'**
+  String get superColAfterCosts;
+
+  /// No description provided for @superColSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get superColSalary;
+
+  /// No description provided for @superColSalaryPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary % Inc'**
+  String get superColSalaryPct;
+
+  /// No description provided for @superColBalPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Bal % Inc'**
+  String get superColBalPct;
+
+  /// No description provided for @superColAvgPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg % Inc'**
+  String get superColAvgPct;
+
+  /// No description provided for @superColRollingPct.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling Avg %'**
+  String get superColRollingPct;
+
+  /// No description provided for @superColCagr.
+  ///
+  /// In en, this message translates to:
+  /// **'CAGR %'**
+  String get superColCagr;
+
+  /// No description provided for @superColCumulIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumul. In'**
+  String get superColCumulIn;
+
+  /// No description provided for @superColCumulEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumul. Earnings'**
+  String get superColCumulEarnings;
+
+  /// No description provided for @superColDeathBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Benefit'**
+  String get superColDeathBenefit;
+
+  /// No description provided for @superColTpdBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'TPD Benefit'**
+  String get superColTpdBenefit;
+
+  /// No description provided for @superColIncomeProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Prot.'**
+  String get superColIncomeProtection;
+
+  /// No description provided for @superExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation Statement Summary'**
+  String get superExportTitle;
+
+  /// No description provided for @superExportSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{fund} — {account}'**
+  String superExportSubtitle(String fund, String account);
+
+  /// No description provided for @superChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamic Superannuation Metric Chart'**
+  String get superChartTitle;
+
+  /// No description provided for @superChartSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select one or more dollar (\$) or percentage (%) metrics to compare over time.'**
+  String get superChartSubtitle;
+
+  /// No description provided for @superChartNoData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or import at least one statement to view dynamic superannuation charts.'**
+  String get superChartNoData;
+
+  /// No description provided for @superChartDollarMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Dollar Metrics (\$)'**
+  String get superChartDollarMetrics;
+
+  /// No description provided for @superChartPercentMetrics.
+  ///
+  /// In en, this message translates to:
+  /// **'Return & Growth Metrics (%)'**
+  String get superChartPercentMetrics;
+
+  /// No description provided for @superChartRangeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get superChartRangeAll;
+
+  /// No description provided for @superChartRange3y.
+  ///
+  /// In en, this message translates to:
+  /// **'3Y'**
+  String get superChartRange3y;
+
+  /// No description provided for @superChartRange5y.
+  ///
+  /// In en, this message translates to:
+  /// **'5Y'**
+  String get superChartRange5y;
+
+  /// No description provided for @superChartRange10y.
+  ///
+  /// In en, this message translates to:
+  /// **'10Y'**
+  String get superChartRange10y;
+
+  /// No description provided for @superMetricClosingBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing Balance'**
+  String get superMetricClosingBalance;
+
+  /// No description provided for @superMetricWithdrawalBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdrawal Benefit'**
+  String get superMetricWithdrawalBenefit;
+
+  /// No description provided for @superMetricSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get superMetricSalary;
+
+  /// No description provided for @superMetricPaymentsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments In'**
+  String get superMetricPaymentsIn;
+
+  /// No description provided for @superMetricPaymentsOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments Out'**
+  String get superMetricPaymentsOut;
+
+  /// No description provided for @superMetricInsurance.
+  ///
+  /// In en, this message translates to:
+  /// **'Insurance Premiums'**
+  String get superMetricInsurance;
+
+  /// No description provided for @superMetricFixedCosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed Costs'**
+  String get superMetricFixedCosts;
+
+  /// No description provided for @superMetricNetTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Tax'**
+  String get superMetricNetTax;
+
+  /// No description provided for @superMetricEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment Earnings'**
+  String get superMetricEarnings;
+
+  /// No description provided for @superMetricCumulIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative Payments In'**
+  String get superMetricCumulIn;
+
+  /// No description provided for @superMetricCumulEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cumulative Earnings'**
+  String get superMetricCumulEarnings;
+
+  /// No description provided for @superMetricDeathBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'Death Benefit'**
+  String get superMetricDeathBenefit;
+
+  /// No description provided for @superMetricTpdBenefit.
+  ///
+  /// In en, this message translates to:
+  /// **'TPD Benefit'**
+  String get superMetricTpdBenefit;
+
+  /// No description provided for @superMetricIncomeProtection.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Protection'**
+  String get superMetricIncomeProtection;
+
+  /// No description provided for @superMetricReturnBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Return % Before Costs'**
+  String get superMetricReturnBefore;
+
+  /// No description provided for @superMetricReturnAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Return % After Costs'**
+  String get superMetricReturnAfter;
+
+  /// No description provided for @superMetricBalanceGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance Growth %'**
+  String get superMetricBalanceGrowth;
+
+  /// No description provided for @superMetricAllTimeAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'All-Time Avg %'**
+  String get superMetricAllTimeAvg;
+
+  /// No description provided for @superMetricRollingAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Rolling Avg %'**
+  String get superMetricRollingAvg;
+
+  /// No description provided for @superMetricCagr.
+  ///
+  /// In en, this message translates to:
+  /// **'CAGR %'**
+  String get superMetricCagr;
+
+  /// No description provided for @superMetricSalaryGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Salary Growth %'**
+  String get superMetricSalaryGrowth;
+
+  /// No description provided for @superInactiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get superInactiveBadge;
+
+  /// No description provided for @superShowInactiveAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Show inactive accounts'**
+  String get superShowInactiveAccounts;
+
+  /// No description provided for @superChipTaxFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax-Free: {amount}'**
+  String superChipTaxFree(String amount);
+
+  /// No description provided for @superChipTaxable.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable: {amount}'**
+  String superChipTaxable(String amount);
+
+  /// No description provided for @superNomExpiryBeforeEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiry date must be on or after effective date.'**
+  String get superNomExpiryBeforeEffective;
+
+  /// No description provided for @superNomSyncThreeYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Set +3 yrs'**
+  String get superNomSyncThreeYears;
+
+  /// No description provided for @superStrategyDuplicateCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Each investment category can only appear once.'**
+  String get superStrategyDuplicateCategory;
+
+  /// No description provided for @superStrategyDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Investment strategy deleted.'**
+  String get superStrategyDeleted;
+
+  /// No description provided for @superStmtDuplicateDateWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'A statement dated {date} already exists for this account. Saving will add another entry on the same date.'**
+  String superStmtDuplicateDateWarning(String date);
+
+  /// No description provided for @superStmtApplyBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Use breakdown sum ({amount})'**
+  String superStmtApplyBreakdown(String amount);
+
+  /// No description provided for @superStmtBreakdownMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakdown totals {breakdown}, which differs from Payments In ({paymentsIn}).'**
+  String superStmtBreakdownMismatch(String breakdown, String paymentsIn);
+
+  /// No description provided for @superStmtSortNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Newest first'**
+  String get superStmtSortNewest;
+
+  /// No description provided for @superStmtSortOldest.
+  ///
+  /// In en, this message translates to:
+  /// **'Oldest first'**
+  String get superStmtSortOldest;
+
+  /// No description provided for @superStmtAllYears.
+  ///
+  /// In en, this message translates to:
+  /// **'All Years'**
+  String get superStmtAllYears;
+
+  /// No description provided for @superEmptyImportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your first superannuation account to enter statements or import historical rows from Superannuation Statement Summary.xlsx or CSV.'**
+  String get superEmptyImportHint;
+
+  /// No description provided for @dashboardSuperCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Superannuation'**
+  String get dashboardSuperCardTitle;
+
+  /// No description provided for @dashboardSuperEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No superannuation accounts recorded yet.'**
+  String get dashboardSuperEmpty;
+
+  /// No description provided for @dashboardSuperAccountsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{accounts, plural, =1{1 account} other{{accounts} accounts}} • {statements, plural, =0{0 statements} =1{1 statement} other{{statements} statements}}'**
+  String dashboardSuperAccountsSummary(int accounts, int statements);
+
+  /// No description provided for @dashboardSuperNominationAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 nomination alert} other{{count} nomination alerts}}'**
+  String dashboardSuperNominationAlerts(int count);
+
+  /// No description provided for @dashboardSuperNominationsOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Nominations up to date'**
+  String get dashboardSuperNominationsOk;
+
+  /// No description provided for @dashboardSuperLastStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'Last statement: {date}'**
+  String dashboardSuperLastStatement(String date);
+
+  /// No description provided for @dashboardElectricityCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity Usage & Cost'**
+  String get dashboardElectricityCardTitle;
+
+  /// No description provided for @dashboardElectricityFyEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No electricity bills recorded for {fyLabel} yet.'**
+  String dashboardElectricityFyEmpty(String fyLabel);
+
+  /// No description provided for @dashboardElectricityFyBillsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 bill in {fyLabel}} other{{count} bills in {fyLabel}}}'**
+  String dashboardElectricityFyBillsSummary(int count, String fyLabel);
+
+  /// No description provided for @dashboardElectricityLastBillEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Last bill end: {date}'**
+  String dashboardElectricityLastBillEnd(String date);
+
+  /// No description provided for @dashboardOpenElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity Tracker'**
+  String get dashboardOpenElectricity;
 }
 
 class _AppLocalizationsDelegate

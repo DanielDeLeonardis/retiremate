@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/database/app_database.dart';
 import 'package:retiremate/core/database/database_backup_service.dart';
 import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
+import 'package:retiremate/features/superannuation/domain/superannuation_models.dart';
 import 'package:sqlite3/sqlite3.dart' as sqlite;
 
 void main() {
@@ -595,6 +596,156 @@ void main() {
       expect(restoredBills, hasLength(1));
       expect(restoredBills.single.bill.retailer, 'AusGrid Energy');
       expect(restoredBills.single.periods, hasLength(2));
+    });
+
+    test('migrates cleanly from v6 -> v7 creating superannuation tables and round-trips v7 backup', () async {
+      final raw = sqlite.sqlite3.openInMemory();
+      raw.execute('PRAGMA user_version = 6;');
+      createV1Tables(raw);
+      raw.execute('''
+        CREATE TABLE electricity_bills (
+          id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+          start_date INTEGER NOT NULL,
+          end_date INTEGER NOT NULL,
+          retailer TEXT NULL,
+          plan_name TEXT NULL,
+          peak_amount REAL NOT NULL DEFAULT 0.0,
+          off_peak_amount REAL NOT NULL DEFAULT 0.0,
+          shoulder_amount REAL NOT NULL DEFAULT 0.0,
+          daily_supply_amount REAL NOT NULL DEFAULT 0.0,
+          solar_export_amount REAL NOT NULL DEFAULT 0.0,
+          bill_relief_amount REAL NOT NULL DEFAULT 0.0,
+          credit_non_billable_amount REAL NOT NULL DEFAULT 0.0,
+          reversed_charge_amount REAL NOT NULL DEFAULT 0.0,
+          peak_kwh REAL NULL,
+          off_peak_kwh REAL NULL,
+          shoulder_kwh REAL NULL,
+          solar_export_kwh REAL NULL,
+          notes TEXT NULL,
+          created_at INTEGER NOT NULL DEFAULT 0,
+          updated_at INTEGER NOT NULL DEFAULT 0
+        );
+      ''');
+
+      final migrated = AppDatabase(NativeDatabase.opened(raw));
+      addTearDown(migrated.close);
+      expect(await migrated.isForeignKeysEnabled(), isTrue);
+
+      final accId = await migrated.superannuationDao.saveAccount(
+        const SuperAccountInput(
+          fundName: 'AustralianSuper',
+          accountName: 'Accumulation',
+          phase: SuperAccountPhase.accumulation,
+        ),
+      );
+      expect(accId, greaterThan(0));
+      await migrated.superannuationDao.saveInvestmentStrategy(
+        accountId: accId,
+        effectiveDate: DateTime(2026, 7, 1),
+        allocations: const [
+          SuperInvestmentAllocationInput(
+            categoryName: 'Growth',
+            allocationPct: 70,
+          ),
+          SuperInvestmentAllocationInput(
+            categoryName: 'Indexed',
+            allocationPct: 30,
+          ),
+        ],
+      );
+      await migrated.superannuationDao.saveNomination(
+        SuperNominationInput(
+          accountId: accId,
+          nominationType: SuperNominationType.bindingLapsing,
+          effectiveDate: DateTime(2025, 7, 1),
+          expiryDate: DateTime(2028, 7, 1),
+          beneficiaries: const [
+            SuperBeneficiaryInput(
+              beneficiaryName: 'Jordan',
+              relationship: SuperBeneficiaryRelationship.spouse,
+              isTaxDependant: true,
+              allocationPct: 100,
+            ),
+          ],
+        ),
+      );
+      await migrated.superannuationDao.saveStatement(
+        SuperStatementInput(
+          accountId: accId,
+          statementDate: DateTime(2026, 6, 30),
+          salaryAmount: 120000.0,
+          openingBalance: 400000.0,
+          paymentsIn: 25000.0,
+          insurancePremiums: -1100.0,
+          fixedCosts: -260.0,
+          netTax: -3750.0,
+          investmentEarnings: 36000.0,
+          withdrawalBenefit: 455890.0,
+        ),
+      );
+
+      // Full v7 backup & restore round-trip across all 27 tables.
+      final fullDb = AppDatabase(NativeDatabase.memory());
+      addTearDown(fullDb.close);
+      final fAccId = await fullDb.superannuationDao.saveAccount(
+        const SuperAccountInput(
+          fundName: 'UniSuper',
+          accountName: 'Flexi Pension',
+          phase: SuperAccountPhase.pension,
+          taxFreeComponent: 200000.0,
+          taxableComponent: 350000.0,
+        ),
+        now: DateTime(2026, 7, 1),
+      );
+      await fullDb.superannuationDao.saveInvestmentStrategy(
+        accountId: fAccId,
+        effectiveDate: DateTime(2026, 7, 1),
+        allocations: const [
+          SuperInvestmentAllocationInput(
+            categoryName: 'Balanced',
+            allocationPct: 100,
+          ),
+        ],
+      );
+      await fullDb.superannuationDao.saveNomination(
+        SuperNominationInput(
+          accountId: fAccId,
+          nominationType: SuperNominationType.bindingNonLapsing,
+          effectiveDate: DateTime(2025, 1, 1),
+          beneficiaries: const [
+            SuperBeneficiaryInput(
+              beneficiaryName: 'Alex',
+              relationship: SuperBeneficiaryRelationship.spouse,
+              isTaxDependant: true,
+              allocationPct: 100,
+            ),
+          ],
+        ),
+        now: DateTime(2026, 7, 1),
+      );
+      await fullDb.superannuationDao.saveStatement(
+        SuperStatementInput(
+          accountId: fAccId,
+          statementDate: DateTime(2026, 6, 30),
+          openingBalance: 550000.0,
+          paymentsOut: -27500.0,
+          fixedCosts: -320.0,
+          investmentEarnings: 41250.0,
+        ),
+        now: DateTime(2026, 7, 1),
+      );
+
+      final snap = await DatabaseBackupService(fullDb).exportToJson();
+      final restored = AppDatabase(NativeDatabase.memory());
+      addTearDown(restored.close);
+      await DatabaseBackupService(restored).restoreFromJson(snap);
+      final restoredAccs = await restored.superannuationDao.getAllAccounts();
+      expect(restoredAccs, hasLength(1));
+      expect(restoredAccs.single.fundName, 'UniSuper');
+      expect(
+        await restored.superannuationDao.getStatementsForAccount(fAccId),
+        hasLength(1),
+      );
     });
   });
 }

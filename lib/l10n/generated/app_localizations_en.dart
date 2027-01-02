@@ -13,9 +13,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'RetireMate';
 
   @override
-  String get appSubtitle => 'Australian Retirement Planning & Management';
-
-  @override
   String get disclaimerBanner =>
       'Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.';
 
@@ -733,9 +730,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String commonError(String message) {
     return 'Something went wrong: $message';
   }
-
-  @override
-  String get commonRetry => 'Retry';
 
   @override
   String get incExpTitle => 'Income & Expense Tracker';
@@ -1602,7 +1596,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get incExpShowClosedAccounts => 'Show closed accounts';
 
   @override
-  String get dashboardCashFlowCardTitle => 'Current Financial Year Cash Flow';
+  String get dashboardCashFlowCardTitle => 'Current FY Cash Flow';
 
   @override
   String dashboardCashFlowEmpty(String fyLabel) {
@@ -1662,7 +1656,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settingsNoBackupYet => 'No JSON backup exported yet.';
 
   @override
-  String settingsLocalDataSummary(int transactions, int snapshots, int bills) {
+  String settingsLocalDataSummary(
+    int transactions,
+    int snapshots,
+    int bills,
+    int superAccounts,
+    int superStatements,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       transactions,
       locale: localeName,
@@ -1681,7 +1681,19 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$bills electricity bills',
       one: '1 electricity bill',
     );
-    return '$_temp0 • $_temp1 • $_temp2';
+    String _temp3 = intl.Intl.pluralLogic(
+      superAccounts,
+      locale: localeName,
+      other: '$superAccounts super accounts',
+      one: '1 super account',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      superStatements,
+      locale: localeName,
+      other: '$superStatements super statements',
+      one: '1 super statement',
+    );
+    return '$_temp0 • $_temp1 • $_temp2 • $_temp3 • $_temp4';
   }
 
   @override
@@ -2054,6 +2066,668 @@ class AppLocalizationsEn extends AppLocalizations {
   String elecNotesTooltip(String notes) {
     return 'Bill notes: $notes';
   }
+
+  @override
+  String moneySuperLiveSummary(int count, String balance) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+      zero: 'No accounts recorded yet',
+    );
+    return '$_temp0 • Balance: $balance';
+  }
+
+  @override
+  String get superTabAccounts => 'Accounts & Nominations';
+
+  @override
+  String get superTabStatements => 'Statements';
+
+  @override
+  String get superTabCharts => 'Dynamic Charts';
+
+  @override
+  String get superAddAccount => 'Add Super Account';
+
+  @override
+  String get superEditAccount => 'Edit Super Account';
+
+  @override
+  String get superDeleteAccount => 'Delete Super Account';
+
+  @override
+  String get superAccountSaved => 'Superannuation account saved.';
+
+  @override
+  String get superAccountDeleted => 'Superannuation account deleted.';
+
+  @override
+  String get superNoAccounts =>
+      'No superannuation accounts recorded yet. Add an account to track balances, investment categories, binding death nominations, and historical statements.';
+
+  @override
+  String get superKpiTotalBalance => 'Total Super Balance';
+
+  @override
+  String get superKpiActiveAccounts => 'Active Accounts';
+
+  @override
+  String get superKpiStatements => 'Statements';
+
+  @override
+  String get superKpiNominationAlerts => 'Nomination Alerts';
+
+  @override
+  String get superPhaseAccumulation => 'Accumulation';
+
+  @override
+  String get superPhaseTtr => 'Transition to Retirement (TTR)';
+
+  @override
+  String get superPhasePension => 'Account-Based Pension';
+
+  @override
+  String get superFieldFundName => 'Super Fund Name';
+
+  @override
+  String get superFieldAccountName => 'Account Name';
+
+  @override
+  String get superFieldAccountNumber => 'Member / Account Number (optional)';
+
+  @override
+  String get superFieldMember => 'Household Member (optional)';
+
+  @override
+  String get superFieldMemberUnassigned => 'Unassigned';
+
+  @override
+  String get superFieldPhase => 'Account Phase';
+
+  @override
+  String get superFieldTaxFree => 'Tax-Free Component (\$, optional)';
+
+  @override
+  String get superFieldTaxable => 'Taxable Component (\$, optional)';
+
+  @override
+  String get superFieldActive => 'Active Account';
+
+  @override
+  String get superFieldNotes => 'Notes (optional)';
+
+  @override
+  String get superStrategyTitle => 'Investment Category';
+
+  @override
+  String get superStrategyManage => 'Update Strategy';
+
+  @override
+  String get superStrategyHistory => 'Strategy History';
+
+  @override
+  String get superStrategyNone => 'No investment category recorded yet.';
+
+  @override
+  String get superStrategyEffectiveDate => 'Effective Date (dd/MM/yyyy)';
+
+  @override
+  String get superStrategyAddRow => 'Add Option';
+
+  @override
+  String get superStrategyCategoryLabel => 'Investment Option';
+
+  @override
+  String get superStrategyPctLabel => 'Allocation (%)';
+
+  @override
+  String superStrategyTotalLabel(String pct) {
+    return 'Total Allocation: $pct%';
+  }
+
+  @override
+  String get superStrategyValidationTotal =>
+      'Investment allocations must sum to exactly 100%.';
+
+  @override
+  String get superStrategySaved => 'Investment strategy saved.';
+
+  @override
+  String superStrategyEffectiveCaption(String date) {
+    return 'Effective $date';
+  }
+
+  @override
+  String get superNomTitle => 'Death Benefit Nomination';
+
+  @override
+  String get superNomManage => 'Manage Nomination';
+
+  @override
+  String get superNomTypeLabel => 'Nomination Type';
+
+  @override
+  String get superNomTypeBindingLapsing => 'Binding (Lapsing — 3 Years)';
+
+  @override
+  String get superNomTypeBindingNonLapsing => 'Binding (Non-Lapsing)';
+
+  @override
+  String get superNomTypeNonBinding => 'Non-Binding';
+
+  @override
+  String get superNomTypeReversionary => 'Reversionary Pension';
+
+  @override
+  String get superNomTypeNone => 'No Nomination';
+
+  @override
+  String get superNomEffectiveDate => 'Signed / Effective Date (dd/MM/yyyy)';
+
+  @override
+  String get superNomExpiryDate => 'Expiry Date (dd/MM/yyyy)';
+
+  @override
+  String get superNomBeneficiariesTitle => 'Nominated Beneficiaries';
+
+  @override
+  String get superNomAddBeneficiary => 'Add Beneficiary';
+
+  @override
+  String get superNomBeneficiaryName => 'Beneficiary Name';
+
+  @override
+  String get superNomRelationship => 'Relationship';
+
+  @override
+  String get superNomRelSpouse => 'Spouse / Partner';
+
+  @override
+  String get superNomRelChild => 'Child';
+
+  @override
+  String get superNomRelFinancial => 'Financial Dependant';
+
+  @override
+  String get superNomRelInterdependency => 'Interdependency';
+
+  @override
+  String get superNomRelLpr => 'Legal Personal Representative (Estate)';
+
+  @override
+  String get superNomTaxDependant => 'Tax Dependant';
+
+  @override
+  String get superNomNonTaxDependant => 'Non-Tax Dependant';
+
+  @override
+  String get superNomValidationTotal =>
+      'Beneficiary allocations must sum to exactly 100%.';
+
+  @override
+  String get superNomSaved => 'Death benefit nomination saved.';
+
+  @override
+  String get superNomStatusMissing => 'No valid nomination recorded';
+
+  @override
+  String superNomStatusExpired(int days) {
+    return 'Expired $days days ago — renew immediately';
+  }
+
+  @override
+  String superNomStatusExpiringSoon(int days, String date) {
+    return 'Expires in $days days ($date)';
+  }
+
+  @override
+  String superNomStatusValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get superNomStatusActive => 'Active nomination';
+
+  @override
+  String superLatestBalanceCaption(String date) {
+    return 'Latest balance ($date)';
+  }
+
+  @override
+  String get superNoStatementsYet =>
+      'No statements recorded for this account yet. Add a statement or import Superannuation Statement Summary.xlsx.';
+
+  @override
+  String get superAddStatement => 'Add Statement';
+
+  @override
+  String get superEditStatement => 'Edit Statement';
+
+  @override
+  String get superDeleteStatement => 'Delete Statement';
+
+  @override
+  String get superStatementSaved => 'Superannuation statement saved.';
+
+  @override
+  String get superStatementDeleted => 'Superannuation statement deleted.';
+
+  @override
+  String get superImportXlsx => 'Import Summary.xlsx';
+
+  @override
+  String get superImportCsv => 'Import CSV';
+
+  @override
+  String superImportResult(int imported, int read, int skipped) {
+    return 'Imported $imported of $read superannuation statements ($skipped skipped).';
+  }
+
+  @override
+  String get superSelectAccountLabel => 'Super Account';
+
+  @override
+  String get superRollingWindowLabel => 'Rolling Avg';
+
+  @override
+  String superRollingYearsOption(int years) {
+    return '$years-Period Avg';
+  }
+
+  @override
+  String get superStatementDateField => 'Statement Date (dd/MM/yyyy)';
+
+  @override
+  String get superSectionCoreBalances => 'Balances, Contributions & Costs';
+
+  @override
+  String get superSectionContributions =>
+      'Optional Contribution Breakdown (\$)';
+
+  @override
+  String get superSectionInsurance =>
+      'Death, TPD & Income Protection Benefits (\$)';
+
+  @override
+  String get superOutflowHelper =>
+      'Payments Out, Insurance Premiums, and Fixed Costs are stored as negative outflows; Net Tax and Investment Earnings accept positive or negative values.';
+
+  @override
+  String get superFieldSalary => 'Reported Salary (\$)';
+
+  @override
+  String get superFieldOpening => 'Opening Balance (\$)';
+
+  @override
+  String get superFieldPaymentsIn => 'Total Payments In (\$)';
+
+  @override
+  String get superFieldEmployerSg => 'Employer SG (\$)';
+
+  @override
+  String get superFieldSalSac => 'Salary Sacrifice (\$)';
+
+  @override
+  String get superFieldPersConc => 'Personal Concessional (\$)';
+
+  @override
+  String get superFieldPersNonConc => 'Personal Non-Concessional (\$)';
+
+  @override
+  String get superFieldDownsizer => 'Downsizer Contribution (\$)';
+
+  @override
+  String get superFieldGovCo => 'Gov Co-Contribution (\$)';
+
+  @override
+  String get superFieldPaymentsOut => 'Payments Out (-\$)';
+
+  @override
+  String get superFieldInsurance => 'Insurance Premiums (-\$)';
+
+  @override
+  String get superFieldFixedCosts => 'Fixed Costs / Admin Fees (-\$)';
+
+  @override
+  String get superFieldNetTax => 'Net Tax (\$)';
+
+  @override
+  String get superFieldEarnings => 'Investment Earnings (\$)';
+
+  @override
+  String get superFieldWithdrawal => 'Withdrawal Benefit (\$, optional)';
+
+  @override
+  String get superFieldDeathBenefit => 'Death Benefit (\$)';
+
+  @override
+  String get superFieldTpdBenefit => 'TPD Benefit (\$)';
+
+  @override
+  String get superFieldDeathInsured => 'Death Insured Amount (\$)';
+
+  @override
+  String get superFieldTpdInsured => 'TPD Insured Amount (\$)';
+
+  @override
+  String get superFieldIncomeProtection => 'Income Protection Payable (\$)';
+
+  @override
+  String get superFieldIpNotes =>
+      'Income Protection Notes (waiting / benefit period)';
+
+  @override
+  String superLiveClosingPreview(
+    String closing,
+    String beforePct,
+    String afterPct,
+  ) {
+    return 'Computed Closing: $closing • Before Costs: $beforePct • After Costs: $afterPct';
+  }
+
+  @override
+  String superReconciliationWarning(String variance) {
+    return 'Closing Balance differs from Reported Withdrawal Benefit by $variance.';
+  }
+
+  @override
+  String get superColDate => 'Statement Date';
+
+  @override
+  String get superColOpening => 'Opening Bal';
+
+  @override
+  String get superColPaymentsIn => 'Payments In';
+
+  @override
+  String get superColPaymentsOut => 'Payments Out';
+
+  @override
+  String get superColInsurance => 'Insurance';
+
+  @override
+  String get superColFixedCosts => 'Fixed Costs';
+
+  @override
+  String get superColNetTax => 'Net Tax';
+
+  @override
+  String get superColEarnings => 'Earnings';
+
+  @override
+  String get superColClosing => 'Closing Bal';
+
+  @override
+  String get superColWithdrawal => 'Withdrawal Ben';
+
+  @override
+  String get superColBeforeCosts => '% Before Costs';
+
+  @override
+  String get superColAfterCosts => '% After Costs';
+
+  @override
+  String get superColSalary => 'Salary';
+
+  @override
+  String get superColSalaryPct => 'Salary % Inc';
+
+  @override
+  String get superColBalPct => 'Bal % Inc';
+
+  @override
+  String get superColAvgPct => 'Avg % Inc';
+
+  @override
+  String get superColRollingPct => 'Rolling Avg %';
+
+  @override
+  String get superColCagr => 'CAGR %';
+
+  @override
+  String get superColCumulIn => 'Cumul. In';
+
+  @override
+  String get superColCumulEarnings => 'Cumul. Earnings';
+
+  @override
+  String get superColDeathBenefit => 'Death Benefit';
+
+  @override
+  String get superColTpdBenefit => 'TPD Benefit';
+
+  @override
+  String get superColIncomeProtection => 'Income Prot.';
+
+  @override
+  String get superExportTitle => 'Superannuation Statement Summary';
+
+  @override
+  String superExportSubtitle(String fund, String account) {
+    return '$fund — $account';
+  }
+
+  @override
+  String get superChartTitle => 'Dynamic Superannuation Metric Chart';
+
+  @override
+  String get superChartSubtitle =>
+      'Select one or more dollar (\$) or percentage (%) metrics to compare over time.';
+
+  @override
+  String get superChartNoData =>
+      'Add or import at least one statement to view dynamic superannuation charts.';
+
+  @override
+  String get superChartDollarMetrics => 'Dollar Metrics (\$)';
+
+  @override
+  String get superChartPercentMetrics => 'Return & Growth Metrics (%)';
+
+  @override
+  String get superChartRangeAll => 'All';
+
+  @override
+  String get superChartRange3y => '3Y';
+
+  @override
+  String get superChartRange5y => '5Y';
+
+  @override
+  String get superChartRange10y => '10Y';
+
+  @override
+  String get superMetricClosingBalance => 'Closing Balance';
+
+  @override
+  String get superMetricWithdrawalBenefit => 'Withdrawal Benefit';
+
+  @override
+  String get superMetricSalary => 'Salary';
+
+  @override
+  String get superMetricPaymentsIn => 'Payments In';
+
+  @override
+  String get superMetricPaymentsOut => 'Payments Out';
+
+  @override
+  String get superMetricInsurance => 'Insurance Premiums';
+
+  @override
+  String get superMetricFixedCosts => 'Fixed Costs';
+
+  @override
+  String get superMetricNetTax => 'Net Tax';
+
+  @override
+  String get superMetricEarnings => 'Investment Earnings';
+
+  @override
+  String get superMetricCumulIn => 'Cumulative Payments In';
+
+  @override
+  String get superMetricCumulEarnings => 'Cumulative Earnings';
+
+  @override
+  String get superMetricDeathBenefit => 'Death Benefit';
+
+  @override
+  String get superMetricTpdBenefit => 'TPD Benefit';
+
+  @override
+  String get superMetricIncomeProtection => 'Income Protection';
+
+  @override
+  String get superMetricReturnBefore => 'Return % Before Costs';
+
+  @override
+  String get superMetricReturnAfter => 'Return % After Costs';
+
+  @override
+  String get superMetricBalanceGrowth => 'Balance Growth %';
+
+  @override
+  String get superMetricAllTimeAvg => 'All-Time Avg %';
+
+  @override
+  String get superMetricRollingAvg => 'Rolling Avg %';
+
+  @override
+  String get superMetricCagr => 'CAGR %';
+
+  @override
+  String get superMetricSalaryGrowth => 'Salary Growth %';
+
+  @override
+  String get superInactiveBadge => 'Inactive';
+
+  @override
+  String get superShowInactiveAccounts => 'Show inactive accounts';
+
+  @override
+  String superChipTaxFree(String amount) {
+    return 'Tax-Free: $amount';
+  }
+
+  @override
+  String superChipTaxable(String amount) {
+    return 'Taxable: $amount';
+  }
+
+  @override
+  String get superNomExpiryBeforeEffective =>
+      'Expiry date must be on or after effective date.';
+
+  @override
+  String get superNomSyncThreeYears => 'Set +3 yrs';
+
+  @override
+  String get superStrategyDuplicateCategory =>
+      'Each investment category can only appear once.';
+
+  @override
+  String get superStrategyDeleted => 'Investment strategy deleted.';
+
+  @override
+  String superStmtDuplicateDateWarning(String date) {
+    return 'A statement dated $date already exists for this account. Saving will add another entry on the same date.';
+  }
+
+  @override
+  String superStmtApplyBreakdown(String amount) {
+    return 'Use breakdown sum ($amount)';
+  }
+
+  @override
+  String superStmtBreakdownMismatch(String breakdown, String paymentsIn) {
+    return 'Breakdown totals $breakdown, which differs from Payments In ($paymentsIn).';
+  }
+
+  @override
+  String get superStmtSortNewest => 'Newest first';
+
+  @override
+  String get superStmtSortOldest => 'Oldest first';
+
+  @override
+  String get superStmtAllYears => 'All Years';
+
+  @override
+  String get superEmptyImportHint =>
+      'Add your first superannuation account to enter statements or import historical rows from Superannuation Statement Summary.xlsx or CSV.';
+
+  @override
+  String get dashboardSuperCardTitle => 'Superannuation';
+
+  @override
+  String get dashboardSuperEmpty => 'No superannuation accounts recorded yet.';
+
+  @override
+  String dashboardSuperAccountsSummary(int accounts, int statements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      accounts,
+      locale: localeName,
+      other: '$accounts accounts',
+      one: '1 account',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      statements,
+      locale: localeName,
+      other: '$statements statements',
+      one: '1 statement',
+      zero: '0 statements',
+    );
+    return '$_temp0 • $_temp1';
+  }
+
+  @override
+  String dashboardSuperNominationAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nomination alerts',
+      one: '1 nomination alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardSuperNominationsOk => 'Nominations up to date';
+
+  @override
+  String dashboardSuperLastStatement(String date) {
+    return 'Last statement: $date';
+  }
+
+  @override
+  String get dashboardElectricityCardTitle => 'Electricity Usage & Cost';
+
+  @override
+  String dashboardElectricityFyEmpty(String fyLabel) {
+    return 'No electricity bills recorded for $fyLabel yet.';
+  }
+
+  @override
+  String dashboardElectricityFyBillsSummary(int count, String fyLabel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills in $fyLabel',
+      one: '1 bill in $fyLabel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardElectricityLastBillEnd(String date) {
+    return 'Last bill end: $date';
+  }
+
+  @override
+  String get dashboardOpenElectricity => 'Electricity Tracker';
 }
 
 /// The translations for English, as used in Australia (`en_AU`).
@@ -2064,9 +2738,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get appTitle => 'RetireMate';
 
   @override
-  String get appSubtitle => 'Australian Retirement Planning & Management';
-
-  @override
   String get disclaimerBanner =>
       'Informational tool only — RetireMate does not provide licensed financial, tax, legal, or medical advice.';
 
@@ -2784,9 +3455,6 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String commonError(String message) {
     return 'Something went wrong: $message';
   }
-
-  @override
-  String get commonRetry => 'Retry';
 
   @override
   String get incExpTitle => 'Income & Expense Tracker';
@@ -3653,7 +4321,7 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get incExpShowClosedAccounts => 'Show closed accounts';
 
   @override
-  String get dashboardCashFlowCardTitle => 'Current Financial Year Cash Flow';
+  String get dashboardCashFlowCardTitle => 'Current FY Cash Flow';
 
   @override
   String dashboardCashFlowEmpty(String fyLabel) {
@@ -3713,7 +4381,13 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String get settingsNoBackupYet => 'No JSON backup exported yet.';
 
   @override
-  String settingsLocalDataSummary(int transactions, int snapshots, int bills) {
+  String settingsLocalDataSummary(
+    int transactions,
+    int snapshots,
+    int bills,
+    int superAccounts,
+    int superStatements,
+  ) {
     String _temp0 = intl.Intl.pluralLogic(
       transactions,
       locale: localeName,
@@ -3732,7 +4406,19 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
       other: '$bills electricity bills',
       one: '1 electricity bill',
     );
-    return '$_temp0 • $_temp1 • $_temp2';
+    String _temp3 = intl.Intl.pluralLogic(
+      superAccounts,
+      locale: localeName,
+      other: '$superAccounts super accounts',
+      one: '1 super account',
+    );
+    String _temp4 = intl.Intl.pluralLogic(
+      superStatements,
+      locale: localeName,
+      other: '$superStatements super statements',
+      one: '1 super statement',
+    );
+    return '$_temp0 • $_temp1 • $_temp2 • $_temp3 • $_temp4';
   }
 
   @override
@@ -4105,4 +4791,666 @@ class AppLocalizationsEnAu extends AppLocalizationsEn {
   String elecNotesTooltip(String notes) {
     return 'Bill notes: $notes';
   }
+
+  @override
+  String moneySuperLiveSummary(int count, String balance) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accounts',
+      one: '1 account',
+      zero: 'No accounts recorded yet',
+    );
+    return '$_temp0 • Balance: $balance';
+  }
+
+  @override
+  String get superTabAccounts => 'Accounts & Nominations';
+
+  @override
+  String get superTabStatements => 'Statements';
+
+  @override
+  String get superTabCharts => 'Dynamic Charts';
+
+  @override
+  String get superAddAccount => 'Add Super Account';
+
+  @override
+  String get superEditAccount => 'Edit Super Account';
+
+  @override
+  String get superDeleteAccount => 'Delete Super Account';
+
+  @override
+  String get superAccountSaved => 'Superannuation account saved.';
+
+  @override
+  String get superAccountDeleted => 'Superannuation account deleted.';
+
+  @override
+  String get superNoAccounts =>
+      'No superannuation accounts recorded yet. Add an account to track balances, investment categories, binding death nominations, and historical statements.';
+
+  @override
+  String get superKpiTotalBalance => 'Total Super Balance';
+
+  @override
+  String get superKpiActiveAccounts => 'Active Accounts';
+
+  @override
+  String get superKpiStatements => 'Statements';
+
+  @override
+  String get superKpiNominationAlerts => 'Nomination Alerts';
+
+  @override
+  String get superPhaseAccumulation => 'Accumulation';
+
+  @override
+  String get superPhaseTtr => 'Transition to Retirement (TTR)';
+
+  @override
+  String get superPhasePension => 'Account-Based Pension';
+
+  @override
+  String get superFieldFundName => 'Super Fund Name';
+
+  @override
+  String get superFieldAccountName => 'Account Name';
+
+  @override
+  String get superFieldAccountNumber => 'Member / Account Number (optional)';
+
+  @override
+  String get superFieldMember => 'Household Member (optional)';
+
+  @override
+  String get superFieldMemberUnassigned => 'Unassigned';
+
+  @override
+  String get superFieldPhase => 'Account Phase';
+
+  @override
+  String get superFieldTaxFree => 'Tax-Free Component (\$, optional)';
+
+  @override
+  String get superFieldTaxable => 'Taxable Component (\$, optional)';
+
+  @override
+  String get superFieldActive => 'Active Account';
+
+  @override
+  String get superFieldNotes => 'Notes (optional)';
+
+  @override
+  String get superStrategyTitle => 'Investment Category';
+
+  @override
+  String get superStrategyManage => 'Update Strategy';
+
+  @override
+  String get superStrategyHistory => 'Strategy History';
+
+  @override
+  String get superStrategyNone => 'No investment category recorded yet.';
+
+  @override
+  String get superStrategyEffectiveDate => 'Effective Date (dd/MM/yyyy)';
+
+  @override
+  String get superStrategyAddRow => 'Add Option';
+
+  @override
+  String get superStrategyCategoryLabel => 'Investment Option';
+
+  @override
+  String get superStrategyPctLabel => 'Allocation (%)';
+
+  @override
+  String superStrategyTotalLabel(String pct) {
+    return 'Total Allocation: $pct%';
+  }
+
+  @override
+  String get superStrategyValidationTotal =>
+      'Investment allocations must sum to exactly 100%.';
+
+  @override
+  String get superStrategySaved => 'Investment strategy saved.';
+
+  @override
+  String superStrategyEffectiveCaption(String date) {
+    return 'Effective $date';
+  }
+
+  @override
+  String get superNomTitle => 'Death Benefit Nomination';
+
+  @override
+  String get superNomManage => 'Manage Nomination';
+
+  @override
+  String get superNomTypeLabel => 'Nomination Type';
+
+  @override
+  String get superNomTypeBindingLapsing => 'Binding (Lapsing — 3 Years)';
+
+  @override
+  String get superNomTypeBindingNonLapsing => 'Binding (Non-Lapsing)';
+
+  @override
+  String get superNomTypeNonBinding => 'Non-Binding';
+
+  @override
+  String get superNomTypeReversionary => 'Reversionary Pension';
+
+  @override
+  String get superNomTypeNone => 'No Nomination';
+
+  @override
+  String get superNomEffectiveDate => 'Signed / Effective Date (dd/MM/yyyy)';
+
+  @override
+  String get superNomExpiryDate => 'Expiry Date (dd/MM/yyyy)';
+
+  @override
+  String get superNomBeneficiariesTitle => 'Nominated Beneficiaries';
+
+  @override
+  String get superNomAddBeneficiary => 'Add Beneficiary';
+
+  @override
+  String get superNomBeneficiaryName => 'Beneficiary Name';
+
+  @override
+  String get superNomRelationship => 'Relationship';
+
+  @override
+  String get superNomRelSpouse => 'Spouse / Partner';
+
+  @override
+  String get superNomRelChild => 'Child';
+
+  @override
+  String get superNomRelFinancial => 'Financial Dependant';
+
+  @override
+  String get superNomRelInterdependency => 'Interdependency';
+
+  @override
+  String get superNomRelLpr => 'Legal Personal Representative (Estate)';
+
+  @override
+  String get superNomTaxDependant => 'Tax Dependant';
+
+  @override
+  String get superNomNonTaxDependant => 'Non-Tax Dependant';
+
+  @override
+  String get superNomValidationTotal =>
+      'Beneficiary allocations must sum to exactly 100%.';
+
+  @override
+  String get superNomSaved => 'Death benefit nomination saved.';
+
+  @override
+  String get superNomStatusMissing => 'No valid nomination recorded';
+
+  @override
+  String superNomStatusExpired(int days) {
+    return 'Expired $days days ago — renew immediately';
+  }
+
+  @override
+  String superNomStatusExpiringSoon(int days, String date) {
+    return 'Expires in $days days ($date)';
+  }
+
+  @override
+  String superNomStatusValidUntil(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String get superNomStatusActive => 'Active nomination';
+
+  @override
+  String superLatestBalanceCaption(String date) {
+    return 'Latest balance ($date)';
+  }
+
+  @override
+  String get superNoStatementsYet =>
+      'No statements recorded for this account yet. Add a statement or import Superannuation Statement Summary.xlsx.';
+
+  @override
+  String get superAddStatement => 'Add Statement';
+
+  @override
+  String get superEditStatement => 'Edit Statement';
+
+  @override
+  String get superDeleteStatement => 'Delete Statement';
+
+  @override
+  String get superStatementSaved => 'Superannuation statement saved.';
+
+  @override
+  String get superStatementDeleted => 'Superannuation statement deleted.';
+
+  @override
+  String get superImportXlsx => 'Import Summary.xlsx';
+
+  @override
+  String get superImportCsv => 'Import CSV';
+
+  @override
+  String superImportResult(int imported, int read, int skipped) {
+    return 'Imported $imported of $read superannuation statements ($skipped skipped).';
+  }
+
+  @override
+  String get superSelectAccountLabel => 'Super Account';
+
+  @override
+  String get superRollingWindowLabel => 'Rolling Avg';
+
+  @override
+  String superRollingYearsOption(int years) {
+    return '$years-Period Avg';
+  }
+
+  @override
+  String get superStatementDateField => 'Statement Date (dd/MM/yyyy)';
+
+  @override
+  String get superSectionCoreBalances => 'Balances, Contributions & Costs';
+
+  @override
+  String get superSectionContributions =>
+      'Optional Contribution Breakdown (\$)';
+
+  @override
+  String get superSectionInsurance =>
+      'Death, TPD & Income Protection Benefits (\$)';
+
+  @override
+  String get superOutflowHelper =>
+      'Payments Out, Insurance Premiums, and Fixed Costs are stored as negative outflows; Net Tax and Investment Earnings accept positive or negative values.';
+
+  @override
+  String get superFieldSalary => 'Reported Salary (\$)';
+
+  @override
+  String get superFieldOpening => 'Opening Balance (\$)';
+
+  @override
+  String get superFieldPaymentsIn => 'Total Payments In (\$)';
+
+  @override
+  String get superFieldEmployerSg => 'Employer SG (\$)';
+
+  @override
+  String get superFieldSalSac => 'Salary Sacrifice (\$)';
+
+  @override
+  String get superFieldPersConc => 'Personal Concessional (\$)';
+
+  @override
+  String get superFieldPersNonConc => 'Personal Non-Concessional (\$)';
+
+  @override
+  String get superFieldDownsizer => 'Downsizer Contribution (\$)';
+
+  @override
+  String get superFieldGovCo => 'Gov Co-Contribution (\$)';
+
+  @override
+  String get superFieldPaymentsOut => 'Payments Out (-\$)';
+
+  @override
+  String get superFieldInsurance => 'Insurance Premiums (-\$)';
+
+  @override
+  String get superFieldFixedCosts => 'Fixed Costs / Admin Fees (-\$)';
+
+  @override
+  String get superFieldNetTax => 'Net Tax (\$)';
+
+  @override
+  String get superFieldEarnings => 'Investment Earnings (\$)';
+
+  @override
+  String get superFieldWithdrawal => 'Withdrawal Benefit (\$, optional)';
+
+  @override
+  String get superFieldDeathBenefit => 'Death Benefit (\$)';
+
+  @override
+  String get superFieldTpdBenefit => 'TPD Benefit (\$)';
+
+  @override
+  String get superFieldDeathInsured => 'Death Insured Amount (\$)';
+
+  @override
+  String get superFieldTpdInsured => 'TPD Insured Amount (\$)';
+
+  @override
+  String get superFieldIncomeProtection => 'Income Protection Payable (\$)';
+
+  @override
+  String get superFieldIpNotes =>
+      'Income Protection Notes (waiting / benefit period)';
+
+  @override
+  String superLiveClosingPreview(
+    String closing,
+    String beforePct,
+    String afterPct,
+  ) {
+    return 'Computed Closing: $closing • Before Costs: $beforePct • After Costs: $afterPct';
+  }
+
+  @override
+  String superReconciliationWarning(String variance) {
+    return 'Closing Balance differs from Reported Withdrawal Benefit by $variance.';
+  }
+
+  @override
+  String get superColDate => 'Statement Date';
+
+  @override
+  String get superColOpening => 'Opening Bal';
+
+  @override
+  String get superColPaymentsIn => 'Payments In';
+
+  @override
+  String get superColPaymentsOut => 'Payments Out';
+
+  @override
+  String get superColInsurance => 'Insurance';
+
+  @override
+  String get superColFixedCosts => 'Fixed Costs';
+
+  @override
+  String get superColNetTax => 'Net Tax';
+
+  @override
+  String get superColEarnings => 'Earnings';
+
+  @override
+  String get superColClosing => 'Closing Bal';
+
+  @override
+  String get superColWithdrawal => 'Withdrawal Ben';
+
+  @override
+  String get superColBeforeCosts => '% Before Costs';
+
+  @override
+  String get superColAfterCosts => '% After Costs';
+
+  @override
+  String get superColSalary => 'Salary';
+
+  @override
+  String get superColSalaryPct => 'Salary % Inc';
+
+  @override
+  String get superColBalPct => 'Bal % Inc';
+
+  @override
+  String get superColAvgPct => 'Avg % Inc';
+
+  @override
+  String get superColRollingPct => 'Rolling Avg %';
+
+  @override
+  String get superColCagr => 'CAGR %';
+
+  @override
+  String get superColCumulIn => 'Cumul. In';
+
+  @override
+  String get superColCumulEarnings => 'Cumul. Earnings';
+
+  @override
+  String get superColDeathBenefit => 'Death Benefit';
+
+  @override
+  String get superColTpdBenefit => 'TPD Benefit';
+
+  @override
+  String get superColIncomeProtection => 'Income Prot.';
+
+  @override
+  String get superExportTitle => 'Superannuation Statement Summary';
+
+  @override
+  String superExportSubtitle(String fund, String account) {
+    return '$fund — $account';
+  }
+
+  @override
+  String get superChartTitle => 'Dynamic Superannuation Metric Chart';
+
+  @override
+  String get superChartSubtitle =>
+      'Select one or more dollar (\$) or percentage (%) metrics to compare over time.';
+
+  @override
+  String get superChartNoData =>
+      'Add or import at least one statement to view dynamic superannuation charts.';
+
+  @override
+  String get superChartDollarMetrics => 'Dollar Metrics (\$)';
+
+  @override
+  String get superChartPercentMetrics => 'Return & Growth Metrics (%)';
+
+  @override
+  String get superChartRangeAll => 'All';
+
+  @override
+  String get superChartRange3y => '3Y';
+
+  @override
+  String get superChartRange5y => '5Y';
+
+  @override
+  String get superChartRange10y => '10Y';
+
+  @override
+  String get superMetricClosingBalance => 'Closing Balance';
+
+  @override
+  String get superMetricWithdrawalBenefit => 'Withdrawal Benefit';
+
+  @override
+  String get superMetricSalary => 'Salary';
+
+  @override
+  String get superMetricPaymentsIn => 'Payments In';
+
+  @override
+  String get superMetricPaymentsOut => 'Payments Out';
+
+  @override
+  String get superMetricInsurance => 'Insurance Premiums';
+
+  @override
+  String get superMetricFixedCosts => 'Fixed Costs';
+
+  @override
+  String get superMetricNetTax => 'Net Tax';
+
+  @override
+  String get superMetricEarnings => 'Investment Earnings';
+
+  @override
+  String get superMetricCumulIn => 'Cumulative Payments In';
+
+  @override
+  String get superMetricCumulEarnings => 'Cumulative Earnings';
+
+  @override
+  String get superMetricDeathBenefit => 'Death Benefit';
+
+  @override
+  String get superMetricTpdBenefit => 'TPD Benefit';
+
+  @override
+  String get superMetricIncomeProtection => 'Income Protection';
+
+  @override
+  String get superMetricReturnBefore => 'Return % Before Costs';
+
+  @override
+  String get superMetricReturnAfter => 'Return % After Costs';
+
+  @override
+  String get superMetricBalanceGrowth => 'Balance Growth %';
+
+  @override
+  String get superMetricAllTimeAvg => 'All-Time Avg %';
+
+  @override
+  String get superMetricRollingAvg => 'Rolling Avg %';
+
+  @override
+  String get superMetricCagr => 'CAGR %';
+
+  @override
+  String get superMetricSalaryGrowth => 'Salary Growth %';
+
+  @override
+  String get superInactiveBadge => 'Inactive';
+
+  @override
+  String get superShowInactiveAccounts => 'Show inactive accounts';
+
+  @override
+  String superChipTaxFree(String amount) {
+    return 'Tax-Free: $amount';
+  }
+
+  @override
+  String superChipTaxable(String amount) {
+    return 'Taxable: $amount';
+  }
+
+  @override
+  String get superNomExpiryBeforeEffective =>
+      'Expiry date must be on or after effective date.';
+
+  @override
+  String get superNomSyncThreeYears => 'Set +3 yrs';
+
+  @override
+  String get superStrategyDuplicateCategory =>
+      'Each investment category can only appear once.';
+
+  @override
+  String get superStrategyDeleted => 'Investment strategy deleted.';
+
+  @override
+  String superStmtDuplicateDateWarning(String date) {
+    return 'A statement dated $date already exists for this account. Saving will add another entry on the same date.';
+  }
+
+  @override
+  String superStmtApplyBreakdown(String amount) {
+    return 'Use breakdown sum ($amount)';
+  }
+
+  @override
+  String superStmtBreakdownMismatch(String breakdown, String paymentsIn) {
+    return 'Breakdown totals $breakdown, which differs from Payments In ($paymentsIn).';
+  }
+
+  @override
+  String get superStmtSortNewest => 'Newest first';
+
+  @override
+  String get superStmtSortOldest => 'Oldest first';
+
+  @override
+  String get superStmtAllYears => 'All Years';
+
+  @override
+  String get superEmptyImportHint =>
+      'Add your first superannuation account to enter statements or import historical rows from Superannuation Statement Summary.xlsx or CSV.';
+
+  @override
+  String get dashboardSuperCardTitle => 'Superannuation';
+
+  @override
+  String get dashboardSuperEmpty => 'No superannuation accounts recorded yet.';
+
+  @override
+  String dashboardSuperAccountsSummary(int accounts, int statements) {
+    String _temp0 = intl.Intl.pluralLogic(
+      accounts,
+      locale: localeName,
+      other: '$accounts accounts',
+      one: '1 account',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      statements,
+      locale: localeName,
+      other: '$statements statements',
+      one: '1 statement',
+      zero: '0 statements',
+    );
+    return '$_temp0 • $_temp1';
+  }
+
+  @override
+  String dashboardSuperNominationAlerts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nomination alerts',
+      one: '1 nomination alert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get dashboardSuperNominationsOk => 'Nominations up to date';
+
+  @override
+  String dashboardSuperLastStatement(String date) {
+    return 'Last statement: $date';
+  }
+
+  @override
+  String get dashboardElectricityCardTitle => 'Electricity Usage & Cost';
+
+  @override
+  String dashboardElectricityFyEmpty(String fyLabel) {
+    return 'No electricity bills recorded for $fyLabel yet.';
+  }
+
+  @override
+  String dashboardElectricityFyBillsSummary(int count, String fyLabel) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills in $fyLabel',
+      one: '1 bill in $fyLabel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String dashboardElectricityLastBillEnd(String date) {
+    return 'Last bill end: $date';
+  }
+
+  @override
+  String get dashboardOpenElectricity => 'Electricity Tracker';
 }

@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/database/app_database.dart';
 import '../../../core/database/database_providers.dart';
+import '../../../core/formatting/au_formatters.dart';
 import '../../../core/time/clock_provider.dart';
 import '../data/electricity_dao.dart';
 import '../domain/electricity_calculator.dart';
@@ -254,11 +255,13 @@ class ElectricityHubSummary {
     required this.billCount,
     required this.totalNetPaid,
     required this.avgCostPerDay,
+    this.totalSolarExport = 0.0,
   });
 
   final int billCount;
   final double totalNetPaid;
   final double avgCostPerDay;
+  final double totalSolarExport;
 }
 
 final electricityHubSummaryProvider =
@@ -267,14 +270,87 @@ final electricityHubSummaryProvider =
   return billsAsync.whenData((bills) {
     var days = 0;
     var netPaid = 0.0;
+    var solarExport = 0.0;
     for (final b in bills) {
       days += b.totalDays;
       netPaid += b.metrics.totalPaid;
+      solarExport += b.bill.solarExportAmount;
     }
     return ElectricityHubSummary(
       billCount: bills.length,
       totalNetPaid: ElectricityCalculator.roundCents(netPaid),
       avgCostPerDay: days > 0 ? netPaid / days : 0.0,
+      totalSolarExport: ElectricityCalculator.roundCents(solarExport),
+    );
+  });
+});
+
+/// Live current Australian Financial Year summary for the Dashboard Electricity
+/// overview card (`FR-ELC-01`, `FR-ELC-02`). Uses normalised per-FY pro-rata
+/// segments so bills spanning 30 June contribute only their current-FY share.
+class CurrentFyElectricitySummary {
+  const CurrentFyElectricitySummary({
+    required this.taxYearEnd,
+    required this.billCount,
+    required this.totalDays,
+    required this.totalNetPaid,
+    required this.avgCostPerDay,
+    required this.totalSolarExport,
+    this.latestBillEndDate,
+  });
+
+  final int taxYearEnd;
+  final int billCount;
+  final int totalDays;
+  final double totalNetPaid;
+  final double avgCostPerDay;
+  final double totalSolarExport;
+  final DateTime? latestBillEndDate;
+}
+
+final currentFyElectricitySummaryProvider =
+    Provider<AsyncValue<CurrentFyElectricitySummary>>((ref) {
+  final billsAsync = ref.watch(electricityBillsWithPeriodsProvider);
+  final now = ref.watch(clockProvider)();
+  final taxYearEnd = AuFormatters.australianFinancialYearEnd(now).year;
+  return billsAsync.whenData((bills) {
+    var billCount = 0;
+    var days = 0;
+    var netPaid = 0.0;
+    var solarExport = 0.0;
+    DateTime? fyLatestEnd;
+    DateTime? overallLatestEnd;
+
+    for (final b in bills) {
+      if (overallLatestEnd == null ||
+          b.bill.endDate.isAfter(overallLatestEnd)) {
+        overallLatestEnd = b.bill.endDate;
+      }
+      final fyPeriods = [
+        for (final p in b.periods)
+          if (p.taxYearEnd == taxYearEnd) p,
+      ];
+      if (fyPeriods.isEmpty) continue;
+      billCount++;
+      if (fyLatestEnd == null || b.bill.endDate.isAfter(fyLatestEnd)) {
+        fyLatestEnd = b.bill.endDate;
+      }
+      for (final p in fyPeriods) {
+        final m = ElectricityMetrics.fromPeriodRow(p);
+        days += p.days;
+        netPaid += m.totalPaid;
+        solarExport += p.solarExportAmount;
+      }
+    }
+
+    return CurrentFyElectricitySummary(
+      taxYearEnd: taxYearEnd,
+      billCount: billCount,
+      totalDays: days,
+      totalNetPaid: ElectricityCalculator.roundCents(netPaid),
+      avgCostPerDay: days > 0 ? netPaid / days : 0.0,
+      totalSolarExport: ElectricityCalculator.roundCents(solarExport),
+      latestBillEndDate: fyLatestEnd ?? overallLatestEnd,
     );
   });
 });

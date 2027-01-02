@@ -4,10 +4,14 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:retiremate/core/database/app_database.dart';
+import 'package:retiremate/core/database/database_providers.dart';
 import 'package:retiremate/core/export/report_exporters.dart';
 import 'package:retiremate/core/import/ooxml_workbook_reader.dart';
+import 'package:retiremate/core/time/clock_provider.dart';
+import 'package:retiremate/features/electricity/application/electricity_providers.dart';
 import 'package:retiremate/features/electricity/domain/electricity_calculator.dart';
 import 'package:retiremate/features/electricity/domain/electricity_reports.dart';
 import 'package:retiremate/features/electricity/domain/legacy_electricity_importer.dart';
@@ -441,5 +445,100 @@ Start Date,End Date,Peak,Off-Peak,Daily Supply
       expect(res.issues, hasLength(1));
       expect(res.issues.first.message, contains('Overlaps billing period'));
     });
+
+    test(
+      'Electricity providers support all sort modes, search, FY filters, and current-FY Dashboard summary',
+      () async {
+        final db = AppDatabase(NativeDatabase.memory());
+        addTearDown(db.close);
+
+        await db.electricityDao.saveBill(
+          ElectricityBillInput(
+            startDate: DateTime(2025, 1, 1),
+            endDate: DateTime(2025, 3, 31),
+            retailer: 'Origin',
+            planName: 'Solar Boost',
+            peakAmount: 200,
+            offPeakAmount: 100,
+            dailySupplyAmount: 90,
+            solarExportAmount: -120,
+            notes: 'Summer solar',
+          ),
+        );
+        await db.electricityDao.saveBill(
+          ElectricityBillInput(
+            startDate: DateTime(2026, 4, 15),
+            endDate: DateTime(2026, 7, 14),
+            retailer: 'AGL',
+            planName: 'Saver',
+            peakAmount: 450,
+            offPeakAmount: 250,
+            dailySupplyAmount: 100,
+            solarExportAmount: -50,
+          ),
+        );
+
+        final container = ProviderContainer(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            clockProvider.overrideWithValue(() => DateTime(2026, 7, 1)),
+          ],
+        );
+        addTearDown(container.dispose);
+
+        await container.read(electricityBillsWithPeriodsProvider.future);
+        await container.read(electricityAllPeriodsProvider.future);
+
+        for (final sort in ElectricityBillSort.values) {
+          container.read(electricityBillSortProvider.notifier).state = sort;
+          final view =
+              container.read(electricityBillsViewDataProvider).requireValue;
+          expect(view.totalBillsCount, 2);
+        }
+
+        container.read(electricitySearchQueryProvider.notifier).state = 'solar';
+        expect(
+          container
+              .read(electricityBillsViewDataProvider)
+              .requireValue
+              .totalBillsCount,
+          1,
+        );
+        container.read(electricitySearchQueryProvider.notifier).state = '';
+
+        container.read(electricitySelectedFyFilterProvider.notifier).state =
+            2027;
+        expect(
+          container
+              .read(electricityBillsViewDataProvider)
+              .requireValue
+              .totalBillsCount,
+          1,
+        );
+
+        final fySummary =
+            container.read(currentFyElectricitySummaryProvider).requireValue;
+        expect(fySummary.taxYearEnd, 2027);
+        expect(fySummary.billCount, 1);
+        expect(fySummary.totalDays, 14);
+        expect(fySummary.latestBillEndDate, DateTime(2026, 7, 14));
+
+        // Empty current FY (clock in FY 2028) still surfaces overall latestBillEndDate.
+        final emptyFyContainer = ProviderContainer(
+          overrides: [
+            appDatabaseProvider.overrideWithValue(db),
+            clockProvider.overrideWithValue(() => DateTime(2027, 8, 1)),
+          ],
+        );
+        addTearDown(emptyFyContainer.dispose);
+        await emptyFyContainer.read(electricityBillsWithPeriodsProvider.future);
+        final emptyFy = emptyFyContainer
+            .read(currentFyElectricitySummaryProvider)
+            .requireValue;
+        expect(emptyFy.taxYearEnd, 2028);
+        expect(emptyFy.billCount, 0);
+        expect(emptyFy.latestBillEndDate, DateTime(2026, 7, 14));
+      },
+    );
   });
 }

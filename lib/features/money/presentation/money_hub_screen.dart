@@ -9,6 +9,7 @@ import '../../../core/widgets/help_info_button.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../electricity/application/electricity_providers.dart';
 import '../../income_expense/application/income_expense_providers.dart';
+import '../../superannuation/application/superannuation_providers.dart';
 
 /// Hub screen listing all 9 Phase 1 Money sub-modules, separating active
 /// trackers with live metrics from upcoming scheduled sub-phases (`TD-43`).
@@ -21,6 +22,7 @@ class MoneyHubScreen extends ConsumerWidget {
     final scheme = Theme.of(context).colorScheme;
     final cashFlowAsync = ref.watch(currentFyCashFlowSummaryProvider);
     final elecSummaryAsync = ref.watch(electricityHubSummaryProvider);
+    final superSummaryAsync = ref.watch(superHubSummaryProvider);
 
     final activeModules = [
       (
@@ -51,15 +53,23 @@ class MoneyHubScreen extends ConsumerWidget {
           orElse: () => l10n.dashboardOpenModule,
         ),
       ),
+      (
+        key: const Key('money_active_super_card'),
+        icon: Icons.savings_outlined,
+        title: l10n.moneySubSuper,
+        helpId: 'super_accumulation_vs_pension',
+        route: AppRoutes.superannuation,
+        liveSubtitle: superSummaryAsync.maybeWhen(
+          data: (summary) => l10n.moneySuperLiveSummary(
+            summary.activeAccountCount,
+            AuFormatters.formatAud(summary.totalBalance),
+          ),
+          orElse: () => l10n.dashboardOpenModule,
+        ),
+      ),
     ];
 
     final upcomingModules = [
-      (
-        icon: Icons.savings_outlined,
-        title: l10n.moneySubSuper,
-        subPhase: '1.5',
-        helpId: 'super_preservation_age',
-      ),
       (
         icon: Icons.show_chart,
         title: l10n.moneySubShares,
@@ -180,23 +190,42 @@ class MoneyHubScreen extends ConsumerWidget {
                     }
 
                     if (constraints.maxWidth >= 760) {
-                      return IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(child: buildActiveCard(0)),
-                            const SizedBox(width: 16),
-                            Expanded(child: buildActiveCard(1)),
-                          ],
-                        ),
+                      final rows = <Widget>[];
+                      for (var i = 0; i < activeModules.length; i += 2) {
+                        final hasSecond = i + 1 < activeModules.length;
+                        rows.add(
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Expanded(child: buildActiveCard(i)),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: hasSecond
+                                      ? buildActiveCard(i + 1)
+                                      : const SizedBox.shrink(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                        if (i + 2 < activeModules.length) {
+                          rows.add(const SizedBox(height: 12));
+                        }
+                      }
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: rows,
                       );
                     }
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        buildActiveCard(0),
-                        const SizedBox(height: 12),
-                        buildActiveCard(1),
+                        for (var i = 0; i < activeModules.length; i++) ...[
+                          buildActiveCard(i),
+                          if (i + 1 < activeModules.length)
+                            const SizedBox(height: 12),
+                        ],
                       ],
                     );
                   },

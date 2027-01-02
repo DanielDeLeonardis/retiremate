@@ -1,8 +1,36 @@
 # RetireMate — Technical Debt & UI Polish Register
 
-**Latest Audit Date:** 1 January 2027  
-**Latest Audit Scope:** Full codebase, architecture, data integrity, localisation, test coverage & screen-by-screen UX review through Sub-Phase 1.4 + Pass 3 Resolution (`TD-50` – `TD-67`)  
-**Current Health Baseline:** `flutter analyze` **0 issues** • **111 / 111 tests passing** • **95.38% line coverage** (`11,581 / 12,142`, threshold `>= 90.0%`) • **0** PDF Helvetica warnings • Drift `schemaVersion = 6` (`v1..v5 -> v6` migrations tested) • `currentBackupVersion = 6` (modular per-domain codecs) • **0** `IconButton`s missing tooltips • **570 / 570** ARB keys in exact `en_AU` / `en` parity • **0** unauthorised raw external URLs in widgets • **14** living desktop & mobile screenshots up to date.
+**Latest Audit Date:** 2 January 2027  
+**Latest Audit Scope:** Full codebase, architecture, data integrity, localisation, test coverage & screen-by-screen UX review through Sub-Phase 1.5 + Pass 4 Resolution (`TD-68` – `TD-79`)  
+**Current Health Baseline:** `flutter analyze` **0 issues** • **126 / 126 tests passing** • **95.60% line coverage** (`14,747 / 15,426`, threshold `>= 90.0%`) • **0** PDF Helvetica warnings • Drift `schemaVersion = 7` (`v1..v6 -> v7` migrations tested) • `currentBackupVersion = 7` (`5` modular per-domain codecs) • **0** `IconButton`s missing tooltips • **758 / 758** ARB keys in exact `en_AU` / `en` parity (**0** unused) • **0** unauthorised raw external URLs in widgets • **17** living desktop & mobile screenshots up to date.
+
+---
+
+## Pass 4 — Resolved Technical Debt & UI Polish (`TD-68` – `TD-79`)
+
+### Master Summary
+
+| ID | Priority | Category | Status | Summary |
+|---|---|---|---|---|
+| **TD-68** | **P1** | Bug / Data Accuracy | **Resolved** | Split `SuperHubSummary` into `activeAccountCount` vs `totalAccountCount` (consumed consistently across Dashboard, Money Hub, Accounts, and Settings) and added **Inactive** badges + **Show inactive accounts** filter chip on `SuperAccountsTab` |
+| **TD-69** | **P1** | Architecture / `AGENTS.md` §2 | **Resolved** | Introduced memoised `superAccountsViewDataProvider` (`SuperAccountCardViewData`) eliminating all `SuperannuationCalculator` calls inside `_SuperAccountCard.build()`, and replaced `.split(' (').first` with dedicated `superChipTaxFree` / `superChipTaxable` ARB keys |
+| **TD-70** | **P1** | Data Integrity / UX | **Resolved** | Added automatic `+3 years` lapsing expiry sync + **Set +3 yrs** button and `expiryDate >= effectiveDate` validation in `SuperNominationDialog`, and surfaced **Non-Tax Dependant** badges on `_SuperAccountCard` beneficiary chips |
+| **TD-71** | **P2** | Data Integrity / UX | **Resolved** | Added case-insensitive duplicate category validation and duplicate-safe preset chips in `SuperInvestmentDialog`, plus an expandable **Strategy History** viewer with confirmed deletion on `_SuperAccountCard` (on a proper `Material` panel surface) |
+| **TD-72** | **P2** | Data Integrity / UX | **Resolved** | Added non-blocking duplicate statement-date warning banner and optional contribution breakdown **Use breakdown sum** reconciliation helper in `SuperStatementDialog` |
+| **TD-73** | **P2** | UX / Discoverability | **Resolved** | Upgraded empty-account cards on both **Accounts & Nominations** and **Statements** with direct **Add Super Account** CTAs and `Superannuation Statement Summary.xlsx` / CSV import guidance |
+| **TD-74** | **P2** | Feature Parity / UX | **Resolved** | Added `Income Protection`, `All-Time Avg %`, `Rolling Avg %`, and `CAGR %` to `SuperChartMetric` (`SuperChartsTab`), plus **Newest / Oldest** sort toggle, **Year** filter dropdown, and row-notes tooltip icons in `SuperStatementsTab` / `SuperStatementsGrid` |
+| **TD-75** | **P2** | Screen Polish — Settings | **Resolved** | Wired reactive Superannuation account & statement counts (ICU plurals) into Settings **Backup, Restore & Export** local data summary |
+| **TD-76** | **P2** | Screen Polish — Dashboard & Glossary | **Resolved** | Tightened Dashboard Row 2 title to `Current FY Cash Flow` aligning all 3 headline KPI figures (`+$4,407.30`, `$1,078,750.00`, `$112.32`) on a single horizontal baseline; verified Glossary search clear (`×`) icon behaviour |
+| **TD-77** | **P2** | Localisation Hygiene | **Resolved** | Wired `superStrategyHistory` & `superNomNonTaxDependant` into the UI and pruned `4` obsolete keys (`appSubtitle`, `commonRetry`, `dashboardElectricityEmpty`, `dashboardElectricityBillsSummary`), achieving **0** unused ARB keys (`758 / 758` parity) |
+| **TD-78** | **P3** | Maintainability | **Resolved** | Extracted `dashboard_overview_cards.dart` (`579` lines, reducing `dashboard_screen.dart` from `888` to `328` lines) and `super_statements_grid.dart` (`499` lines, reducing `super_statements_tab.dart` from `806` to `462` lines) |
+| **TD-79** | **P3** | Testing / Coverage | **Resolved** | Lifted targeted files above `90%`: `electricity_providers.dart` **99.3%**, `dashboard_screen.dart` **98.5%**, `dashboard_overview_cards.dart` **95.1%**, `super_account_dialog.dart` **94.2%**, `super_statements_grid.dart` **93.5%**, `super_investment_dialog.dart` **91.9%**, `super_nomination_dialog.dart` **91.1%**, `super_statements_tab.dart` **91.1%** — **95.60%** overall across **126** passing tests |
+
+---
+
+### Pass 4 Resolution Verification Notes
+- **Correctness, Architecture & Data Integrity (`TD-68` – `TD-72`):** `_SuperAccountCard` now renders purely from memoised `superAccountsViewDataProvider` with zero widget-build math, inactive super accounts are accurately separated from active counts/balances with an opt-in visibility chip, nomination expiry sync/validation and non-tax-dependant death-tax indicators are live, investment strategies guard against duplicates and support viewing/deleting historical snapshots, and statements warn on duplicate dates while reconciling contribution breakdowns.
+- **Zero Warnings & Quality Gate (`TD-77`, `TD-78`, `TD-79`):** `.\tool\verify.ps1` passed cleanly (`flutter analyze` **0 issues**, **126 / 126** tests passing, **95.60%** line coverage `14,747 / 15,426`, **0** unused ARB keys, **0** PDF font warnings).
+- **Living Screenshots:** Regenerated and visually verified all **17** desktop & mobile screenshots in `docs/images/` (including Dashboard Row 2 baseline alignment, Settings Superannuation counts, Statements Year/Sort toolbar, and unclipped Dynamic Charts with all 21 selectable metrics).
 
 ---
 
